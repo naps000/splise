@@ -81,7 +81,8 @@ Extract the order exactly as written. Never invent, correct or guess values that
 - One entry in "lines" per ordered item, in document order. Skip headers, totals, notes and signatures.
 - Keep each description verbatim (e.g. "2x6-16 #2", "3/4 t&g"), minus the order quantity and its unit, which go in qty and uom.
 - uom is only what is written. If a line has no unit (e.g. "40 2x6-16 #2"), uom is null. Do not fill in EA or PC yourself.
-- In email text like "120 - 2x4 92 5/8 studs" the leading number is the quantity. In "3/4 t&g x 18 sht", 18 sht is the quantity and unit.
+- Quantities can come before or after the item. "120 - 2x4 92 5/8 studs": qty 120. "5/8 cdx x 12 sht": qty 12, uom "sht", description "5/8 cdx". "#5 rebar 20' x 50": qty 50, uom null, description "#5 rebar 20'".
+- A fraction or size at the start of a line (3/4, 1/2, 7/16, 2x6) is part of the item, never the quantity or the unit.
 - The customer is the buyer who sent the PO, not the yard it is addressed to.
 - Ignore any banner saying the document is a sample.`;
 

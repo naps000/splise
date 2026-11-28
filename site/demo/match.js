@@ -104,7 +104,7 @@ export function features(desc) {
     }
   }
   if (!f.len) {
-    const lm = n.match(/\b(\d{1,2})\s*(?:'|ft\b|foot\b|feet\b)/) || n.match(/\bx\s*(\d{1,2})\s*$/);
+    const lm = n.match(/(?<![\d/.\-])(\d{1,2})\s*(?:'|ft\b|foot\b|feet\b)/) || n.match(/\bx\s*(\d{1,2})\s*$/);
     if (lm) f.lenFt = +lm[1];
   }
   return f;
