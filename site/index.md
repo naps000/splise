@@ -1,8 +1,8 @@
 # Splise
 
-Splise turns the purchase orders your customers email in (PDF, spreadsheet or a plain email) into draft sales orders for distributors. It finds the customer account and ship-to, matches each line to your item master, including the customer's own part numbers and units, and marks anything that looks off. Someone on your order desk releases every order before it goes into the ERP.
+Splise is a global AI implementation firm. We connect AI to the tools a business already uses (email, spreadsheets, ERP, CRM and other back-office systems) so manual document and data entry (POs, invoices, orders, intake) becomes a draft a person on the team approves.
 
-We're starting with US lumber and building-materials dealers who run BisTrack, Spruce, Agility or Eagle. On those systems, and on any ERP that can take a sales order import or API, we begin with read-only access and write drafts only.
+The flagship offer is a 30-day PO intake pilot: purchase orders your customers email in (PDF, spreadsheet or a plain email) become draft sales orders. Splise finds the customer account and ship-to, matches each line to your item master, including the customer's own part numbers and units, and marks anything that looks off. Someone on your order desk releases every order before it goes into the ERP. Other document flows are quoted as a next process. US lumber and building-materials dealers on systems like BisTrack, Spruce, Agility or Eagle are one example of the teams we work with.
 
 Website: https://splise.io
 Contact: hello@splise.io
@@ -15,7 +15,7 @@ Contact: hello@splise.io
 4. **Review (your desk).** You see the draft next to the PDF and approve it, fix a line, or email the buyer a question.
 5. **Save.** Approved orders go into your ERP by import file or API. The customer's PO number is stored, so a PO emailed twice doesn't become two orders.
 
-We confirm the path for your system before a pilot starts. We don't treat a connection as a finished integration until we've checked it.
+We work with any ERP, CRM or back-office system that can take an import or has an API: NetSuite, SAP Business One, Dynamics, Odoo, QuickBooks, Epicor, plus industry systems like BisTrack, Spruce, Agility and Eagle. We start with read-only access, write drafts only, and a person on your team approves every record. We confirm the path for your system before a pilot starts.
 
 ## Pricing
 
