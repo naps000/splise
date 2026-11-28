@@ -12,7 +12,7 @@ const SAMPLES = [
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const money = (n) => (n == null || !Number.isFinite(n) ? '' : n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+const money = (n) => (n == null || !Number.isFinite(n) ? '' : n.toLocaleString('en-US', { style: 'currency', currency: 'USD' }));
 const fmtQty = (n) => (n == null ? '' : Number.isInteger(n) ? String(n) : String(Math.round(n * 100) / 100));
 
 const state = { doc: null, busy: false, data: null, lines: [], customer: null, released: false, config: null };
@@ -292,7 +292,7 @@ function updateFoot() {
   const nRev = state.lines.filter((l) => l.status === 'review').length;
   const total = active.reduce((s, l) => s + (lineView(l).ext || 0), 0);
   const custOk = Boolean(state.customer?.acct);
-  $('#erp-totals').innerHTML = `<span>Lines ${active.length}</span><span>To check ${nRev}</span><span>Subtotal ${money(total)}</span><span class="muted">(made-up prices)</span>`;
+  $('#erp-totals').innerHTML = `<span>Lines ${active.length}</span><span>To check ${nRev}</span><span>Subtotal ${money(total)}</span><span class="muted">(fictional USD prices, not quotes)</span>`;
   const ready = !state.released && nRev === 0 && custOk && active.length > 0;
   $('#release-btn').disabled = !ready;
   $('#release-btn').title = ready ? '' : !custOk ? 'Pick an account first' : nRev ? 'Check the amber lines first' : '';
@@ -348,6 +348,12 @@ function setupResult() {
   });
 }
 
+function formatReleaseTime(d) {
+  const time = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  const zone = new Intl.DateTimeFormat([], { timeZoneName: 'short' }).formatToParts(d).find((p) => p.type === 'timeZoneName')?.value;
+  return zone ? `${time} ${zone}` : time;
+}
+
 function release() {
   state.released = true;
   state.lines.forEach((l) => (l.open = false));
@@ -357,7 +363,7 @@ function release() {
   $('#erp').classList.add('released');
   $('#erp-state').textContent = 'Released';
   $('#release-btn').disabled = true;
-  const at = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  const at = formatReleaseTime(new Date());
   $('#erp-msg').innerHTML = `<span class="done">Released at ${esc(at)}, in this browser only.</span> ${n} line${n === 1 ? '' : 's'}. Nothing was sent to any ERP, inbox or system. In a real setup this is the step where a person on your desk releases the order into your ERP.`;
 }
 

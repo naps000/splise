@@ -42,6 +42,10 @@ How an agent should act: Splise has no public API for placing orders. To start, 
 - [About](https://splise.io/about): who Splise is, how we work, the offer, and how to get in touch.
 - [Privacy](https://splise.io/privacy): a plain-language notice about what this website does and does not store.
 
+## Demo
+
+- [PO intake demo](https://splise.io/demo): A sandbox demo: pick a fictional sample purchase order or upload one. A small AI model actually reads the document, code matches each line to a made-up lumber-yard item master, and you release the draft in your browser. Nothing is sent to any system.
+
 ## Optional
 
 - [Source repository](https://github.com/naps000/splise): the website source and brand files, public.

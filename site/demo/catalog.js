@@ -1,5 +1,6 @@
 // Fictional item master for "Demo Yard", a made-up lumber and building-materials dealer.
-// Every SKU, description and price here is invented for the Splise demo. Prices are not quotes.
+// Every SKU, description and price here is invented for the Splise demo.
+// Prices are fictional USD in a 2025–26 US lumber-yard retail range. They are not quotes.
 //
 // uom:  the unit the yard stocks and prices in (PC, SHT, BOX, BAG, EA, ROLL, BDL, PAIL, TUBE, LF).
 // conv: other units a customer might order in, as "how many of that unit make one stock unit".
@@ -27,8 +28,8 @@ function addLumber(prefix, dim, lengths, species, rate, extra = {}) {
   }
 }
 
-addLumber('SPF', '2x4', [8, 10, 12, 14, 16], 'SPF #2&Btr KD', 0.98, { tags: ['spf', 'kd', 'grade2'] });
-addLumber('SPF', '2x6', [8, 10, 12, 14, 16], 'SPF #2&Btr KD', 1.02, { tags: ['spf', 'kd', 'grade2'] });
+addLumber('SPF', '2x4', [8, 10, 12, 14, 16], 'SPF #2&Btr KD', 0.82, { tags: ['spf', 'kd', 'grade2'] });
+addLumber('SPF', '2x6', [8, 10, 12, 14, 16], 'SPF #2&Btr KD', 0.86, { tags: ['spf', 'kd', 'grade2'] });
 addLumber('DF', '2x8', [10, 12, 14, 16], 'Doug Fir #2 KD', 1.12, { tags: ['df', 'kd', 'grade2'] });
 addLumber('DF', '2x10', [10, 12, 14, 16, 20], 'Doug Fir #2 KD', 1.18, { tags: ['df', 'kd', 'grade2'] });
 addLumber('DF', '2x12', [12, 16, 20], 'Doug Fir #2 KD', 1.26, { tags: ['df', 'kd', 'grade2'] });
@@ -51,7 +52,7 @@ const items = [
   // Sheet goods
   { sku: 'OSB716', desc: '7/16 OSB sheathing 4x8', cat: 'Panels', uom: 'SHT', price: 14.85, conv: { EA: 1, PC: 1 }, panel: { th: '7/16', size: '4x8' }, tags: ['osb', 'sheathing'] },
   { sku: 'OSB716-9', desc: '7/16 OSB sheathing 4x9', cat: 'Panels', uom: 'SHT', price: 17.40, conv: { EA: 1, PC: 1 }, panel: { th: '7/16', size: '4x9' }, tags: ['osb', 'sheathing'] },
-  { sku: 'OSB2332TG', desc: '23/32 OSB subfloor tongue and groove 4x8', cat: 'Panels', uom: 'SHT', price: 32.60, conv: { EA: 1, PC: 1 }, panel: { th: '23/32', size: '4x8' }, tags: ['osb', 'subfloor', 'tg'] },
+  { sku: 'OSB2332TG', desc: '23/32 OSB subfloor tongue and groove 4x8', cat: 'Panels', uom: 'SHT', price: 19.85, conv: { EA: 1, PC: 1 }, panel: { th: '23/32', size: '4x8' }, tags: ['osb', 'subfloor', 'tg'] },
   { sku: 'PLY1532CDX', desc: '15/32 CDX plywood 4x8', cat: 'Panels', uom: 'SHT', price: 27.90, conv: { EA: 1, PC: 1 }, panel: { th: '15/32', size: '4x8' }, tags: ['plywood', 'cdx'] },
   { sku: 'PLY1932CDX', desc: '19/32 CDX plywood 4x8', cat: 'Panels', uom: 'SHT', price: 34.75, conv: { EA: 1, PC: 1 }, panel: { th: '19/32', size: '4x8' }, tags: ['plywood', 'cdx'] },
   { sku: 'PLY2332TG', desc: '23/32 plywood subfloor tongue and groove 4x8', cat: 'Panels', uom: 'SHT', price: 44.20, conv: { EA: 1, PC: 1 }, panel: { th: '23/32', size: '4x8' }, tags: ['plywood', 'subfloor', 'tg'] },

@@ -258,6 +258,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .band .section-head p { color: var(--band-muted); }
 .band a { color: var(--band-accent); }
 .demo-note { display: flex; flex-wrap: wrap; gap: 8px 24px; color: var(--band-muted); font-size: .9rem; margin-top: 18px; }
+.demo-live { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 18px; color: var(--band-muted); font-size: .95rem; max-width: 70ch; }
+.demo-live .btn { text-decoration: none; flex-shrink: 0; }
+.band .btn-primary { background: var(--band-fg); color: var(--band); }
+.band .btn-primary:hover { background: var(--band-accent); color: var(--band); }
 .demo-text { margin-top: 20px; max-width: 52rem; color: var(--band-muted); }
 .demo-text summary { cursor: pointer; color: var(--band-fg); font-weight: 600; padding: 8px 0; }
 .demo-text p { margin-top: 12px; }
