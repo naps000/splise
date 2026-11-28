@@ -549,18 +549,31 @@
   instant = false;
   showPane("draft");
 
-  /* ---------------- contact form (prototype) ---------------- */
+  /* ---------------- contact form: opens a mailto: draft to hello@splise.io ---------------- */
   var form = $("#contact-form");
   if (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var email = $("#c-email"), name = $("#c-name"), note = $("#form-note");
+      var email = $("#c-email"), name = $("#c-name"), company = $("#c-company");
+      var volume = $("#c-volume"), message = $("#c-msg"), note = $("#form-note");
       if (!name.value.trim() || !email.value.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value)) {
-        note.textContent = "Add your name and a work email so we can reply.";
+        note.textContent = "Add your name and a work email so the draft is complete.";
         (name.value.trim() ? email : name).focus();
         return;
       }
-      form.innerHTML = '<div class="form-done" role="status"><h3 style="font-size:1.3rem">Thanks, ' + esc(name.value.trim().split(" ")[0]) + ".</h3><p style=\"color:var(--band-muted)\">This form isn’t connected to our inbox yet, so your message didn’t reach us. We’re setting that up now; please check back in a day or two.</p></div>";
+      var lines = [
+        "Name: " + name.value.trim(),
+        "Work email: " + email.value.trim(),
+        "Company: " + (company && company.value.trim() ? company.value.trim() : "(not given)"),
+        "Emailed POs per day: " + (volume && volume.value ? volume.value : "(not given)"),
+        "ERP / notes: " + (message && message.value.trim() ? message.value.trim() : "(none)"),
+        "",
+        "I'll attach up to 5 recent POs in this email (prices can be blacked out)."
+      ];
+      var subject = "5-PO teardown request" + (company && company.value.trim() ? " from " + company.value.trim() : "");
+      var href = "mailto:hello@splise.io?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
+      note.textContent = "Your email app should open a message to hello@splise.io. Attach the POs there before you send; this page can't attach files for you.";
+      window.location.href = href;
     });
   }
 })();

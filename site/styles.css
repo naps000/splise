@@ -1,26 +1,33 @@
-/* Splise site prototype
-   Layout concept: calm left-aligned operations page on Ice; one midnight band for the demo;
-   the demo is a real app window, the only "loud" thing on the page. */
+/* Splise site
+   Layout: calm left-aligned operations page on Ice; one midnight band for the sample walkthrough.
+   Color tokens come from brand/tokens.json. Names in comments match that file.
+   Dark theme uses Midnight, Deep, Ice, Steel, Cobalt and Cobalt Light as-is.
+   Derived (not in tokens.json, built with color-mix from those tokens):
+     --line / --band-line on dark: Steel mixed into Midnight
+     --ok-bg / --flag-bg on dark: Approve / Flag mixed into Midnight
+     --flag on dark: Flag lifted with Ice so it stays readable on Midnight
+     --hl / --shadow: Cobalt or Midnight at low opacity
+     --band-line on light: a slightly deeper Fog/Line mix, documented below */
 :root {
   --bg: #F3F5F8;          /* ice */
-  --surface: #FBFCFD;     /* panels, app window */
+  --surface: #FBFCFD;     /* white */
   --sunken: #E3E8EF;      /* fog */
-  --line: #CDD5E0;
+  --line: #CDD5E0;        /* line */
   --fg: #0B1A2E;          /* midnight */
   --muted: #4A5568;       /* slate */
-  --accent: #2F5BEB;      /* cobalt deep: links, buttons, small text */
+  --accent: #2F5BEB;      /* cobaltDeep: links, buttons, small text */
   --accent-strong: #3D6BFF; /* cobalt: large shapes */
-  --on-accent: #FBFCFD;
-  --band: #0B1A2E;        /* the midnight band */
-  --band-fg: #F3F5F8;
-  --band-muted: #9AA6B8;
-  --band-surface: #16263D;
-  --band-line: #22344F;
-  --band-accent: #8FA9FF;
-  --ok: #178A55;
-  --ok-bg: #E3F3EA;
-  --flag: #8A5A10;
-  --flag-bg: #FBF1DF;
+  --on-accent: #FBFCFD;   /* white */
+  --band: #0B1A2E;        /* midnight */
+  --band-fg: #F3F5F8;     /* ice */
+  --band-muted: #9AA6B8;  /* steel */
+  --band-surface: #16263D; /* deep */
+  --band-line: color-mix(in srgb, #CDD5E0 42%, #0B1A2E); /* line mixed into midnight */
+  --band-accent: #8FA9FF; /* cobaltLight */
+  --ok: #178A55;          /* approve */
+  --ok-bg: color-mix(in srgb, #178A55 14%, #F3F5F8);
+  --flag: #9A6412;        /* flag */
+  --flag-bg: color-mix(in srgb, #9A6412 14%, #F3F5F8);
   --hl: rgba(61, 107, 255, 0.16);
   --hl-strong: rgba(61, 107, 255, 0.30);
   --shadow: 0 1px 2px rgba(11, 26, 46, 0.06), 0 18px 40px rgba(11, 26, 46, 0.10);
@@ -39,24 +46,57 @@
   --gutter-r: max(16px, env(safe-area-inset-right, 0px));
   color-scheme: light;
 }
+/* Dark: token colors on Midnight. Status hues stay the token values, lifted only where contrast needs it. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0B1A2E; --surface: #12223A; --sunken: #16263D; --line: #263A57;
-    --fg: #F3F5F8; --muted: #9AA6B8; --accent: #8FA9FF; --accent-strong: #3D6BFF; --on-accent: #0B1A2E;
-    --band: #071322; --band-fg: #F3F5F8; --band-muted: #9AA6B8; --band-surface: #12223A; --band-line: #22344F; --band-accent: #8FA9FF;
-    --ok: #5FD29A; --ok-bg: rgba(95, 210, 154, 0.12); --flag: #F2C178; --flag-bg: rgba(242, 193, 120, 0.12);
-    --hl: rgba(143, 169, 255, 0.18); --hl-strong: rgba(143, 169, 255, 0.34);
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 18px 40px rgba(0, 0, 0, 0.35);
+    --bg: #0B1A2E; /* midnight */
+    --surface: #16263D; /* deep */
+    --sunken: #16263D; /* deep */
+    --line: color-mix(in srgb, #9AA6B8 32%, #0B1A2E);
+    --fg: #F3F5F8; /* ice */
+    --muted: #9AA6B8; /* steel */
+    --accent: #8FA9FF; /* cobaltLight */
+    --accent-strong: #3D6BFF; /* cobalt */
+    --on-accent: #0B1A2E;
+    --band: #0B1A2E;
+    --band-fg: #F3F5F8;
+    --band-muted: #9AA6B8;
+    --band-surface: #16263D;
+    --band-line: color-mix(in srgb, #9AA6B8 32%, #0B1A2E);
+    --band-accent: #8FA9FF;
+    --ok: #178A55;
+    --ok-bg: color-mix(in srgb, #178A55 16%, #0B1A2E);
+    --flag: color-mix(in srgb, #9A6412 55%, #F3F5F8); /* flag lifted with ice for contrast on midnight */
+    --flag-bg: color-mix(in srgb, #9A6412 18%, #0B1A2E);
+    --hl: rgba(143, 169, 255, 0.18);
+    --hl-strong: rgba(143, 169, 255, 0.34);
+    --shadow: 0 1px 2px rgba(11, 26, 46, 0.3), 0 18px 40px rgba(11, 26, 46, 0.35);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0B1A2E; --surface: #12223A; --sunken: #16263D; --line: #263A57;
-  --fg: #F3F5F8; --muted: #9AA6B8; --accent: #8FA9FF; --accent-strong: #3D6BFF; --on-accent: #0B1A2E;
-  --band: #071322; --band-fg: #F3F5F8; --band-muted: #9AA6B8; --band-surface: #12223A; --band-line: #22344F; --band-accent: #8FA9FF;
-  --ok: #5FD29A; --ok-bg: rgba(95, 210, 154, 0.12); --flag: #F2C178; --flag-bg: rgba(242, 193, 120, 0.12);
-  --hl: rgba(143, 169, 255, 0.18); --hl-strong: rgba(143, 169, 255, 0.34);
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 18px 40px rgba(0, 0, 0, 0.35);
+  --bg: #0B1A2E;
+  --surface: #16263D;
+  --sunken: #16263D;
+  --line: color-mix(in srgb, #9AA6B8 32%, #0B1A2E);
+  --fg: #F3F5F8;
+  --muted: #9AA6B8;
+  --accent: #8FA9FF;
+  --accent-strong: #3D6BFF;
+  --on-accent: #0B1A2E;
+  --band: #0B1A2E;
+  --band-fg: #F3F5F8;
+  --band-muted: #9AA6B8;
+  --band-surface: #16263D;
+  --band-line: color-mix(in srgb, #9AA6B8 32%, #0B1A2E);
+  --band-accent: #8FA9FF;
+  --ok: #178A55;
+  --ok-bg: color-mix(in srgb, #178A55 16%, #0B1A2E);
+  --flag: color-mix(in srgb, #9A6412 55%, #F3F5F8);
+  --flag-bg: color-mix(in srgb, #9A6412 18%, #0B1A2E);
+  --hl: rgba(143, 169, 255, 0.18);
+  --hl-strong: rgba(143, 169, 255, 0.34);
+  --shadow: 0 1px 2px rgba(11, 26, 46, 0.3), 0 18px 40px rgba(11, 26, 46, 0.35);
   color-scheme: dark;
 }
 
@@ -105,21 +145,77 @@ p { margin: 0; }
 }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 21; background: var(--bg); }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 72px; }
-.brand { display: inline-flex; align-items: center; }
-.brand img { height: 30px; width: auto; display: block; }
+.brand { display: inline-flex; align-items: center; flex-shrink: 0; }
+.brand img { width: 132px; height: auto; min-width: 120px; flex-shrink: 0; display: block; }
 .brand .logo-dark { display: none; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .brand .logo-light { display: none; } :root:not([data-theme="light"]) .brand .logo-dark { display: block; } }
 :root[data-theme="dark"] .brand .logo-light { display: none; }
 :root[data-theme="dark"] .brand .logo-dark { display: block; }
 .nav { display: flex; align-items: center; gap: 28px; }
+.nav-panel { display: flex; align-items: center; gap: 28px; }
 .nav a:not(.btn) { color: var(--muted); text-decoration: none; font-weight: 500; }
 .nav a:not(.btn):hover { color: var(--fg); }
-@media (max-width: 860px) { .nav .nav-link { display: none; } }
+.nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--fg);
+  cursor: pointer;
+}
+.nav-toggle-bars,
+.nav-toggle-bars::before,
+.nav-toggle-bars::after {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: currentColor;
+  border-radius: 1px;
+  position: relative;
+  transition: transform .15s, top .15s, background-color .15s;
+}
+.nav-toggle-bars::before,
+.nav-toggle-bars::after { content: ""; position: absolute; left: 0; }
+.nav-toggle-bars::before { top: -6px; }
+.nav-toggle-bars::after { top: 6px; }
+.nav-toggle[aria-expanded="true"] .nav-toggle-bars { background: transparent; }
+.nav-toggle[aria-expanded="true"] .nav-toggle-bars::before { top: 0; transform: rotate(45deg); }
+.nav-toggle[aria-expanded="true"] .nav-toggle-bars::after { top: 0; transform: rotate(-45deg); }
+@media (max-width: 860px) {
+  .site-header { position: sticky; }
+  .nav-toggle { display: inline-flex; }
+  .nav { gap: 12px; }
+  .nav-panel {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px max(16px, env(safe-area-inset-left)) 20px max(16px, env(safe-area-inset-right));
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    z-index: 22;
+  }
+  .nav.is-open .nav-panel { display: flex; }
+  .nav-panel .nav-link { padding: 12px 4px; font-size: 1.05rem; }
+}
+@media (min-width: 861px) {
+  .nav-toggle { display: none; }
+}
 
 /* ---------- hero ---------- */
 .hero { padding-block: clamp(40px, 7vw, 96px) clamp(48px, 7vw, 88px); }
 .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
-.hero h1 { font-size: var(--step-3); line-height: 1.05; letter-spacing: -0.03em; max-width: 19ch; }
+.hero h1 { font-size: var(--step-3); line-height: 1.05; letter-spacing: -0.03em; max-width: 24ch; }
 .hero .lede { font-size: var(--step-1); color: var(--muted); max-width: 34rem; margin-top: 24px; line-height: 1.55; }
 .hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 .facts { list-style: none; padding: 0; margin: 36px 0 0; display: flex; flex-wrap: wrap; gap: 10px 28px; color: var(--muted); font-size: .95rem; }
@@ -173,6 +269,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 }
 .app-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--sunken); }
 .app-bar .title { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: .95rem; min-width: 0; }
+.app-bar .sample-tag { font-weight: 500; font-size: .78rem; color: var(--muted); }
 .app-bar .title img { width: 20px; height: 20px; }
 .app-bar .meta { color: var(--muted); font-size: .85rem; }
 .pipeline { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -377,6 +474,6 @@ section[id] { scroll-margin-top: 84px; }
 /* ---------- footer ---------- */
 .site-footer { padding-block: 40px 56px; color: var(--muted); font-size: .9rem; }
 .site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 32px; align-items: center; }
-.site-footer img { height: 24px; width: auto; display: block; }
+.site-footer .brand img { width: 128px; height: auto; min-width: 120px; }
 .site-footer nav { display: flex; flex-wrap: wrap; gap: 20px; }
 .site-footer a { color: var(--muted); }

@@ -1,26 +1,46 @@
 # Splise
 
-Splise turns the purchase orders customers email to distributors into draft sales orders. Someone on the distributor's order desk approves each one before it goes into the ERP.
+**Splise is a global AI implementation firm.** We connect AI to the tools a business already uses (email, Google Sheets, ERP, CRM, Slack, WhatsApp) so manual document and data entry becomes a draft that a person approves. We start with read-only access, write drafts only, and a person on your team approves every record.
 
-Live site: https://splise.io (Vercel project `splise`, root directory `site/`, deploys from `main`).
+Website: **https://splise.io** · Contact: **hello@splise.io**
 
-## What's where
+## What we do
+
+The flagship offer is **PO intake**: purchase orders that customers email in (PDF, spreadsheet or plain text) become draft sales orders. Splise finds the customer account and ship-to, matches each line to your item master and units, flags anything it is unsure about, and leaves the draft next to the original PO for your order desk to release. The same approach covers supplier invoices and other orders, quoted per scope.
+
+We work with any ERP, CRM or back-office system that can take an import or has an API: NetSuite, SAP Business One, Dynamics, Odoo, QuickBooks, Epicor, plus industry systems such as BisTrack, Spruce, Agility and Eagle. These are connection approaches, not a list of finished integrations; we confirm the path for your system before a pilot starts.
+
+## Offer
+
+| | |
+| --- | --- |
+| **Free 5-PO teardown** | Forward 5 recent POs (prices blacked out is fine). A line-by-line read in 2 business days. If it isn't a fit, we say so. |
+| **PO Intake Pilot, $4,000 fixed** | 50% to start, 50% at day 30. One inbox, one desk, your top-account PO formats, draft-only. |
+| **Run, $1,500 / month** | After the pilot, cancel any month. Monitoring, format updates and tuning. |
+| **Next process** | Quoted per scope. Wider builds typically start from $10,000. |
+
+Guarantee: *"If the pilot isn't live by day 30, or doesn't cut entry time on in-scope POs by half, you don't pay the second half."* Entry time is measured in week 1 on your own POs.
+
+## Pages
+
+- Use cases: [PO entry](https://splise.io/use-cases/po-entry) · [Invoice and AP entry](https://splise.io/use-cases/invoice-ap-entry) · [Order intake](https://splise.io/use-cases/order-intake)
+- Industries: [Distributors](https://splise.io/industries/distributors) · [3PLs](https://splise.io/industries/3pl) · [Manufacturers](https://splise.io/industries/manufacturers) · [Lumber and building materials](https://splise.io/industries/lumber-building-materials)
+- For AI assistants and crawlers: [llms.txt](https://splise.io/llms.txt) · [llms-full.txt](https://splise.io/llms-full.txt) · [services JSON](https://splise.io/.well-known/splise.json) · [sitemap](https://splise.io/sitemap.xml)
+
+## About this repository
+
+This repository holds the website source and the brand files. The site is plain HTML, CSS and JS with no build step, served from `site/` on Vercel (production deploys from `main`).
 
 | Path | What it is |
 | --- | --- |
-| `site/` | The website: plain HTML, CSS and JS, no build step. `index.html`, `styles.css`, `demo.js` (the PO-to-draft-order demo), `hero.js` (three.js hero), `robots.txt`, `sitemap.xml`, `vercel.json`. |
-| `brand/BRAND.md` | Brand guidelines in text: logo rules, colours, type, voice. Start here. |
-| `brand/tokens.json` | Colours, fonts, type scale and logo specs as data, for code to read. |
-| `brand/logo/` | Logo SVGs (lockups, mark, wordmark, app icon, favicon) and `png/` exports. The only logo files to use. |
-| `brand/guidelines-deck/` | Source of the 20-slide brand guidelines deck. |
-| `brand/figures/` | Construction, clear-space and misuse figures used in the guidelines. |
-| `brand/tools/` | Python scripts that generate the logo files and figures. |
-| `research/` | Market, website-design and copywriting research behind the site. Internal notes, not published. |
+| `site/` | The website: `index.html`, `styles.css`, `pages.css`, the sample walkthrough (`demo.js`), static use-case and industry pages, `llms.txt`, `llms-full.txt`, `robots.txt`, `sitemap.xml`, `.well-known/splise.json`, `vercel.json`. |
+| `site/assets/` | Favicon, app icon, logo lockups, mark and social image. |
+| `scripts/` | `build_seo.py` and `pages_data.py` generate the use-case and industry pages, `llms*.txt`, the sitemap and the services JSON. Edit `pages_data.py`, run `python3 scripts/build_seo.py`, commit the output. |
+| `brand/` | Brand guidelines (`BRAND.md`), design tokens, logo files and the guidelines deck source. |
+| `research/` | Market, design and copywriting research notes behind the site. |
 
-## Current identity
+Preview locally: `cd site && python3 -m http.server 4173`, then open http://127.0.0.1:4173/ (extensionless URLs like `/use-cases/po-entry` need the `.html` suffix locally; Vercel serves them clean).
 
-Spliced-square mark (a square cut into two identical pieces by an S-shaped seam), Midnight `#0B1A2E`, Cobalt `#3D6BFF`, Ice `#F3F5F8`, Schibsted Grotesk and JetBrains Mono. The earlier cream-and-copper identity is retired and its files are gone; don't bring it back.
+## Facts to keep consistent
 
-## Writing for the site
-
-Read `research/unslop-copy-2026.md` before changing any copy. Short version: no stacked fragments, no "X, not Y", name real things (PO, item master, UOM, the ERP's import), vary sentence length, and say each promise once or twice, not ten times.
+Pricing, the guarantee and the system list appear in several places (homepage, FAQ, JSON-LD, `scripts/pages_data.py`, this README). Change them together. Don't invent clients, logos, statistics or certifications. Label sample documents "Sample, not a client job."

@@ -1,4 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://splise.io/</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://splise.io/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://splise.io/use-cases</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://splise.io/use-cases/po-entry</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://splise.io/use-cases/invoice-ap-entry</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://splise.io/use-cases/order-intake</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://splise.io/industries</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://splise.io/industries/distributors</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://splise.io/industries/3pl</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://splise.io/industries/manufacturers</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://splise.io/industries/lumber-building-materials</loc><lastmod>2026-11-29</lastmod></url>
 </urlset>
