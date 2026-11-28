@@ -168,7 +168,13 @@ function scoreItem(entry, lf, ltk) {
     fs *= 0.5;
     flags.push('lenmismatch');
   }
-  if (it.tags.includes('pt') && !ltk.has('pt')) fs *= 0.75;
+  // Variant words: an item that is treated, moisture resistant, fire rated or T&G should only
+  // win when the PO says so.
+  for (const v of ['pt', 'mr', 'typex', 'tg']) if (it.tags.includes(v) && !ltk.has(v)) fs *= 0.75;
+  // Panel family: a PO that says OSB, plywood/CDX or drywall shouldn't match another family.
+  const fam = (set) => ['osb', 'plywood', 'drywall'].filter((f) => set.has(f) || (f === 'plywood' && (set.has('cdx') || set.has('acx'))));
+  const lfam = fam(ltk);
+  if (it.panel && lfam.length && !fam(new Set(it.tags)).some((f) => lfam.includes(f))) fs *= 0.4;
 
   let inter = 0, lsum = 0, isum = 0;
   for (const t of ltk) {
