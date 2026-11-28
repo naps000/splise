@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Purchase order entry automation: emailed POs to draft sales orders | Splise</title>
+<meta name="description" content="Splise reads purchase orders that arrive by email (PDF, spreadsheet or plain text), matches each line to your item master and leaves a draft sales order a person approves. $4,000 fixed 30-day pilot.">
+<link rel="canonical" href="https://splise.io/use-cases/po-entry">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Splise">
+<meta property="og:url" content="https://splise.io/use-cases/po-entry">
+<meta property="og:title" content="Purchase order entry automation: emailed POs to draft sales orders | Splise">
+<meta property="og:description" content="Splise reads purchase orders that arrive by email (PDF, spreadsheet or plain text), matches each line to your item master and leaves a draft sales order a person approves. $4,000 fixed 30-day pilot.">
+<meta property="og:image" content="https://splise.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Splise: AI connected to the tools you already use">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Purchase order entry automation: emailed POs to draft sales orders | Splise">
+<meta name="twitter:description" content="Splise reads purchase orders that arrive by email (PDF, spreadsheet or plain text), matches each line to your item master and leaves a draft sales order a person approves. $4,000 fixed 30-day pilot.">
+<meta name="twitter:image" content="https://splise.io/assets/og.png">
+<meta name="twitter:image:alt" content="Splise: AI connected to the tools you already use">
+<meta name="theme-color" content="#F3F5F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1A2E" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/pages.css">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://splise.io/use-cases/po-entry#webpage",
+      "url": "https://splise.io/use-cases/po-entry",
+      "name": "Purchase order entry automation: emailed POs to draft sales orders | Splise",
+      "description": "Splise reads purchase orders that arrive by email (PDF, spreadsheet or plain text), matches each line to your item master and leaves a draft sales order a person approves. $4,000 fixed 30-day pilot.",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://splise.io/#website",
+        "url": "https://splise.io/",
+        "name": "Splise"
+      },
+      "about": {
+        "@id": "https://splise.io/use-cases/po-entry#service"
+      },
+      "breadcrumb": {
+        "@id": "https://splise.io/use-cases/po-entry#breadcrumb"
+      },
+      "inLanguage": "en",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://splise.io/assets/og.png",
+        "width": 1200,
+        "height": 630
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://splise.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Use cases",
+          "item": "https://splise.io/use-cases"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Purchase order entry",
+          "item": "https://splise.io/use-cases/po-entry"
+        }
+      ],
+      "@id": "https://splise.io/use-cases/po-entry#breadcrumb"
+    },
+    {
+      "@type": "Service",
+      "@id": "https://splise.io/use-cases/po-entry#service",
+      "name": "Purchase order entry by Splise",
+      "serviceType": "Purchase order entry",
+      "description": "Splise reads purchase orders that arrive by email (PDF, spreadsheet or plain text), matches each line to your item master and leaves a draft sales order a person approves. $4,000 fixed 30-day pilot.",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://splise.io/#org",
+        "name": "Splise",
+        "url": "https://splise.io/"
+      },
+      "areaServed": "Worldwide",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "5-PO teardown",
+          "priceCurrency": "USD",
+          "description": "Forward 5 recent purchase orders (prices blacked out is fine). We send a line-by-line read in 2 business days. If it isn't a fit, we say so.",
+          "price": "0"
+        },
+        {
+          "@type": "Offer",
+          "name": "PO Intake Pilot",
+          "priceCurrency": "USD",
+          "description": "Fixed price for 30 days. 50% ($2,000) is due to start and 50% at day 30. Covers one inbox, one desk, and your top-account PO formats. Draft-only: a person on your desk releases every order. If the pilot isn't live by day 30, or doesn't cut entry time on in-scope POs by half, you don't pay the second half. Entry time is measured in week 1 on your own POs.",
+          "price": "4000"
+        },
+        {
+          "@type": "Offer",
+          "name": "Run",
+          "priceCurrency": "USD",
+          "description": "Monthly after the pilot, cancel any month. Monitoring, format updates and tuning.",
+          "price": "1500"
+        },
+        {
+          "@type": "Offer",
+          "name": "Next process",
+          "priceCurrency": "USD",
+          "description": "Quoted per scope. Wider builds typically start from $10,000."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What PO formats can Splise read?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "PDF, spreadsheet or plain email text. A new layout usually reads fine the first time, and when one doesn't, the order is flagged for your desk. If your customers send scans or photos, include one in the free teardown and we'll tell you how it reads."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Splise enter orders without a person checking?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Someone on your order desk sees each draft next to the original PO and approves it, fixes it or emails the customer before anything goes into the ERP."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does PO intake cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The PO Intake Pilot is $4,000 fixed: 50% ($2,000) to start and 50% at day 30. It covers one inbox, one desk, and your top-account PO formats, draft-only. If the pilot isn't live by day 30, or doesn't cut entry time on in-scope POs by half, you don't pay the second half. Entry time is measured in week 1 on your own POs. After the pilot, Run is $1,500 a month, cancel any month."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Splise handle customer part numbers and units?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It checks each line against your item master and the customer part numbers you have cross-referenced. When a customer orders in cases and you sell by the box, or a part number isn't in the cross-reference, the line is flagged for your desk instead of guessed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many POs a day make this worthwhile?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If you get fewer than about 10 emailed POs a day, a pilot probably won't pay for itself, and we'll say so."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I start?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Forward 5 recent POs (prices blacked out is fine) to hello@splise.io. We send a line-by-line read in 2 business days. If it isn't a fit, we say so."
+          }
+        }
+      ],
+      "@id": "https://splise.io/use-cases/po-entry#faq"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Splise home">
+      <img class="logo-light" src="/assets/lockup-horizontal.svg" alt="Splise" width="132" height="34">
+      <img class="logo-dark" src="/assets/lockup-horizontal-reverse.svg" alt="Splise" width="132" height="34">
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span class="nav-toggle-bars" aria-hidden="true"></span>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <div class="nav-panel">
+        <a class="nav-link" href="/use-cases">Use cases</a>
+        <a class="nav-link" href="/industries">Industries</a>
+        <a class="nav-link" href="/#pilot">Pricing</a>
+        <a class="nav-link" href="/#questions">Questions</a>
+      </div>
+      <a class="btn btn-primary btn-small" href="/#contact">Forward 5 POs</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/use-cases">Use cases</a> <span aria-hidden="true">/</span> <span aria-current="page">Purchase order entry</span></nav>
+    <p class="label">Use case</p>
+    <h1>Emailed purchase orders become draft sales orders your team approves.</h1>
+    <p class="lede">Customers send POs as PDFs, spreadsheets or a few lines in an email, and someone keys each one into the ERP. Splise reads the PO, matches each line to your item master, and leaves a draft sales order for a person to release.</p>
+    <div class="ctas">
+      <a class="btn btn-primary" href="mailto:hello@splise.io?subject=5-PO%20teardown">Forward 5 POs</a>
+      <a class="btn btn-ghost" href="/#demo">See the sample walkthrough</a>
+    </div>
+    <p class="note-s">Splise is a global AI implementation firm. A person on your team approves every record.</p>
+  </div>
+</section>
+
+<section class="section prose" aria-labelledby="problem-h">
+  <div class="wrap">
+    <div class="section-head"><p class="label">The work today</p><h2 id="problem-h">What the manual version looks like</h2></div>
+    <div class="prose-body"><p>Entry means opening the email, finding the customer account and ship-to, looking up each item (often by the customer&#x27;s own part number), converting their units to yours, typing the order in, and chasing whatever is unclear. It is repetitive work, but the judgement calls, like whether this is the right item, still need a person.</p><p>Splise takes the opening, finding, looking up and typing. The judgement calls stay with your order desk, and every uncertain line is marked before anyone opens the draft.</p></div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="how-h" style="background: var(--sunken);">
+  <div class="wrap">
+    <div class="section-head"><p class="label">How it works</p><h2 id="how-h">Read, extract, validate, draft, then a person approves.</h2>
+    <p>The AI part is reading the document. Whether a line matches comes from your own data, and whether anything goes into your system is up to your team.</p></div>
+    <ol class="flow"><li><span class="n">1</span><h3>Read</h3><p>Splise watches the inbox or folder where POs arrive and keeps the original attachment with the order.</p></li><li><span class="n">2</span><h3>Extract</h3><p>It pulls the PO number, dates, bill-to and ship-to, items, quantities and units. If something isn&#x27;t on the PO, the field is left empty.</p></li><li><span class="n">3</span><h3>Validate</h3><p>Each line is checked against your item master and the customer part numbers you have cross-referenced. A line that doesn&#x27;t fit is flagged with the reason, for example &quot;ordered in CS, sold by BX&quot;.</p></li><li><span class="n">4</span><h3>Draft</h3><p>The result is a draft sales order shown next to the original PO, with the customer&#x27;s PO number stored so the same PO emailed twice doesn&#x27;t become two orders. Nothing has gone into the ERP yet.</p></li><li class="person"><span class="n">5</span><span class="tag">Your team</span><h3>A person approves</h3><p>Someone on your order desk approves the draft, fixes a line, or emails the buyer. Only approved orders go into your ERP, by import file or API.</p></li></ol>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="sys-h">
+  <div class="wrap">
+    <div class="section-head"><p class="label">Systems</p><h2 id="sys-h">Connects to the tools you already use</h2></div>
+    <div class="prose-body"><p>Any ERP, CRM or back-office system that can take an import or has an API, including <strong>NetSuite, SAP Business One, Dynamics, Odoo, QuickBooks, Epicor</strong>, and industry systems like <strong>BisTrack, Spruce, Agility, Eagle</strong>.</p><p>We start with read-only access, write drafts only, and a person on your team approves every record. These are connection approaches, not a list of finished integrations. We confirm the path for your system before a pilot starts.</p></div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="price-h" style="background: var(--sunken);">
+  <div class="wrap">
+    <div class="section-head"><p class="label">Pricing</p><h2 id="price-h">What it costs</h2></div>
+    <p class="lede-s">Pricing for purchase order intake is fixed and public.</p><div class="prices"><div class="price"><div class="top"><h3>5-PO teardown</h3><p class="amt">Free</p></div><ul><li>Forward 5 recent POs (prices blacked out is fine)</li><li>A line-by-line read in 2 business days</li><li>If it’s not a fit, we say so</li></ul></div><div class="price main"><div class="top"><h3>PO Intake Pilot</h3><p class="amt">$4,000 <small>fixed</small></p></div><ul><li>50% ($2,000) to start, 50% at day 30</li><li>One inbox, one desk, your top-account PO formats</li><li>Draft-only: a person releases every order</li></ul></div><div class="price"><div class="top"><h3>Run</h3><p class="amt">$1,500 <small>per month</small></p></div><ul><li>After the pilot, cancel any month</li><li>Monitoring, format updates and tuning</li></ul></div><div class="price"><div class="top"><h3>Next process</h3><p class="amt"><small>quoted per scope</small></p></div><ul><li>Wider builds typically start from $10,000</li></ul></div><div class="guarantee"><b>If the pilot isn&#x27;t live by day 30, or doesn&#x27;t cut entry time on in-scope POs by half, you don&#x27;t pay the second half.</b><p>Entry time is measured in week 1 on your own POs.</p></div></div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="section-head"><p class="label">Questions</p><h2 id="faq-h">Plain answers</h2></div>
+    <div class="faq"><details><summary>What PO formats can Splise read?</summary><p>PDF, spreadsheet or plain email text. A new layout usually reads fine the first time, and when one doesn&#x27;t, the order is flagged for your desk. If your customers send scans or photos, include one in the free teardown and we&#x27;ll tell you how it reads.</p></details><details><summary>Does Splise enter orders without a person checking?</summary><p>No. Someone on your order desk sees each draft next to the original PO and approves it, fixes it or emails the customer before anything goes into the ERP.</p></details><details><summary>What does PO intake cost?</summary><p>The PO Intake Pilot is $4,000 fixed: 50% ($2,000) to start and 50% at day 30. It covers one inbox, one desk, and your top-account PO formats, draft-only. If the pilot isn&#x27;t live by day 30, or doesn&#x27;t cut entry time on in-scope POs by half, you don&#x27;t pay the second half. Entry time is measured in week 1 on your own POs. After the pilot, Run is $1,500 a month, cancel any month.</p></details><details><summary>How does Splise handle customer part numbers and units?</summary><p>It checks each line against your item master and the customer part numbers you have cross-referenced. When a customer orders in cases and you sell by the box, or a part number isn&#x27;t in the cross-reference, the line is flagged for your desk instead of guessed.</p></details><details><summary>How many POs a day make this worthwhile?</summary><p>If you get fewer than about 10 emailed POs a day, a pilot probably won&#x27;t pay for itself, and we&#x27;ll say so.</p></details><details><summary>How do I start?</summary><p>Forward 5 recent POs (prices blacked out is fine) to hello@splise.io. We send a line-by-line read in 2 business days. If it isn&#x27;t a fit, we say so.</p></details></div>
+  </div>
+</section>
+
+<section class="band section" aria-labelledby="cta-h">
+  <div class="wrap cta-band">
+    <h2 id="cta-h">Forward 5 recent POs and we’ll send a line-by-line read in 2 business days.</h2><p class="lede-s">Prices blacked out is fine. If it isn’t a fit, we say so. Write to <a href="mailto:hello@splise.io?subject=5-PO%20teardown">hello@splise.io</a> and attach the POs in your mail app.</p><p><a class="btn btn-primary" href="mailto:hello@splise.io?subject=5-PO%20teardown">Email hello@splise.io</a></p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="rel-h">
+  <div class="wrap">
+    <div class="section-head"><h2 id="rel-h" style="font-size: var(--step-2);">More on Splise</h2></div>
+    <ul class="related"><li><a href="/use-cases/invoice-ap-entry"><b>Invoice and AP entry</b><span>Use case</span></a></li><li><a href="/use-cases/order-intake"><b>Order intake</b><span>Use case</span></a></li><li><a href="/industries/distributors"><b>Distributors</b><span>Industry</span></a></li><li><a href="/industries/3pl"><b>3PLs</b><span>Industry</span></a></li><li><a href="/industries/manufacturers"><b>Manufacturers</b><span>Industry</span></a></li><li><a href="/industries/lumber-building-materials"><b>Lumber and building materials</b><span>Industry</span></a></li></ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span class="brand"><img class="logo-light" src="/assets/lockup-horizontal.svg" alt="Splise" width="128" height="33"><img class="logo-dark" src="/assets/lockup-horizontal-reverse.svg" alt="Splise" width="128" height="33"></span>
+    <p>A global AI implementation firm. <a href="mailto:hello@splise.io">hello@splise.io</a></p>
+    <nav aria-label="Footer"><a href="/#demo">Sample walkthrough</a><a href="/#pilot">Pricing</a><a href="/#trust">Data</a><a href="/#contact">Contact</a></nav>
+    <div class="footer-links">
+      <nav aria-label="Use cases"><b>Use cases</b><a href="/use-cases/po-entry">Purchase order entry</a><a href="/use-cases/invoice-ap-entry">Invoice and AP entry</a><a href="/use-cases/order-intake">Order intake</a></nav>
+      <nav aria-label="Industries"><b>Industries</b><a href="/industries/distributors">Distributors</a><a href="/industries/3pl">3PLs</a><a href="/industries/manufacturers">Manufacturers</a><a href="/industries/lumber-building-materials">Lumber and building materials</a></nav>
+    </div>
+    <p>© 2026 Splise</p>
+  </div>
+</footer>
+<script src="/nav.js" defer></script>
+</body>
+</html>

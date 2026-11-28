@@ -1,0 +1,30 @@
+# Splise
+
+> Splise is a global AI implementation firm. It connects AI to the tools a business already uses (email, Google Sheets, ERP, CRM, Slack, WhatsApp) so manual document and data entry, such as purchase orders, invoices, orders and intake, becomes a draft that a person approves. Access starts read-only, Splise writes drafts only, and a person on the customer's team approves every record.
+
+Splise is anonymous: the brand has no named founders, and the contract carries the legal name of whoever the customer pays. The flagship offer is a fixed-price 30-day PO intake pilot. Contact: hello@splise.io.
+
+## Offer and pricing
+
+- [Homepage and pricing](https://splise.io/#pilot): PO Intake Pilot $4,000 fixed (50% to start, 50% at day 30), Run $1,500/month (cancel any month), next process quoted per scope (wider builds typically from $10,000), free 5-PO teardown.
+- [Homepage as markdown](https://splise.io/index.md): the home page as plain text.
+- [Full detail for LLMs](https://splise.io/llms-full.txt): all pages, pricing, guarantee, systems and FAQs in one plain-text file.
+- [Machine-readable services](https://splise.io/.well-known/splise.json): services, pricing, contact and page links as JSON.
+
+## Use cases
+
+- [Purchase order entry](https://splise.io/use-cases/po-entry): Splise reads purchase orders that arrive by email (PDF, spreadsheet or plain text), matches each line to your item master and leaves a draft sales order a person approves. $4,000 fixed 30-day pilot.
+- [Invoice and AP entry](https://splise.io/use-cases/invoice-ap-entry): Splise reads supplier invoices that arrive by email and prepares draft bills for a person in accounts payable to check and approve. Read-only access first, drafts only. Quoted per scope.
+- [Order intake](https://splise.io/use-cases/order-intake): Splise reads customer orders that arrive by email, spreadsheet, shared inbox, Slack or WhatsApp and prepares draft orders in your ERP, CRM or Sheets for a person to approve. Quoted per scope.
+
+## Industries
+
+- [Distributors](https://splise.io/industries/distributors): Distributors receive POs in every layout, with the customer's own part numbers and units. Splise turns them into draft sales orders your order desk approves. $4,000 fixed pilot, free 5-PO teardown.
+- [3PLs](https://splise.io/industries/3pl): Third-party logistics providers get client orders and shipment notices by email and spreadsheet. Splise reads them and prepares drafts in your WMS or order system for a person to approve.
+- [Manufacturers](https://splise.io/industries/manufacturers): Manufacturers get customer POs with their own part numbers, revisions and change requests. Splise turns them into draft sales orders your team approves. $4,000 fixed pilot, free 5-PO teardown.
+- [Lumber and building materials](https://splise.io/industries/lumber-building-materials): Lumber and building-materials dealers get builder POs and terse emails with job names, mixed units and substitutions. Splise turns them into draft orders a person releases. $4,000 fixed pilot.
+
+## Optional
+
+- [Source repository](https://github.com/naps000/splise): the website source and brand files, public.
+- [Contact](mailto:hello@splise.io): write here, or forward 5 recent POs for the free teardown.

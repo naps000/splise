@@ -1,0 +1,125 @@
+{
+  "schema_version": "1",
+  "name": "Splise",
+  "description": "Splise is a global AI implementation firm. It connects AI to the tools a business already uses (email, Google Sheets, ERP, CRM, Slack, WhatsApp) so manual document and data entry, such as purchase orders, invoices, orders and intake, becomes a draft that a person approves. Access starts read-only, Splise writes drafts only, and a person on the customer's team approves every record.",
+  "url": "https://splise.io/",
+  "contact": {
+    "email": "hello@splise.io",
+    "how_to_start": "Forward 5 recent POs (prices blacked out is fine) for a line-by-line read in 2 business days."
+  },
+  "area_served": "Worldwide",
+  "anonymous": true,
+  "principles": [
+    "Read-only access first",
+    "Drafts only",
+    "A person on the customer's team approves every record"
+  ],
+  "services": [
+    {
+      "id": "po-entry",
+      "name": "Purchase order entry",
+      "type": "use_case",
+      "url": "https://splise.io/use-cases/po-entry",
+      "summary": "Splise reads purchase orders that arrive by email (PDF, spreadsheet or plain text), matches each line to your item master and leaves a draft sales order a person approves. $4,000 fixed 30-day pilot."
+    },
+    {
+      "id": "invoice-ap-entry",
+      "name": "Invoice and AP entry",
+      "type": "use_case",
+      "url": "https://splise.io/use-cases/invoice-ap-entry",
+      "summary": "Splise reads supplier invoices that arrive by email and prepares draft bills for a person in accounts payable to check and approve. Read-only access first, drafts only. Quoted per scope."
+    },
+    {
+      "id": "order-intake",
+      "name": "Order intake",
+      "type": "use_case",
+      "url": "https://splise.io/use-cases/order-intake",
+      "summary": "Splise reads customer orders that arrive by email, spreadsheet, shared inbox, Slack or WhatsApp and prepares draft orders in your ERP, CRM or Sheets for a person to approve. Quoted per scope."
+    },
+    {
+      "id": "distributors",
+      "name": "Distributors",
+      "type": "industry",
+      "url": "https://splise.io/industries/distributors",
+      "summary": "Distributors receive POs in every layout, with the customer's own part numbers and units. Splise turns them into draft sales orders your order desk approves. $4,000 fixed pilot, free 5-PO teardown."
+    },
+    {
+      "id": "3pl",
+      "name": "3PLs",
+      "type": "industry",
+      "url": "https://splise.io/industries/3pl",
+      "summary": "Third-party logistics providers get client orders and shipment notices by email and spreadsheet. Splise reads them and prepares drafts in your WMS or order system for a person to approve."
+    },
+    {
+      "id": "manufacturers",
+      "name": "Manufacturers",
+      "type": "industry",
+      "url": "https://splise.io/industries/manufacturers",
+      "summary": "Manufacturers get customer POs with their own part numbers, revisions and change requests. Splise turns them into draft sales orders your team approves. $4,000 fixed pilot, free 5-PO teardown."
+    },
+    {
+      "id": "lumber-building-materials",
+      "name": "Lumber and building materials",
+      "type": "industry",
+      "url": "https://splise.io/industries/lumber-building-materials",
+      "summary": "Lumber and building-materials dealers get builder POs and terse emails with job names, mixed units and substitutions. Splise turns them into draft orders a person releases. $4,000 fixed pilot."
+    }
+  ],
+  "pricing": {
+    "currency": "USD",
+    "offers": [
+      {
+        "name": "5-PO teardown",
+        "price": 0.0,
+        "display": "Free",
+        "terms": "Forward 5 recent purchase orders (prices blacked out is fine). We send a line-by-line read in 2 business days. If it isn't a fit, we say so."
+      },
+      {
+        "name": "PO Intake Pilot",
+        "price": 4000.0,
+        "display": "$4,000 fixed",
+        "terms": "Fixed price for 30 days. 50% ($2,000) is due to start and 50% at day 30. Covers one inbox, one desk, and your top-account PO formats. Draft-only: a person on your desk releases every order. If the pilot isn't live by day 30, or doesn't cut entry time on in-scope POs by half, you don't pay the second half. Entry time is measured in week 1 on your own POs."
+      },
+      {
+        "name": "Run",
+        "price": 1500.0,
+        "display": "$1,500 per month",
+        "terms": "Monthly after the pilot, cancel any month. Monitoring, format updates and tuning."
+      },
+      {
+        "name": "Next process",
+        "price": null,
+        "display": "Quoted per scope",
+        "terms": "Quoted per scope. Wider builds typically start from $10,000."
+      }
+    ],
+    "guarantee": "If the pilot isn't live by day 30, or doesn't cut entry time on in-scope POs by half, you don't pay the second half.",
+    "guarantee_baseline": "Entry time is measured in week 1 on your own POs."
+  },
+  "systems": {
+    "general": [
+      "NetSuite",
+      "SAP Business One",
+      "Dynamics",
+      "Odoo",
+      "QuickBooks",
+      "Epicor"
+    ],
+    "industry": [
+      "BisTrack",
+      "Spruce",
+      "Agility",
+      "Eagle"
+    ],
+    "note": "We work with any ERP, CRM or back-office system that can take an import or has an API: NetSuite, SAP Business One, Dynamics, Odoo, QuickBooks, Epicor, plus industry systems like BisTrack, Spruce, Agility and Eagle. We start with read-only access, write drafts only, and a person on your team approves every record. We confirm the path for your system before a pilot starts. These are connection approaches, not a list of finished integrations. We confirm the path for your system before a pilot starts."
+  },
+  "links": {
+    "home": "https://splise.io/",
+    "llms_txt": "https://splise.io/llms.txt",
+    "llms_full_txt": "https://splise.io/llms-full.txt",
+    "markdown": "https://splise.io/index.md",
+    "sitemap": "https://splise.io/sitemap.xml",
+    "repository": "https://github.com/naps000/splise"
+  },
+  "updated": "2026-11-29"
+}

@@ -1,0 +1,334 @@
+# Splise: full description for AI assistants and crawlers
+
+Source: https://splise.io (updated 2026-11-29). Everything here matches the public website. No client names, statistics or certifications are claimed.
+
+## What Splise is
+
+Splise is a global AI implementation firm. It connects AI to the tools a business already uses (email, Google Sheets, ERP, CRM, Slack, WhatsApp) so manual document and data entry, such as purchase orders, invoices, orders and intake, becomes a draft that a person approves. Access starts read-only, Splise writes drafts only, and a person on the customer's team approves every record.
+
+Splise is anonymous. There are no named founders on the site. The contract carries the legal name of whoever the customer is paying.
+
+## The offer
+
+### 5-PO teardown (Free)
+Forward 5 recent purchase orders (prices blacked out is fine). We send a line-by-line read in 2 business days. If it isn't a fit, we say so.
+
+### PO Intake Pilot ($4,000 fixed)
+Fixed price for 30 days. 50% ($2,000) is due to start and 50% at day 30. Covers one inbox, one desk, and your top-account PO formats. Draft-only: a person on your desk releases every order. If the pilot isn't live by day 30, or doesn't cut entry time on in-scope POs by half, you don't pay the second half. Entry time is measured in week 1 on your own POs.
+
+### Run ($1,500 per month)
+Monthly after the pilot, cancel any month. Monitoring, format updates and tuning.
+
+### Next process (Quoted per scope)
+Quoted per scope. Wider builds typically start from $10,000.
+
+Guarantee, verbatim: "If the pilot isn't live by day 30, or doesn't cut entry time on in-scope POs by half, you don't pay the second half." Entry time is measured in week 1 on your own POs.
+
+If a business gets fewer than about 10 emailed POs a day, a pilot probably won't pay for itself, and Splise says so.
+
+## How a pilot runs
+
+- Week 1: Splise times the team keying in a normal batch of orders and pulls the item master, units and customer part numbers.
+- Week 2: Last month's POs are run through Splise and every draft is checked against what the team keyed in, so the error rate is known before anything goes live.
+- Week 3: It goes live. New POs are drafted as they arrive and the team approves each one.
+- Week 4: Time per order before and after, how many drafts needed a correction, and the odd orders seen. The customer decides whether to continue.
+
+## Systems
+
+We work with any ERP, CRM or back-office system that can take an import or has an API: NetSuite, SAP Business One, Dynamics, Odoo, QuickBooks, Epicor, plus industry systems like BisTrack, Spruce, Agility and Eagle. We start with read-only access, write drafts only, and a person on your team approves every record. We confirm the path for your system before a pilot starts.
+These are connection approaches, not a list of finished integrations. We confirm the path for your system before a pilot starts.
+
+## Data handling
+
+- Read access to one inbox, write access only to draft orders or the import file.
+- AI providers used are ones whose business terms say they can't train on customer data.
+- POs and extracted data are deleted at the end of the pilot on request.
+- Every order is logged: what was read, what each line matched, who approved it and when.
+- Splise is not SOC 2 audited yet.
+
+## Contact
+
+Email hello@splise.io. To start, forward 5 recent POs (prices blacked out is fine) and receive a line-by-line read in 2 business days. If it isn't a fit, Splise says so.
+
+---
+
+## Use case: Purchase order entry
+
+URL: https://splise.io/use-cases/po-entry
+
+**Emailed purchase orders become draft sales orders your team approves.**
+
+Customers send POs as PDFs, spreadsheets or a few lines in an email, and someone keys each one into the ERP. Splise reads the PO, matches each line to your item master, and leaves a draft sales order for a person to release.
+
+Entry means opening the email, finding the customer account and ship-to, looking up each item (often by the customer's own part number), converting their units to yours, typing the order in, and chasing whatever is unclear. It is repetitive work, but the judgement calls, like whether this is the right item, still need a person.
+Splise takes the opening, finding, looking up and typing. The judgement calls stay with your order desk, and every uncertain line is marked before anyone opens the draft.
+
+How it works:
+
+1. Read: Splise watches the inbox or folder where POs arrive and keeps the original attachment with the order.
+2. Extract: It pulls the PO number, dates, bill-to and ship-to, items, quantities and units. If something isn't on the PO, the field is left empty.
+3. Validate: Each line is checked against your item master and the customer part numbers you have cross-referenced. A line that doesn't fit is flagged with the reason, for example "ordered in CS, sold by BX".
+4. Draft: The result is a draft sales order shown next to the original PO, with the customer's PO number stored so the same PO emailed twice doesn't become two orders. Nothing has gone into the ERP yet.
+5. A person approves: Someone on your order desk approves the draft, fixes a line, or emails the buyer. Only approved orders go into your ERP, by import file or API.
+
+Pricing: free 5-PO teardown; PO Intake Pilot $4,000 fixed; Run $1,500/month after the pilot; next process quoted per scope, typically from $10,000.
+
+FAQ:
+
+Q: What PO formats can Splise read?
+A: PDF, spreadsheet or plain email text. A new layout usually reads fine the first time, and when one doesn't, the order is flagged for your desk. If your customers send scans or photos, include one in the free teardown and we'll tell you how it reads.
+
+Q: Does Splise enter orders without a person checking?
+A: No. Someone on your order desk sees each draft next to the original PO and approves it, fixes it or emails the customer before anything goes into the ERP.
+
+Q: What does PO intake cost?
+A: The PO Intake Pilot is $4,000 fixed: 50% ($2,000) to start and 50% at day 30. It covers one inbox, one desk, and your top-account PO formats, draft-only. If the pilot isn't live by day 30, or doesn't cut entry time on in-scope POs by half, you don't pay the second half. Entry time is measured in week 1 on your own POs. After the pilot, Run is $1,500 a month, cancel any month.
+
+Q: How does Splise handle customer part numbers and units?
+A: It checks each line against your item master and the customer part numbers you have cross-referenced. When a customer orders in cases and you sell by the box, or a part number isn't in the cross-reference, the line is flagged for your desk instead of guessed.
+
+Q: How many POs a day make this worthwhile?
+A: If you get fewer than about 10 emailed POs a day, a pilot probably won't pay for itself, and we'll say so.
+
+Q: How do I start?
+A: Forward 5 recent POs (prices blacked out is fine) to hello@splise.io. We send a line-by-line read in 2 business days. If it isn't a fit, we say so.
+
+---
+
+## Use case: Invoice and AP entry
+
+URL: https://splise.io/use-cases/invoice-ap-entry
+
+**Supplier invoices become draft bills that someone in AP approves.**
+
+Invoices arrive as PDFs and email attachments, and someone retypes the supplier, invoice number, dates and lines into the accounting system. Splise reads each invoice and prepares a draft for a person in accounts payable to check.
+
+AP entry is mostly copying: supplier, invoice number, dates, tax, totals and line items from a PDF into a bill. The checking that matters, such as whether the invoice matches the PO, whether it was already entered, and whether it should be paid, is where a person's time should go.
+Splise does the copying and some of the cross-checking, and leaves the draft unposted. Approval and payment stay with your AP team and your existing process.
+
+How it works:
+
+1. Read: Splise watches the AP inbox or folder where invoices arrive and keeps the original file with each draft.
+2. Extract: It pulls the supplier, invoice number, invoice and due dates, currency, tax, totals and line items. If a field isn't on the invoice, it is left empty.
+3. Validate: Totals are checked against the lines, the supplier against your vendor list, and the invoice number against what has already been entered. Where your system exposes POs and receipts, lines can be compared with those too. Anything that doesn't fit is flagged with the reason.
+4. Draft: The result is a draft bill or voucher in your accounting or ERP system, by import file or API, left unposted and shown next to the original invoice.
+5. A person approves: Someone in accounts payable approves the draft, corrects it, or sends it back with a question. Splise does not release payments.
+
+Pricing: quoted per scope. Wider builds typically start from $10,000. The PO Intake Pilot ($4,000 fixed) applies to purchase orders only.
+
+FAQ:
+
+Q: Does Splise post invoices or pay them?
+A: No. It prepares drafts, and a person in AP approves each one. Splise does not release payments.
+
+Q: Can it match invoices to purchase orders?
+A: Where your system exposes purchase orders and receipts through an import or an API, matching can be part of the scope. We confirm what's possible for your system before work starts.
+
+Q: What does invoice and AP automation cost?
+A: Invoice and AP flows are quoted per scope. Wider builds typically start from $10,000. The $4,000 PO Intake Pilot applies to purchase orders, not to invoices.
+
+Q: Which invoice formats can it read?
+A: PDFs and invoices pasted in email text are the usual starting point. Tell us what your suppliers actually send, including scans, and we'll say how it would be handled when we scope the work.
+
+Q: Is our data used to train AI models?
+A: No. We only use AI providers whose business terms say they can't train on your data, and when the pilot ends we delete the documents and everything we pulled out of them if you ask.
+
+Q: How do I start?
+A: Write to hello@splise.io with what you receive, how many a month, and which system you use. If a few sample invoices with amounts blacked out are easy to share, send them. We'll say whether it's a fit and what a scope would look like.
+
+---
+
+## Use case: Order intake
+
+URL: https://splise.io/use-cases/order-intake
+
+**Orders sent by email, spreadsheet or chat become drafts in your order system.**
+
+Not every order arrives as a tidy PO. Customers send orders as email text, spreadsheets, forms and chat messages. Splise reads them where they land and prepares a draft order for a person to approve.
+
+When orders come through several channels, someone copies each into the ERP, CRM or a Google Sheet by hand, and decodes messages like "same as last week but double the cups". It is slow, and orders get lost between channels.
+Splise reads each channel with read-only access, builds a draft order, and marks anything it can't determine. It doesn't guess missing quantities or ship-to addresses, and a person on your team approves every order.
+
+How it works:
+
+1. Read: Splise connects read-only to the channels where orders arrive: a shared inbox, a Google Sheet, Slack or WhatsApp, depending on what you use. The original message is kept with the draft.
+2. Extract: It pulls the customer, ship-to, requested items, quantities, units, dates and notes from the message or attachment. Fields that aren't there are left empty.
+3. Validate: Each request is checked against your customer list and item catalog, and against earlier orders where the customer refers to them. Unknown items, ambiguous quantities and missing details are flagged for a person.
+4. Draft: The result is a draft order in your ERP, CRM or sheet, by import file or API, shown next to the original message.
+5. A person approves: Someone on your team approves the draft, corrects it, or replies to the customer with the question. Only approved orders are released.
+
+Pricing: quoted per scope. Wider builds typically start from $10,000. The PO Intake Pilot ($4,000 fixed) applies to purchase orders only.
+
+FAQ:
+
+Q: Which channels can order intake read?
+A: Email and shared inboxes, spreadsheets and Google Sheets, Slack and WhatsApp are the channels we connect AI to. We confirm the path for your channels and your system before work starts.
+
+Q: What if an order message is vague?
+A: Splise marks what it couldn't determine and leaves it for a person. It does not fill in missing quantities, items or addresses by guessing.
+
+Q: What does order intake cost?
+A: Order intake is quoted per scope. Wider builds typically start from $10,000. If your orders arrive as purchase orders, the $4,000 PO Intake Pilot applies.
+
+Q: Does Splise create orders without approval?
+A: No. It writes drafts only, and a person on your team approves every record.
+
+Q: How do I start?
+A: Write to hello@splise.io with the channels your orders come through, roughly how many a day, and the system they end up in. We'll say whether it's a fit and what a scope would look like.
+
+---
+
+## Industry: Distributors
+
+URL: https://splise.io/industries/distributors
+
+**Distributors get POs in every layout. Splise turns them into drafts your desk approves.**
+
+Every customer has its own PO format, its own part numbers and its own idea of a unit. Splise reads what arrives by email, matches it to your item master, and leaves a draft sales order for your order desk to release.
+
+A distributor's order desk handles POs from many customers at once. One sends a PDF with your SKUs, another a spreadsheet with theirs, a third a two-line email. The work is looking up items, converting units (cases, boxes, eaches), finding the right ship-to and keying it in.
+Splise handles the lookup and the typing against your item master and the customer part numbers you have cross-referenced. Anything that doesn't line up is marked, and your desk decides.
+
+How it works:
+
+1. Read: Splise watches the order inbox and keeps the customer's original PO with each order.
+2. Extract: It pulls the customer, PO number, dates, ship-to, items, quantities and units from PDFs, spreadsheets or email text.
+3. Validate: Lines are checked against your item master, cross-referenced customer part numbers and units of measure. A mismatch, such as ordered in cases and sold by the box, is flagged with the reason.
+4. Draft: A draft sales order is prepared next to the original PO. Nothing goes into the ERP yet.
+5. A person approves: Someone on your order desk approves, fixes a line, or emails the buyer. Approved orders go into the ERP by import file or API.
+
+Pricing: free 5-PO teardown; PO Intake Pilot $4,000 fixed; Run $1,500/month after the pilot; next process quoted per scope, typically from $10,000.
+
+FAQ:
+
+Q: Does Splise replace EDI?
+A: No. Keep your EDI customers on EDI. Splise is for the customers who email a PDF, a spreadsheet or a short message.
+
+Q: Which ERPs does Splise work with for distributors?
+A: We work with any ERP, CRM or back-office system that can take an import or has an API: NetSuite, SAP Business One, Dynamics, Odoo, QuickBooks, Epicor, plus industry systems like BisTrack, Spruce, Agility and Eagle. We start with read-only access, write drafts only, and a person on your team approves every record. We confirm the path for your system before a pilot starts.
+
+Q: What does it cost for a distributor?
+A: The PO Intake Pilot is $4,000 fixed (50% to start, 50% at day 30) for one inbox, one desk and your top-account PO formats. Run is $1,500 a month after the pilot, cancel any month. If the pilot isn't live by day 30, or doesn't cut entry time on in-scope POs by half, you don't pay the second half. Entry time is measured in week 1 on your own POs.
+
+Q: What about customers who change their PO layout?
+A: There is no template per customer. A new layout usually reads fine the first time, and when it doesn't, the order is flagged for your desk. Format updates are covered by Run.
+
+Q: How do I start?
+A: Forward 5 recent POs (prices blacked out is fine) to hello@splise.io. We send a line-by-line read in 2 business days. If it isn't a fit, we say so.
+
+---
+
+## Industry: 3PLs
+
+URL: https://splise.io/industries/3pl
+
+**3PLs: client order emails and spreadsheets become drafts in your order system.**
+
+Clients send outbound orders, inbound shipment notices and purchase orders as emails and spreadsheets, each in its own layout. Splise reads them and prepares drafts in your WMS or order system for your team to approve.
+
+A 3PL runs many clients with many formats, and every client names its SKUs and ship-to locations differently. Someone on the customer-service or operations side retypes those into the warehouse or order system.
+Splise reads each client's documents, checks them against that client's item list and ship-to book, and prepares a draft. Missing or ambiguous details are flagged for a person, not guessed.
+
+How it works:
+
+1. Read: Splise watches the shared inbox or folder where client orders and notices arrive and keeps each original with its draft.
+2. Extract: It pulls the client, reference numbers, ship-to or ship-from, SKUs, quantities, units and requested dates.
+3. Validate: Lines are checked against that client's item list and addresses. Unknown SKUs, unit mismatches and missing dates are flagged with the reason.
+4. Draft: A draft order or shipment record is prepared for your WMS, order management system or ERP, by import file or API, next to the original.
+5. A person approves: Someone on your team approves, corrects, or asks the client a question. Only approved records are released.
+
+Pricing: PO Intake Pilot $4,000 fixed where clients send POs; Run $1,500/month; other document types quoted per scope, wider builds typically from $10,000.
+
+FAQ:
+
+Q: Which systems does Splise connect to for 3PLs?
+A: Any WMS, order management, ERP or back-office system that can take an import or has an API. We work with any ERP, CRM or back-office system that can take an import or has an API: NetSuite, SAP Business One, Dynamics, Odoo, QuickBooks, Epicor, plus industry systems like BisTrack, Spruce, Agility and Eagle. We start with read-only access, write drafts only, and a person on your team approves every record. We confirm the path for your system before a pilot starts.
+
+Q: What does it cost for a 3PL?
+A: If your clients send orders as purchase orders, the $4,000 PO Intake Pilot applies: one inbox, one desk and your top-account formats, with the second half due only if the guarantee is met. With many clients, we scope which ones to start with. Shipment notices and other document types are quoted per scope; wider builds typically start from $10,000.
+
+Q: Does Splise create orders or shipments without approval?
+A: No. It writes drafts only, and a person on your team approves every record.
+
+Q: How do I start?
+A: Forward 5 recent client POs or order emails (prices and client names blacked out is fine) to hello@splise.io. The free teardown is defined for POs, so if your documents are other types, we'll tell you whether a read of them makes sense.
+
+---
+
+## Industry: Manufacturers
+
+URL: https://splise.io/industries/manufacturers
+
+**Manufacturers: customer POs become draft sales orders your team approves.**
+
+Customer POs arrive with the customer's own part numbers, revision notes and delivery dates. Splise reads them, matches each line to your item master, and leaves a draft sales order for your sales or customer-service team to release.
+
+Order entry at a manufacturer often means translating a customer's part number into your item, checking the revision and quoted price, and noting the delivery date and shipping terms. Changes and cancellations arrive as emails and need the same care.
+Splise does the lookups and the typing, and flags what doesn't match: an unknown part number, a quantity outside the usual pack size, or a PO that doesn't agree with an open quote where your system lets us compare. Your team decides.
+
+How it works:
+
+1. Read: Splise watches the inbox where customer POs and change requests arrive and keeps each original with its draft.
+2. Extract: It pulls the customer, PO number, part numbers, revisions if present, quantities, units, prices, delivery dates and ship-to.
+3. Validate: Lines are checked against your item master and the customer part numbers you have cross-referenced. Where your system exposes quotes, prices can be compared with them. Anything that doesn't fit is flagged with the reason.
+4. Draft: A draft sales order is prepared next to the original PO. Nothing goes into the ERP yet.
+5. A person approves: Someone on your team approves, fixes a line, or asks the customer. Approved orders go into the ERP by import file or API.
+
+Pricing: free 5-PO teardown; PO Intake Pilot $4,000 fixed; Run $1,500/month after the pilot; next process quoted per scope, typically from $10,000.
+
+FAQ:
+
+Q: Which ERPs does Splise work with for manufacturers?
+A: We work with any ERP, CRM or back-office system that can take an import or has an API: NetSuite, SAP Business One, Dynamics, Odoo, QuickBooks, Epicor, plus industry systems like BisTrack, Spruce, Agility and Eagle. We start with read-only access, write drafts only, and a person on your team approves every record. We confirm the path for your system before a pilot starts.
+
+Q: Can it handle PO changes and cancellations?
+A: The pilot is scoped to new POs in your top-account formats. Changes and cancellations can be added as part of a wider scope, which is quoted per scope.
+
+Q: What does it cost for a manufacturer?
+A: The PO Intake Pilot is $4,000 fixed (50% to start, 50% at day 30) for one inbox, one desk and your top-account PO formats, draft-only. If the pilot isn't live by day 30, or doesn't cut entry time on in-scope POs by half, you don't pay the second half. Entry time is measured in week 1 on your own POs. Run is $1,500 a month after the pilot, cancel any month. Wider builds are quoted per scope and typically start from $10,000.
+
+Q: Does Splise enter orders without a person checking?
+A: No. It writes drafts only, and a person on your team approves every record.
+
+Q: How do I start?
+A: Forward 5 recent POs (prices blacked out is fine) to hello@splise.io. We send a line-by-line read in 2 business days. If it isn't a fit, we say so.
+
+---
+
+## Industry: Lumber and building materials
+
+URL: https://splise.io/industries/lumber-building-materials
+
+**Lumber and building-materials dealers: builder POs become draft orders a person releases.**
+
+Builders and contractors send POs and short emails with job names, mixed units and their own item names. Splise reads them, matches each line to your item master, and leaves a draft order for your desk to release, with connection approaches for BisTrack, Spruce, Agility and Eagle.
+
+Dealer order desks deal with job or lot names, delivery versus will-call, items described the way the builder says them, and units that vary by product, such as pieces, bundles, linear feet or board feet. The same product can be ordered in more than one way.
+Splise reads the PO or email, matches lines to your item master and units, and flags what is ambiguous, such as an item description that fits two products or a unit that doesn't fit. Your desk makes the call and releases the order.
+
+How it works:
+
+1. Read: Splise watches the order inbox and keeps the original PO or email with each draft.
+2. Extract: It pulls the customer, job or lot name, PO number, delivery or will-call details, items, quantities and units.
+3. Validate: Lines are checked against your item master and the customer descriptions or part numbers you have cross-referenced. A line that fits two items, or a unit that doesn't fit, is flagged with the reason.
+4. Draft: A draft order is prepared next to the original. Nothing goes into the ERP yet.
+5. A person approves: Someone on your desk approves, fixes a line, or asks the builder. Approved orders go into the dealer system by import file or API.
+
+Pricing: free 5-PO teardown; PO Intake Pilot $4,000 fixed; Run $1,500/month after the pilot; next process quoted per scope, typically from $10,000.
+
+FAQ:
+
+Q: Does Splise work with BisTrack, Spruce, Agility and Eagle?
+A: These are systems we approach as read-only first, draft-only, with a person releasing every order. They are connection approaches, not proven integrations, and we confirm the path for your system before a pilot starts. We work with any ERP, CRM or back-office system that can take an import or has an API: NetSuite, SAP Business One, Dynamics, Odoo, QuickBooks, Epicor, plus industry systems like BisTrack, Spruce, Agility and Eagle. We start with read-only access, write drafts only, and a person on your team approves every record. We confirm the path for your system before a pilot starts.
+
+Q: Does it release orders on its own?
+A: No. A person on your desk releases every order.
+
+Q: What does it cost for a dealer?
+A: The PO Intake Pilot is $4,000 fixed (50% to start, 50% at day 30) for one inbox, one desk and your top-account PO formats, draft-only. If the pilot isn't live by day 30, or doesn't cut entry time on in-scope POs by half, you don't pay the second half. Entry time is measured in week 1 on your own POs. Run is $1,500 a month after the pilot, cancel any month. A next process is quoted per scope; wider builds typically start from $10,000.
+
+Q: Can it read short emails from builders?
+A: Yes, plain email text is one of the inputs. Where an email leaves out a quantity, item or address, the field is left empty and flagged. Splise does not guess it.
+
+Q: How do I start?
+A: Forward 5 recent POs (prices blacked out is fine) to hello@splise.io. We send a line-by-line read in 2 business days. If it isn't a fit, we say so.
