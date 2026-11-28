@@ -107,7 +107,7 @@ def footer():
   <div class="wrap">
     <span class="brand"><img class="logo-light" src="/assets/lockup-horizontal.svg" alt="Splise" width="128" height="33"><img class="logo-dark" src="/assets/lockup-horizontal-reverse.svg" alt="Splise" width="128" height="33"></span>
     <p>A global AI implementation firm. <a href="mailto:{EMAIL}">{EMAIL}</a></p>
-    <nav aria-label="Footer"><a href="/#demo">Sample walkthrough</a><a href="/#pilot">Pricing</a><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/#contact">Contact</a></nav>
+    <nav aria-label="Footer"><a href="/#demo">Sample walkthrough</a><a href="/demo">PO intake demo</a><a href="/#pilot">Pricing</a><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/#contact">Contact</a></nav>
     <div class="footer-links">
       <nav aria-label="Use cases"><b>Use cases</b>{uc}</nav>
       <nav aria-label="Industries"><b>Industries</b>{ind}</nav>
@@ -336,7 +336,7 @@ def hub_html(group):
 # ---------------------------------------------------------------- llms.txt etc.
 def all_urls():
     urls = [SITE + "/", SITE + "/use-cases"] + [url(p) for p in by_group("use-cases")] + [SITE + "/industries"] + [url(p) for p in by_group("industries")]
-    urls += [SITE + "/about", SITE + "/privacy"]
+    urls += [SITE + "/about", SITE + "/privacy", SITE + "/demo"]
     return urls
 
 
@@ -376,6 +376,8 @@ def llms_txt():
     L += ["", "## Company", "",
           "- [About](%s/about): who Splise is, how we work, the offer, and how to get in touch." % SITE,
           "- [Privacy](%s/privacy): a plain-language notice about what this website does and does not store." % SITE,
+          "", "## Demo", "",
+          "- [%s](%s): %s" % (DEMO["short"], DEMO["url"], DEMO["desc"]),
           "", "## Optional", "",
           "- [Source repository](https://github.com/naps000/splise): the website source and brand files, public.",
           "- [Contact](mailto:%s): write here, or forward 5 recent POs for the free teardown." % EMAIL, ""]
@@ -389,6 +391,9 @@ def llms_full():
          "The brand does not list founder names. Human contact is the GitHub account naps000, linked from https://splise.io/about. The contract carries the legal name of whoever the customer is paying.", "",
          "About: %s/about" % SITE,
          "Privacy notice: %s/privacy" % SITE, "",
+         "## PO intake demo", "",
+         "URL: " + DEMO["url"], "",
+         DEMO["blurb"], "",
          "## The offer", ""]
     for o in PRICING:
         L.append("### %s (%s)" % (o["name"], o["display"]))
@@ -460,7 +465,9 @@ def well_known():
         "links": {
             "home": SITE + "/", "about": SITE + "/about", "privacy": SITE + "/privacy",
             "llms_txt": SITE + "/llms.txt", "llms_full_txt": SITE + "/llms-full.txt",
-            "markdown": SITE + "/index.md", "sitemap": SITE + "/sitemap.xml", "repository": "https://github.com/naps000/splise"},
+            "markdown": SITE + "/index.md", "sitemap": SITE + "/sitemap.xml", "repository": "https://github.com/naps000/splise",
+            "demo": SITE + "/demo"},
+        "demo": {"url": DEMO["url"], "name": DEMO["short"], "summary": DEMO["desc"]},
         "updated": TODAY,
     }
 
@@ -557,8 +564,6 @@ PRIVACY_BODY = """\
 
 
 if __name__ == "__main__":
-    if "--with-demo" in sys.argv:
-        SITEMAP_EXTRA.append(SITE + "/demo")
     for p in PAGES:
         write("%s/%s.html" % (p["group"], p["slug"]), page_html(p))
     for g in HUBS:

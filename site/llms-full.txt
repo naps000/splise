@@ -11,6 +11,12 @@ The brand does not list founder names. Human contact is the GitHub account naps0
 About: https://splise.io/about
 Privacy notice: https://splise.io/privacy
 
+## PO intake demo
+
+URL: https://splise.io/demo
+
+A sandbox at https://splise.io/demo. A visitor picks a fictional sample purchase order or uploads one. A small AI model actually reads the document. Plain code then matches each line against a made-up lumber and building-materials item master (fictional USD prices, not quotes). The draft appears in a mock ERP screen, labelled as a mock, with no vendor names. Releasing the draft only marks it in the browser; nothing is sent to any system. Every sample is labelled “Sample, not a client job.”
+
 ## The offer
 
 ### 5-PO teardown (Free)

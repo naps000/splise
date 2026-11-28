@@ -122,7 +122,13 @@
     "llms_full_txt": "https://splise.io/llms-full.txt",
     "markdown": "https://splise.io/index.md",
     "sitemap": "https://splise.io/sitemap.xml",
-    "repository": "https://github.com/naps000/splise"
+    "repository": "https://github.com/naps000/splise",
+    "demo": "https://splise.io/demo"
+  },
+  "demo": {
+    "url": "https://splise.io/demo",
+    "name": "PO intake demo",
+    "summary": "A sandbox demo: pick a fictional sample purchase order or upload one. A small AI model actually reads the document, code matches each line to a made-up lumber-yard item master, and you release the draft in your browser. Nothing is sent to any system."
   },
   "updated": "2026-11-29"
 }

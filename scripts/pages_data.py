@@ -255,3 +255,23 @@ HOME = {
   "title": "Splise | AI implementation for manual document and data entry",
   "desc": "Splise is a global AI implementation firm. We connect AI to the tools a business already uses so POs, invoices and intake forms become drafts a person approves. Start with a free 5-PO teardown, or a $4,000 30-day PO intake pilot.",
 }
+
+
+# Public sandbox at /demo (not a generated HTML page; the files live in site/demo/).
+DEMO = {
+    "short": "PO intake demo",
+    "title": "PO intake demo | Splise",
+    "url": SITE + "/demo",
+    "desc": (
+        "A sandbox demo: pick a fictional sample purchase order or upload one. A small AI model actually reads "
+        "the document, code matches each line to a made-up lumber-yard item master, and you release the draft in "
+        "your browser. Nothing is sent to any system."
+    ),
+    "blurb": (
+        "A sandbox at https://splise.io/demo. A visitor picks a fictional sample purchase order or uploads one. "
+        "A small AI model actually reads the document. Plain code then matches each line against a made-up lumber "
+        "and building-materials item master (fictional USD prices, not quotes). The draft appears in a mock ERP "
+        "screen, labelled as a mock, with no vendor names. Releasing the draft only marks it in the browser; "
+        "nothing is sent to any system. Every sample is labelled “Sample, not a client job.”"
+    ),
+}
