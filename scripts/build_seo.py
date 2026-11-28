@@ -351,7 +351,7 @@ SUMMARY = ("Splise is a global AI implementation firm. It connects AI to the too
 
 def llms_txt():
     L = ["# Splise", "", "> " + SUMMARY, "",
-         "The brand does not list founder names. A human contact is linked from the About page: the GitHub account naps000. "
+         "The brand does not list founder names. You can reach the human behind Splise on X (https://x.com/naps000) or write to hello@splise.io. "
          "The contract carries the legal name of whoever the customer pays. "
          "The flagship offer is a fixed-price 30-day PO intake pilot. Contact: %s." % EMAIL, "",
          "## Offer and pricing", "",
@@ -391,7 +391,7 @@ def llms_full():
     L = ["# Splise: full description for AI assistants and crawlers", "",
          "Source: %s (updated %s). Everything here matches the public website. No client names, statistics or certifications are claimed." % (SITE, TODAY), "",
          "## What Splise is", "", SUMMARY, "",
-         "The brand does not list founder names. Human contact is the GitHub account naps000, linked from https://splise.io/about. The contract carries the legal name of whoever the customer is paying.", "",
+         "The brand does not list founder names. You can reach the human behind Splise on X (https://x.com/naps000) or write to hello@splise.io. The contract carries the legal name of whoever the customer is paying.", "",
          "About: %s/about" % SITE,
          "Privacy notice: %s/privacy" % SITE, "",
          "## PO intake demo", "",

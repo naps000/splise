@@ -2,7 +2,7 @@
 
 > Splise is a global AI implementation firm. It connects AI to the tools a business already uses (email, Google Sheets, ERP, CRM, Slack, WhatsApp) so manual document and data entry, such as purchase orders, invoices, orders and intake, becomes a draft that a person approves. Access starts read-only, Splise writes drafts only, and a person on the customer's team approves every record.
 
-The brand does not list founder names. A human contact is linked from the About page: the GitHub account naps000. The contract carries the legal name of whoever the customer pays. The flagship offer is a fixed-price 30-day PO intake pilot. Contact: hello@splise.io.
+The brand does not list founder names. You can reach the human behind Splise on X (https://x.com/naps000) or write to hello@splise.io. The contract carries the legal name of whoever the customer pays. The flagship offer is a fixed-price 30-day PO intake pilot. Contact: hello@splise.io.
 
 ## Offer and pricing
 
