@@ -77,7 +77,8 @@ function tokens(s) {
 
 // ---------- feature extraction ----------
 const PANEL_WORDS = /\b(osb|plywood|cdx|acx|drywall|sheathing|subfloor|tg|typex|mr)\b/;
-const THICK = ['7/16', '15/32', '19/32', '23/32', '1/2', '5/8', '3/4'];
+// Nominal panel thickness as builders write it -> actual thickness in the item master.
+const NOMINAL_TH = { '3/4': '23/32', '5/8': '19/32', '1/2': '15/32' };
 
 export function features(desc) {
   const n = norm(String(desc || '').replace(/\s+x\s*\d+\s*(?:sht|shts|sheets?|pcs?|ea|bx|box|bags?|rolls?)\.?\s*$/i, '')).replace(/'|’/g, "'");
@@ -151,9 +152,9 @@ function scoreItem(entry, lf, ltk) {
   if (it.panel) {
     if (lf.th) {
       if (lf.th === it.panel.th) boost = 0.35;
-      else if (lf.th === '3/4' && it.panel.th === '23/32') {
+      else if (NOMINAL_TH[lf.th] === it.panel.th && !it.tags.includes('drywall')) {
         boost = 0.35;
-        flags.push('nominal34');
+        flags.push('nominal');
       } else return { s: 0 };
     } else {
       fs *= 0.6;
@@ -299,7 +300,7 @@ export function matchLine(line) {
     for (const fl of best.flags || []) {
       if (fl === 'nolen') { ok = false; reasons.push('No length given on the PO.'); }
       if (fl === 'noth') { ok = false; reasons.push('No thickness given on the PO.'); }
-      if (fl === 'nominal34') { ok = false; reasons.push('3/4 read as 23/32 (the actual thickness of a nominal 3/4 panel).'); }
+      if (fl === 'nominal') { ok = false; reasons.push(`${lf.th} read as ${NOMINAL_TH[lf.th]} (the actual thickness of a nominal ${lf.th} panel).`); }
       if (fl === 'lenmismatch') { ok = false; reasons.push(`The PO length (${lf.lenFt} ft) isn't stocked for this item.`); }
     }
   }
