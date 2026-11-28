@@ -1,8 +1,11 @@
 # Splise
 
-Splise turns the purchase orders your customers email in (PDF, spreadsheet or a plain email) into draft sales orders for distributors. It finds the customer account and ship-to, matches each line to your item master, including the customer's own part numbers and units, and marks anything that looks off. Someone on your order desk approves every order before it goes into the ERP.
+Splise turns the purchase orders your customers email in (PDF, spreadsheet or a plain email) into draft sales orders for distributors. It finds the customer account and ship-to, matches each line to your item master, including the customer's own part numbers and units, and marks anything that looks off. Someone on your order desk releases every order before it goes into the ERP.
+
+We're starting with US lumber and building-materials dealers who run BisTrack, Spruce, Agility or Eagle. On those systems, and on any ERP that can take a sales order import or API, we begin with read-only access and write drafts only.
 
 Website: https://splise.io
+Contact: hello@splise.io
 
 ## How it works
 
@@ -12,13 +15,14 @@ Website: https://splise.io
 4. **Review (your desk).** You see the draft next to the PDF and approve it, fix a line, or email the buyer a question.
 5. **Save.** Approved orders go into your ERP by import file or API. The customer's PO number is stored, so a PO emailed twice doesn't become two orders.
 
-It works with ERPs that take sales orders by import file or API, including NetSuite, Acumatica, Business Central, Prophet 21 and Sage 100. During the pilot Splise doesn't connect to your ERP; your team loads an import file.
+We confirm the path for your system before a pilot starts. We don't treat a connection as a finished integration until we've checked it.
 
 ## Pricing
 
-- **Sample test, free.** Send 20 POs you've already keyed in. Within 5 business days you get the drafts back with every wrong line marked.
-- **Pilot, $3,000 for 30 days.** One inbox and one PO layout, into one system. $1,500 is due at the start and the other $1,500 only if the measured review time beats the entry time clocked in week 1.
-- **Monthly service, from $500 a month.** Fixes when a customer changes their PO, new layouts added, and a monthly report.
+- **5-PO teardown, free.** Forward 5 recent POs (prices blacked out is fine). We send a line-by-line read in 2 business days. If it isn't a fit, we say so.
+- **PO Intake Pilot, $4,000 fixed.** 50% ($2,000) to start, 50% at day 30. One inbox, one desk, your top-account PO formats, draft-only. If the pilot isn't live by day 30, or doesn't cut entry time on in-scope POs by half, you don't pay the second half. Entry time is measured in week 1 on your own POs.
+- **Run, $1,500 a month** after the pilot, cancel any month. Monitoring, format updates and tuning.
+- **Next process**, quoted per scope. Wider builds typically start from $10,000.
 
 If you get fewer than about 10 emailed POs a day, a pilot probably won't pay for itself.
 
@@ -33,4 +37,4 @@ If you get fewer than about 10 emailed POs a day, a pilot probably won't pay for
 
 ## Contact
 
-Use the form at https://splise.io/#contact.
+Email hello@splise.io, or use the form at https://splise.io/#contact, which opens a message in your email app. Attach the POs in the email before you send.
