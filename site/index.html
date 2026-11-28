@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Splise</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Splise turns the purchase orders your customers email you into draft sales orders, matched to your catalog and checked by a person. Live in 30 days, inside the systems you already run.">
+<link rel="canonical" href="https://splise.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://splise.io/">
+<meta property="og:title" content="Splise: your order desk, minus the retyping">
+<meta property="og:description" content="Emailed purchase orders become draft sales orders, matched to your catalog. A person approves every one. Live in 30 days.">
+<meta property="og:image" content="https://splise.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F3F5F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1A2E" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://splise.io/#org",
+      "name": "Splise",
+      "url": "https://splise.io/",
+      "logo": "https://splise.io/assets/mark.svg",
+      "slogan": "AI, spliced into the work you already do.",
+      "description": "Splise is an AI implementation agency. It connects AI to the email, spreadsheets, ERP and accounting tools a company already uses, starting with turning emailed purchase orders into draft sales orders."
+    },
+    {
+      "@type": "Service",
+      "@id": "https://splise.io/#order-intake",
+      "name": "Order intake automation",
+      "serviceType": "Purchase order to sales order automation",
+      "provider": { "@id": "https://splise.io/#org" },
+      "areaServed": "Worldwide",
+      "audience": { "@type": "BusinessAudience", "audienceType": "Distributors and wholesalers with 50 to 500 staff" },
+      "description": "Splise reads purchase orders that customers send by email, matches each line to the distributor's catalog and units of measure, flags anything unclear, and prepares a draft sales order for a person to approve before it is saved to the ERP.",
+      "offers": [
+        { "@type": "Offer", "name": "30-day pilot", "priceCurrency": "USD", "price": "3000", "description": "One inbox, one purchase order format, one destination system, measured against your current time per order." },
+        { "@type": "Offer", "name": "Run and improve", "priceCurrency": "USD", "price": "500", "description": "Monthly monitoring, fixes for new document formats, and support. Starting price per month." }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Which ERP systems does Splise work with?", "acceptedAnswer": { "@type": "Answer", "text": "Any system that can take orders by file import or by API. Many distribution ERPs can import sales orders from a CSV file, and that is often how a pilot starts. We confirm the exact path for your system before the pilot begins." } },
+        { "@type": "Question", "name": "Does AI enter orders without a person checking?", "acceptedAnswer": { "@type": "Answer", "text": "No. Splise prepares a draft. A person on your team sees the draft next to the original PDF and approves it, corrects it, or asks the customer before anything is saved." } },
+        { "@type": "Question", "name": "What does the pilot cost?", "acceptedAnswer": { "@type": "Answer", "text": "Pilots start at $3,000 for one inbox, one purchase order format and one destination, over 30 days. After that, running and improving the workflow starts at $500 a month." } },
+        { "@type": "Question", "name": "Is our data used to train AI models?", "acceptedAnswer": { "@type": "Answer", "text": "No. Splise uses AI providers under terms that exclude customer data from model training, keeps only what the workflow needs, and deletes pilot data on request." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Splise home">
+      <img class="logo-light" src="assets/lockup-horizontal.svg" alt="Splise" width="117" height="30">
+      <img class="logo-dark" src="assets/lockup-horizontal-reverse.svg" alt="Splise" width="117" height="30">
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a class="nav-link" href="#demo">Demo</a>
+      <a class="nav-link" href="#how">How it works</a>
+      <a class="nav-link" href="#pilot">Pilot and pricing</a>
+      <a class="nav-link" href="#questions">Questions</a>
+      <a class="btn btn-primary btn-small" href="#contact">Send us a PO</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Your order desk, minus the retyping.</h1>
+      <p class="lede">Splise reads the purchase orders your customers email you, matches every line to your catalog, and puts a draft sales order in front of your team. A person checks it and approves. Live in 30 days, inside the systems you already run.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="#demo">Try the demo</a>
+        <a class="btn btn-ghost" href="#contact">Send us a PO</a>
+      </div>
+      <ul class="facts" aria-label="At a glance">
+        <li>Works from your order inbox</li>
+        <li>Your ERP stays</li>
+        <li>A person approves every order</li>
+      </ul>
+    </div>
+    <div class="hero-visual" id="hero-visual" aria-hidden="true">
+      <div class="poster"><img src="assets/mark.svg" alt=""></div>
+      <div class="hero-caption"><span>emails, PDFs, sheets</span><span>one clean order</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="today" aria-labelledby="today-h">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="label">The job today</p>
+      <h2 id="today-h">Every emailed PO gets opened, read and typed in again.</h2>
+    </div>
+    <div class="job">
+      <ol class="steps-manual">
+        <li><span class="n">1</span><span>Open the email and the PDF</span><span class="who splise">Splise</span></li>
+        <li><span class="n">2</span><span>Find the customer account and ship-to address</span><span class="who splise">Splise</span></li>
+        <li><span class="n">3</span><span>Look up each item, often by the customer’s own code or a loose description</span><span class="who splise">Splise</span></li>
+        <li><span class="n">4</span><span>Convert cases, boxes and units to how you sell them</span><span class="who splise">Splise</span></li>
+        <li><span class="n">5</span><span>Type the order into the ERP</span><span class="who splise">Splise drafts it</span></li>
+        <li><span class="n">6</span><span>Decide what’s unclear and approve</span><span class="who team">Your team</span></li>
+      </ol>
+      <div class="job-aside">
+        <p class="big">Splise does the first five. Your team keeps the decision.</p>
+        <p>The draft lands next to the original document, with anything unclear already flagged. Your order desk checks, fixes or asks the customer, then approves. Nothing is saved until a person says so.</p>
+        <p><a href="#demo">See it on two sample orders</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band section" id="demo" aria-labelledby="demo-h">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="label">Live demo</p>
+      <h2 id="demo-h">Two orders came in. Review them the way your team would.</h2>
+      <p>The first one is clean. The second has the kind of problems your order desk sees every day. Pick an email to start.</p>
+    </div>
+
+    <div class="app" id="app">
+      <div class="app-bar">
+        <div class="title"><img src="assets/favicon.svg" alt="" width="20" height="20"><span>Order intake · Example Packaging Co.</span></div>
+        <div class="pipeline" id="pipeline" aria-label="Progress">
+          <span data-step="receive">Receive</span><span data-step="read">Read</span><span data-step="check">Check</span><span data-step="review">Review</span><span data-step="save">Save</span>
+        </div>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Demo panes">
+        <button role="tab" id="tab-inbox" aria-controls="pane-inbox" aria-selected="true" data-pane="inbox">Inbox</button>
+        <button role="tab" id="tab-doc" aria-controls="pane-doc" aria-selected="false" data-pane="doc">Original PO</button>
+        <button role="tab" id="tab-draft" aria-controls="pane-draft" aria-selected="false" data-pane="draft">Draft order</button>
+      </div>
+      <div class="app-body">
+        <div class="pane is-shown" id="pane-inbox" data-pane="inbox">
+          <div class="pane-head"><span>orders@ inbox</span><span id="inbox-count">2 new</span></div>
+          <ul class="inbox" id="inbox"></ul>
+          <div class="inbox-foot">
+            <button class="btn btn-ghost btn-small" type="button" id="show-catalog">View your catalog</button>
+            <button class="btn btn-ghost btn-small" type="button" id="reset-demo">Reset demo</button>
+          </div>
+        </div>
+        <div class="pane" id="pane-doc" data-pane="doc">
+          <div class="pane-head"><span id="doc-name">Original document</span><span>as received</span></div>
+          <div class="doc-wrap" id="doc"><p class="doc-empty">Pick an email to open its purchase order.</p></div>
+        </div>
+        <div class="pane" id="pane-draft" data-pane="draft">
+          <div class="pane-head"><span>Draft sales order</span><span id="draft-status">waiting</span></div>
+          <div class="draft" id="draft">
+            <p class="doc-empty">Splise’s draft will appear here, matched to your catalog.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="demo-note">
+      <span>All companies, products and numbers in this demo are fictional.</span>
+      <span>The demo runs in your browser with prepared results. In a pilot, Splise reads your real documents.</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="label">How it works</p>
+      <h2 id="how-h">Five steps. A person owns the fourth.</h2>
+      <p>AI reads the documents. Your catalog and rules decide what’s valid. Your team decides what’s right.</p>
+    </div>
+    <ol class="flow">
+      <li><span class="n">1</span><h3>Receive</h3><p>Splise watches the inbox or folder where POs arrive and keeps the original attachment.</p></li>
+      <li><span class="n">2</span><h3>Read</h3><p>It pulls the PO number, dates, ship-to, items and quantities. Anything missing stays blank.</p></li>
+      <li><span class="n">3</span><h3>Check</h3><p>Every line is matched to your catalog, units and customer codes. Mismatches are flagged with the reason.</p></li>
+      <li class="person"><span class="tag">Your team</span><h3>Review</h3><p>Draft and source side by side. Approve, correct, or send the customer a question.</p></li>
+      <li><span class="n">5</span><h3>Save</h3><p>The approved order goes into your system. The PO number is recorded so a resend never creates a duplicate.</p></li>
+    </ol>
+    <div class="rules">
+      <div><h3>Inside your tools</h3><p>Orders still land in your ERP, through its import or API. Your team keeps working where it works today.</p></div>
+      <div><h3>Measured from day one</h3><p>We time your real order entry before the pilot, then the review time after. You see both numbers.</p></div>
+      <div><h3>Run, not handed off</h3><p>When a customer changes their PO layout, we adjust it. You don’t maintain scripts.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="pilot" aria-labelledby="pilot-h" style="background: var(--sunken);">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="label">Pilot and pricing</p>
+      <h2 id="pilot-h">One inbox. Thirty days. A number at the end.</h2>
+      <p>The pilot is small on purpose: one inbox, one PO format, one destination. If it doesn’t save your team time, you’ll know, and you won’t have committed to anything else.</p>
+    </div>
+    <div class="pilot">
+      <ol class="weeks">
+        <li><span class="wk">Week 1</span><p><b>Watch and measure</b><span>We watch your team enter real orders and time it. We map your catalog, units and customer codes.</span></p></li>
+        <li><span class="wk">Week 2</span><p><b>Build on past orders</b><span>We run last month’s processed POs through Splise and compare every draft with what your team actually entered.</span></p></li>
+        <li><span class="wk">Week 3</span><p><b>Live, with review</b><span>New orders get drafted as they arrive. Your team reviews and approves each one.</span></p></li>
+        <li><span class="wk">Week 4</span><p><b>Results and decision</b><span>Time per order before and after, corrections, and the exceptions we saw. Then you decide.</span></p></li>
+      </ol>
+      <div class="prices">
+        <div class="price main">
+          <div class="top"><h3>Pilot</h3><p class="amt">$3,000 <small>one time</small></p></div>
+          <ul><li>One inbox, one PO format, one destination</li><li>Tested on your past orders before going live</li><li>Before and after time per order, in writing</li></ul>
+        </div>
+        <div class="price">
+          <div class="top"><h3>Run and improve</h3><p class="amt">from $500 <small>per month</small></p></div>
+          <ul><li>Monitoring and fixes when a document format changes</li><li>New customer layouts added as they show up</li><li>Monthly report on volume, time and exceptions</li></ul>
+        </div>
+        <div class="price">
+          <div class="top"><h3>Next process</h3><p class="amt"><small>quoted after the first one works</small></p></div>
+          <ul><li>Delivery notes, invoices, customer follow-ups</li></ul>
+        </div>
+        <div class="guarantee">
+          <b>If the pilot doesn’t cut your time per order, you don’t pay for the second half.</b>
+          <p>Half the pilot fee is due to start. The other half is due only if the measured review time beats your current entry time.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="trust" aria-labelledby="trust-h">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="label">How we handle your data</p>
+      <h2 id="trust-h">Read access where we need it. Nothing more.</h2>
+    </div>
+    <div class="trust">
+      <div><b>A person approves</b><p>Nothing reaches your ERP or your customer without someone on your team approving it.</p></div>
+      <div><b>Least access</b><p>Read access to one inbox or folder. Write access only to draft orders or the import file.</p></div>
+      <div><b>No model training</b><p>We use AI providers whose terms exclude your data from training their models.</p></div>
+      <div><b>Your data, deleted</b><p>Pilot documents and extracted data are deleted on request when the pilot ends.</p></div>
+      <div><b>Every decision logged</b><p>What was read, what was matched, who approved, and when. You can audit any order.</p></div>
+      <div><b>A real contract</b><p>Splise is a faceless brand, not a faceless company. Agreements are signed by a named legal entity.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="questions" aria-labelledby="faq-h" style="padding-top: 0;">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="label">Questions</p>
+      <h2 id="faq-h">What order desks ask us first.</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Which ERP systems do you work with?</summary><p>Any system that can take orders by file import or by API. Many distribution ERPs can import sales orders from a CSV file, and that’s often how a pilot starts. We confirm the exact path for your system before the pilot begins, and we tell you plainly if we can’t.</p></details>
+      <details><summary>What happens when a customer sends a different PO layout?</summary><p>Splise reads documents by meaning, not by fixed positions, so most new layouts work. When one doesn’t, it’s flagged for review instead of guessed, and we tune it as part of the monthly run.</p></details>
+      <details><summary>How accurate is it?</summary><p>We don’t quote a number before we’ve seen your orders. In week 2 we run your past POs through Splise and compare every draft with what your team actually entered. You get that accuracy figure before anything goes live.</p></details>
+      <details><summary>We already use EDI with some customers. Does this replace it?</summary><p>No. EDI keeps doing its job. Splise handles the orders that arrive as emails, PDFs and spreadsheets, which EDI doesn’t cover.</p></details>
+      <details><summary>Why is Splise anonymous?</summary><p>The brand is faceless so the work speaks for itself. When you sign, you sign with a named legal entity, and you’ll know exactly who is accountable.</p></details>
+      <details><summary>What do you need from us to start?</summary><p>One sample PO, a catalog export, and an hour with someone from the order desk. We’ll come back with a fixed pilot scope and price.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band section" id="contact" aria-labelledby="contact-h">
+  <div class="wrap contact">
+    <div>
+      <h2 id="contact-h">Send us one PO. We’ll send back the draft.</h2>
+      <p class="lede">Remove anything sensitive if you like. We’ll show you what Splise reads from it, what it would flag, and what the pilot would cost.</p>
+    </div>
+    <form class="form" id="contact-form" action="#" method="post" novalidate>
+      <div class="row2">
+        <label for="c-name">Name<input id="c-name" name="name" autocomplete="name" required></label>
+        <label for="c-email">Work email<input id="c-email" name="email" type="email" autocomplete="email" required></label>
+      </div>
+      <label for="c-company">Company<input id="c-company" name="company" autocomplete="organization"></label>
+      <label for="c-volume">Emailed POs per day
+        <select id="c-volume" name="volume">
+          <option value="">Choose one</option>
+          <option>Under 10</option>
+          <option>10 to 30</option>
+          <option>30 to 100</option>
+          <option>More than 100</option>
+        </select>
+      </label>
+      <label for="c-file">A sample PO <span class="small">PDF, image or spreadsheet. Optional.</span><input id="c-file" name="po" type="file" accept=".pdf,.png,.jpg,.jpeg,.xlsx,.xls,.csv"></label>
+      <label for="c-msg">Anything we should know <span class="small">Optional</span><textarea id="c-msg" name="message"></textarea></label>
+      <button class="btn btn-primary" type="submit">Send</button>
+      <p class="small" id="form-note">We reply within one business day.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span class="brand"><img class="logo-light" src="assets/lockup-horizontal.svg" alt="Splise" width="94" height="24"><img class="logo-dark" src="assets/lockup-horizontal-reverse.svg" alt="Splise" width="94" height="24"></span>
+    <p>AI, spliced into the work you already do.</p>
+    <nav aria-label="Footer"><a href="#demo">Demo</a><a href="#pilot">Pricing</a><a href="#trust">Data</a><a href="#contact">Contact</a></nav>
+    <p>© 2026 Splise</p>
+  </div>
+</footer>
+
+<script src="demo.js" defer></script>
+<script type="module" src="hero.js"></script>
+</body>
+</html>
