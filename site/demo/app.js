@@ -146,19 +146,43 @@ function renderSource() {
   const d = state.doc;
   $('#src-tag').textContent = d.sample ? 'Sample, not a client job' : d.label;
   const body = $('#source-body');
-  if (d.kind === 'pdf') body.innerHTML = `<iframe title="Source PDF" src="${d.url}#view=FitH"></iframe>`;
+  if (d.kind === 'pdf') renderPdf(body, d);
   else if (d.kind === 'image') body.innerHTML = `<img alt="Source document image" src="${d.url}">`;
   else body.innerHTML = `<pre>${esc(d.text)}</pre>`;
 }
 
+// PDFs are drawn with pdf.js so they show on phones too; if it can't load, fall back to the browser's viewer.
+const PDFJS = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/';
+async function renderPdf(body, d) {
+  body.innerHTML = `<p class="pdf-note small muted"><a href="${d.url}" target="_blank" rel="noopener">Open the PDF in a new tab</a></p>`;
+  try {
+    const pdfjs = await import(PDFJS + 'pdf.min.mjs');
+    pdfjs.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.mjs';
+    const pdf = await pdfjs.getDocument({ data: Uint8Array.from(atob(d.data), (c) => c.charCodeAt(0)) }).promise;
+    for (let i = 1; i <= Math.min(pdf.numPages, 3); i++) {
+      const page = await pdf.getPage(i);
+      const base = page.getViewport({ scale: 1 });
+      const scale = (Math.max(body.clientWidth, 320) / base.width) * (window.devicePixelRatio || 1);
+      const vp = page.getViewport({ scale });
+      const c = document.createElement('canvas');
+      c.width = vp.width; c.height = vp.height; c.className = 'pdf-page';
+      c.setAttribute('aria-label', `Page ${i} of the source PDF`);
+      await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+      body.appendChild(c);
+    }
+  } catch {
+    body.insertAdjacentHTML('beforeend', `<iframe title="Source PDF" src="${d.url}#view=FitH"></iframe>`);
+  }
+}
+
 function renderResult() {
+  $('#erp-msg').innerHTML = '';
+  $('#erp').classList.remove('released');
+  $('#erp-state').textContent = 'Draft';
   renderSource();
   renderHead();
   renderLines();
   $('#raw').textContent = JSON.stringify({ model: state.data.model, usage: state.data.usage, timing: state.data.timing, extracted: state.data.extracted }, null, 2);
-  $('#erp-msg').innerHTML = '';
-  $('#erp').classList.remove('released');
-  $('#erp-state').textContent = 'Draft';
 }
 
 function fld(label, value, cls = '') {

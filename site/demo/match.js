@@ -286,7 +286,7 @@ export function matchLine(line) {
       qty: null,
       uom: null,
       reasons: [line.sku ? `SKU "${line.sku}" isn't in the item master and nothing in the catalog matches the description.` : 'Nothing in the item master matches this description.', 'Pick an item or remove the line.'],
-      candidates: candidates.filter((c) => c.score >= 0.2),
+      candidates: candidates.filter((c) => c.score >= 0.3),
       score: best ? best.s : 0,
     };
   }
