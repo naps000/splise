@@ -14,9 +14,13 @@ releases a draft in a mock ERP screen. Release only changes the page; nothing is
 | `test-match.mjs` | Quick matcher check: `npm run test:match` from `site/`. Not deployed. |
 | `../api/extract.js` | The only server code: size checks, per-IP rate limit, one model call through Vercel AI Gateway, then matching. |
 
-Cost guardrails: user-triggered only (no cron or background work), `google/gemini-2.5-flash-lite` by default
-(override with `DEMO_MODEL`), 5 reads per IP per 10 minutes, a daily cap per function instance (`DEMO_DAILY_CAP`,
-default 300), files up to 3 MB, PDFs up to 3 pages, pasted text up to 12,000 characters. The rate limits live in
-function memory, so they reset when an instance recycles; the AI Gateway credit balance is the hard ceiling.
+Cost guardrails: user-triggered only (no cron or background work), `google/gemini-2.5-flash` with thinking off by
+default (override with `DEMO_MODEL`; `gemini-2.5-flash-lite` was tried first but put quantities in the wrong place on
+shorthand email lines), about $0.002-0.003 per read at list prices, 5 reads per IP per 10 minutes and a daily cap
+(`DEMO_DAILY_CAP`, default 300), files up to 3 MB, PDFs up to 3 pages, pasted text up to 12,000 characters.
+The limits live in function memory, so they are per running instance and reset when it recycles: best effort, not a
+hard guarantee. For a hard per-IP limit, add the Hobby-included WAF rate-limit rule (Firewall → New rule: path equals
+`/api/extract` and method equals `POST`, Rate limit, fixed window 600 s, 5 requests, key IP, action 429). The AI
+Gateway credit balance (or a Gateway budget) is the spend ceiling behind both.
 Auth is the deployment's Vercel OIDC token (no API key in the repo). If neither OIDC nor `AI_GATEWAY_API_KEY`
 is available, the page says "AI extraction is not configured" and reads nothing.

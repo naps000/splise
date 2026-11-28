@@ -101,7 +101,7 @@ async function loadConfig() {
     b.hidden = false;
     b.textContent = 'AI extraction is not configured on this deployment, so the Read button is off. Nothing on this page will show model output until it is.';
   } else {
-    $('#foot-model').textContent = `Model: ${state.config.model} via Vercel AI Gateway · ${state.config.limits.perIp} per visitor`;
+    $('#foot-model').textContent = `Model: ${state.config.model} via Vercel AI Gateway`;
   }
 }
 
