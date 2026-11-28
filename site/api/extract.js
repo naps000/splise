@@ -7,7 +7,7 @@ import { generateText, Output } from 'ai';
 import { z } from 'zod';
 import { matchOrder } from '../demo/match.js';
 
-const MODEL = process.env.DEMO_MODEL || 'google/gemini-2.5-flash-lite';
+const MODEL = process.env.DEMO_MODEL || 'google/gemini-2.5-flash';
 const MAX_BYTES = 3 * 1024 * 1024; // 3 MB per file (base64 body stays under Vercel's 4.5 MB limit)
 const MAX_PDF_PAGES = 3;
 const MAX_TEXT = 12000;
@@ -140,6 +140,8 @@ export async function POST(req) {
       output: Output.object({ schema: OrderSchema }),
       messages: [{ role: 'user', content: [{ type: 'text', text: 'Read this purchase order.' }, part] }],
       temperature: 0,
+      // No hidden reasoning: keeps each read fast and cheap.
+      providerOptions: { google: { thinkingConfig: { thinkingBudget: 0 } } },
       maxOutputTokens: 4000,
       maxRetries: 1,
       abortSignal: AbortSignal.timeout(45000),
