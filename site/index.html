@@ -3,16 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Splise</title>
+<title>Splise | AI implementation for manual document and data entry</title>
 <meta name="description" content="Splise is a global AI implementation firm. We connect AI to the tools a business already uses so POs, invoices and intake forms become drafts a person approves. Start with a free 5-PO teardown, or a $4,000 30-day PO intake pilot.">
 <link rel="canonical" href="https://splise.io/">
 <link rel="alternate" type="text/markdown" href="https://splise.io/index.md">
+<link rel="alternate" type="text/plain" href="https://splise.io/llms.txt" title="llms.txt">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://splise.io/">
 <meta property="og:title" content="Splise: AI connected to the tools you already use">
 <meta property="og:description" content="A global AI implementation firm. We turn POs, invoices and intake documents into drafts in the systems you already run. A person on your team approves the step that matters.">
+<meta property="og:site_name" content="Splise">
 <meta property="og:image" content="https://splise.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Splise: AI connected to the tools you already use">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Splise: AI connected to the tools you already use">
+<meta name="twitter:description" content="A global AI implementation firm. We turn POs, invoices and intake documents into drafts in the systems you already run. A person on your team approves the step that matters.">
+<meta name="twitter:image" content="https://splise.io/assets/og.png">
+<meta name="twitter:image:alt" content="Splise: AI connected to the tools you already use">
 <meta name="theme-color" content="#F3F5F8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0B1A2E" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -23,6 +32,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="pages.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -32,34 +42,186 @@
       "@id": "https://splise.io/#org",
       "name": "Splise",
       "url": "https://splise.io/",
-      "logo": "https://splise.io/assets/mark.svg",
-      "description": "Splise is a global AI implementation firm. It connects AI to the tools a business already uses (email, spreadsheets, ERP, CRM and other back-office systems) so manual document and data entry becomes a draft a person approves."
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://splise.io/assets/logo-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "description": "Splise is a global AI implementation firm. It connects AI to the tools a business already uses (email, spreadsheets, ERP, CRM and other back-office systems) so manual document and data entry becomes a draft a person approves.",
+      "image": "https://splise.io/assets/og.png",
+      "email": "hello@splise.io",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "sales",
+        "email": "hello@splise.io",
+        "availableLanguage": "English"
+      },
+      "sameAs": [
+        "https://github.com/naps000/splise"
+      ],
+      "slogan": "AI connected to the tools you already use"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://splise.io/#website",
+      "url": "https://splise.io/",
+      "name": "Splise",
+      "publisher": {
+        "@id": "https://splise.io/#org"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://splise.io/#webpage",
+      "url": "https://splise.io/",
+      "name": "Splise | AI implementation for manual document and data entry",
+      "isPartOf": {
+        "@id": "https://splise.io/#website"
+      },
+      "about": {
+        "@id": "https://splise.io/#org"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://splise.io/assets/og.png",
+        "width": 1200,
+        "height": 630
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://splise.io/#professional-service",
+      "name": "Splise",
+      "url": "https://splise.io/",
+      "image": "https://splise.io/assets/og.png",
+      "email": "hello@splise.io",
+      "description": "AI implementation for teams buried in manual document and data entry. Splise connects AI to the tools a business already uses and leaves drafts that a person approves.",
+      "parentOrganization": {
+        "@id": "https://splise.io/#org"
+      },
+      "areaServed": "Worldwide",
+      "knowsAbout": [
+        "Purchase order entry",
+        "Invoice and accounts payable entry",
+        "Order intake",
+        "ERP integration",
+        "Intelligent document processing"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Splise services and pricing",
+        "itemListElement": [
+          {
+            "@id": "https://splise.io/#offer-teardown"
+          },
+          {
+            "@id": "https://splise.io/#offer-pilot"
+          },
+          {
+            "@id": "https://splise.io/#offer-run"
+          },
+          {
+            "@id": "https://splise.io/#offer-next"
+          }
+        ]
+      }
     },
     {
       "@type": "Service",
       "@id": "https://splise.io/#order-intake",
       "name": "Order entry from emailed purchase orders",
       "serviceType": "Purchase order to sales order automation",
-      "provider": { "@id": "https://splise.io/#org" },
+      "provider": {
+        "@id": "https://splise.io/#org"
+      },
       "areaServed": "Worldwide",
-      "audience": { "@type": "BusinessAudience", "audienceType": "Operations, finance and order-desk teams at mid-size companies worldwide" },
+      "audience": {
+        "@type": "BusinessAudience",
+        "audienceType": "Operations, finance and order-desk teams at mid-size companies worldwide"
+      },
       "description": "The flagship offer is a PO intake pilot: Splise reads purchase orders that arrive by email as PDF, spreadsheet or plain text, finds the customer account and ship-to, matches each line to the item master, and flags anything it is unsure about. Someone on the team approves each draft before it goes into the ERP. Other document flows such as invoices and intake are quoted as a next process.",
       "offers": [
-        { "@type": "Offer", "name": "5-PO teardown", "price": "0", "priceCurrency": "USD", "description": "Forward 5 recent purchase orders (prices blacked out is fine). We send a line-by-line read in 2 business days. If it is not a fit, we say so." },
-        { "@type": "Offer", "name": "PO Intake Pilot", "price": "4000", "priceCurrency": "USD", "description": "Fixed price for 30 days. 50 percent ($2,000) is due to start and 50 percent at day 30. Covers one inbox, one desk, and your top-account PO formats. Draft-only: a person on your desk releases every order. If the pilot isn't live by day 30, or doesn't cut entry time on in-scope POs by half, you don't pay the second half. Entry time is measured in week 1 on your own POs." },
-        { "@type": "Offer", "name": "Run", "price": "1500", "priceCurrency": "USD", "description": "Monthly after the pilot, cancel any month. Monitoring, format updates and tuning." },
-        { "@type": "Offer", "name": "Next process", "priceCurrency": "USD", "description": "Quoted per scope. Wider builds typically start from $10,000." }
+        {
+          "@type": "Offer",
+          "name": "5-PO teardown",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "Forward 5 recent purchase orders (prices blacked out is fine). We send a line-by-line read in 2 business days. If it is not a fit, we say so.",
+          "@id": "https://splise.io/#offer-teardown"
+        },
+        {
+          "@type": "Offer",
+          "name": "PO Intake Pilot",
+          "price": "4000",
+          "priceCurrency": "USD",
+          "description": "Fixed price for 30 days. 50 percent ($2,000) is due to start and 50 percent at day 30. Covers one inbox, one desk, and your top-account PO formats. Draft-only: a person on your desk releases every order. If the pilot isn't live by day 30, or doesn't cut entry time on in-scope POs by half, you don't pay the second half. Entry time is measured in week 1 on your own POs.",
+          "@id": "https://splise.io/#offer-pilot"
+        },
+        {
+          "@type": "Offer",
+          "name": "Run",
+          "price": "1500",
+          "priceCurrency": "USD",
+          "description": "Monthly after the pilot, cancel any month. Monitoring, format updates and tuning.",
+          "@id": "https://splise.io/#offer-run"
+        },
+        {
+          "@type": "Offer",
+          "name": "Next process",
+          "priceCurrency": "USD",
+          "description": "Quoted per scope. Wider builds typically start from $10,000.",
+          "@id": "https://splise.io/#offer-next"
+        }
       ]
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
-        { "@type": "Question", "name": "Which ERPs do you work with?", "acceptedAnswer": { "@type": "Answer", "text": "We work with any ERP, CRM or back-office system that can take an import or has an API: NetSuite, SAP Business One, Dynamics, Odoo, QuickBooks, Epicor, plus industry systems like BisTrack, Spruce, Agility and Eagle. We start with read-only access, write drafts only, and a person on your team approves every record. We confirm the path for your system before a pilot starts." } },
-        { "@type": "Question", "name": "Does Splise enter orders without a person checking?", "acceptedAnswer": { "@type": "Answer", "text": "No. Someone on your order desk sees each draft next to the original PO and approves it, fixes it or emails the customer before anything goes into the ERP." } },
-        { "@type": "Question", "name": "What does the pilot cost?", "acceptedAnswer": { "@type": "Answer", "text": "The PO Intake Pilot is $4,000 fixed. 50 percent ($2,000) is due to start and 50 percent at day 30. It covers one inbox, one desk, and your top-account PO formats, draft-only. If the pilot isn't live by day 30, or doesn't cut entry time on in-scope POs by half, you don't pay the second half. Entry time is measured in week 1 on your own POs. After the pilot, Run is $1,500 a month, cancel any month. A next process is quoted per scope; wider builds typically start from $10,000. You can start with a free 5-PO teardown." } },
-        { "@type": "Question", "name": "Is our data used to train AI models?", "acceptedAnswer": { "@type": "Answer", "text": "No. We only use AI providers whose business terms say they can't train on your data, and when the pilot ends we delete the POs and everything we pulled out of them if you ask." } },
-        { "@type": "Question", "name": "What is the free 5-PO teardown?", "acceptedAnswer": { "@type": "Answer", "text": "Forward 5 recent POs (prices blacked out is fine) to hello@splise.io. We send a line-by-line read in 2 business days. If it is not a fit, we say so." } }
-      ]
+        {
+          "@type": "Question",
+          "name": "Which ERPs do you work with?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We work with any ERP, CRM or back-office system that can take an import or has an API: NetSuite, SAP Business One, Dynamics, Odoo, QuickBooks, Epicor, plus industry systems like BisTrack, Spruce, Agility and Eagle. We start with read-only access, write drafts only, and a person on your team approves every record. We confirm the path for your system before a pilot starts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Splise enter orders without a person checking?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Someone on your order desk sees each draft next to the original PO and approves it, fixes it or emails the customer before anything goes into the ERP."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does the pilot cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The PO Intake Pilot is $4,000 fixed. 50 percent ($2,000) is due to start and 50 percent at day 30. It covers one inbox, one desk, and your top-account PO formats, draft-only. If the pilot isn't live by day 30, or doesn't cut entry time on in-scope POs by half, you don't pay the second half. Entry time is measured in week 1 on your own POs. After the pilot, Run is $1,500 a month, cancel any month. A next process is quoted per scope; wider builds typically start from $10,000. You can start with a free 5-PO teardown."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is our data used to train AI models?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. We only use AI providers whose business terms say they can't train on your data, and when the pilot ends we delete the POs and everything we pulled out of them if you ask."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the free 5-PO teardown?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Forward 5 recent POs (prices blacked out is fine) to hello@splise.io. We send a line-by-line read in 2 business days. If it is not a fit, we say so."
+          }
+        }
+      ],
+      "@id": "https://splise.io/#faq"
     }
   ]
 }
@@ -315,8 +477,23 @@
         </select>
       </label>
       <label for="c-msg">Which ERP do you use, and anything we should know? <span class="small">Optional</span><textarea id="c-msg" name="message"></textarea></label>
+      <div class="call-request">
+        <label class="check" for="c-call">
+          <input type="checkbox" id="c-call" name="call" aria-controls="c-call-fields">
+          <span><b>Want a quick call?</b> <span class="small">Optional</span><br><span class="small">By checking this, you agree Splise's AI assistant may call you about your request.</span></span>
+        </label>
+        <div class="call-fields" id="c-call-fields" hidden>
+          <label for="c-phone">Phone number<input id="c-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+1 555 010 0100"></label>
+          <div class="row2">
+            <label for="c-besttime">Best time to call<input id="c-besttime" name="best_time" autocomplete="off" placeholder="e.g. weekdays, 2 to 4 pm"></label>
+            <label for="c-tz">Timezone<input id="c-tz" name="timezone" list="c-tz-list" autocomplete="off" placeholder="e.g. America/Chicago"></label>
+          </div>
+          <datalist id="c-tz-list"></datalist>
+          <p class="small">The phone number only goes in the email you send to hello@splise.io. Nothing is stored by this page.</p>
+        </div>
+      </div>
       <button class="btn btn-primary" type="submit">Open email to hello@splise.io</button>
-      <p class="small" id="form-note">This opens a draft to hello@splise.io with your details filled in. Attach the 5 POs in your mail app, then send.</p>
+      <p class="small" id="form-note" role="status">This opens a draft to hello@splise.io with your details filled in. Attach the 5 POs in your mail app, then send.</p>
     </form>
   </div>
 </section>
@@ -328,11 +505,16 @@
     <span class="brand"><img class="logo-light" src="assets/lockup-horizontal.svg" alt="Splise" width="128" height="33"><img class="logo-dark" src="assets/lockup-horizontal-reverse.svg" alt="Splise" width="128" height="33"></span>
     <p>A global AI implementation firm. The flagship offer is draft sales orders from the POs your customers email in. <a href="mailto:hello@splise.io">hello@splise.io</a></p>
     <nav aria-label="Footer"><a href="#demo">Sample walkthrough</a><a href="#pilot">Pricing</a><a href="#trust">Data</a><a href="#contact">Contact</a></nav>
+    <div class="footer-links">
+      <nav aria-label="Use cases"><b>Use cases</b><a href="/use-cases/po-entry">Purchase order entry</a><a href="/use-cases/invoice-ap-entry">Invoice and AP entry</a><a href="/use-cases/order-intake">Order intake</a></nav>
+      <nav aria-label="Industries"><b>Industries</b><a href="/industries/distributors">Distributors</a><a href="/industries/3pl">3PLs</a><a href="/industries/manufacturers">Manufacturers</a><a href="/industries/lumber-building-materials">Lumber and building materials</a></nav>
+    </div>
     <p>© 2026 Splise</p>
   </div>
 </footer>
 
 <script src="demo.js" defer></script>
+<script src="contact.js" defer></script>
 <script type="module" src="hero.js"></script>
 <script>
 (function () {

@@ -1,12 +1,30 @@
-# Search engines and AI answer engines: welcome.
+# Splise welcomes search engines, AI search and AI assistants. Everything public is crawlable.
+# Machine-readable summaries: /llms.txt, /llms-full.txt, /.well-known/splise.json
+
 User-agent: *
 Allow: /
 
-# AI search and user-requested fetches (these power answers that cite and link to us)
+# Search engines
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+# AI search, answer engines and user-requested fetches (these cite and link to the site)
 User-agent: OAI-SearchBot
 Allow: /
 
 User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
 Allow: /
 
 User-agent: Claude-SearchBot
@@ -15,23 +33,17 @@ Allow: /
 User-agent: Claude-User
 Allow: /
 
-User-agent: PerplexityBot
+# AI model crawlers
+User-agent: GPTBot
 Allow: /
 
-# Model training crawlers: opt out
-User-agent: GPTBot
-Disallow: /
-
 User-agent: ClaudeBot
-Disallow: /
+Allow: /
 
 User-agent: Google-Extended
-Disallow: /
+Allow: /
 
 User-agent: Applebot-Extended
-Disallow: /
-
-User-agent: CCBot
-Disallow: /
+Allow: /
 
 Sitemap: https://splise.io/sitemap.xml
