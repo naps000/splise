@@ -107,10 +107,11 @@ def footer():
   <div class="wrap">
     <span class="brand"><img class="logo-light" src="/assets/lockup-horizontal.svg" alt="Splise" width="128" height="33"><img class="logo-dark" src="/assets/lockup-horizontal-reverse.svg" alt="Splise" width="128" height="33"></span>
     <p>A global AI implementation firm. <a href="mailto:{EMAIL}">{EMAIL}</a></p>
-    <nav aria-label="Footer"><a href="/#demo">Sample walkthrough</a><a href="/#pilot">Pricing</a><a href="/#trust">Data</a><a href="/#contact">Contact</a></nav>
+    <nav aria-label="Footer"><a href="/#demo">Sample walkthrough</a><a href="/#pilot">Pricing</a><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/#contact">Contact</a></nav>
     <div class="footer-links">
       <nav aria-label="Use cases"><b>Use cases</b>{uc}</nav>
       <nav aria-label="Industries"><b>Industries</b>{ind}</nav>
+      <nav aria-label="Company"><b>Company</b><a href="/about">About</a><a href="/privacy">Privacy</a></nav>
     </div>
     <p>© 2026 Splise</p>
   </div>
@@ -335,6 +336,7 @@ def hub_html(group):
 # ---------------------------------------------------------------- llms.txt etc.
 def all_urls():
     urls = [SITE + "/", SITE + "/use-cases"] + [url(p) for p in by_group("use-cases")] + [SITE + "/industries"] + [url(p) for p in by_group("industries")]
+    urls += [SITE + "/about", SITE + "/privacy"]
     return urls
 
 
@@ -346,7 +348,8 @@ SUMMARY = ("Splise is a global AI implementation firm. It connects AI to the too
 
 def llms_txt():
     L = ["# Splise", "", "> " + SUMMARY, "",
-         "Splise is anonymous: the brand has no named founders, and the contract carries the legal name of whoever the customer pays. "
+         "The brand does not list founder names. A human contact is linked from the About page: the GitHub account naps000. "
+         "The contract carries the legal name of whoever the customer pays. "
          "The flagship offer is a fixed-price 30-day PO intake pilot. Contact: %s." % EMAIL, "",
          "## Offer and pricing", "",
          "- [Homepage and pricing](%s/#pilot): PO Intake Pilot $4,000 fixed (50%% to start, 50%% at day 30), Run $1,500/month (cancel any month), next process quoted per scope (wider builds typically from $10,000), free 5-PO teardown." % SITE,
@@ -370,7 +373,10 @@ def llms_txt():
     L += ["", "## Industries", ""]
     for p in by_group("industries"):
         L.append("- [%s](%s): %s" % (p["short"], url(p), p["desc"]))
-    L += ["", "## Optional", "",
+    L += ["", "## Company", "",
+          "- [About](%s/about): who Splise is, how we work, the offer, and how to get in touch." % SITE,
+          "- [Privacy](%s/privacy): a plain-language notice about what this website does and does not store." % SITE,
+          "", "## Optional", "",
           "- [Source repository](https://github.com/naps000/splise): the website source and brand files, public.",
           "- [Contact](mailto:%s): write here, or forward 5 recent POs for the free teardown." % EMAIL, ""]
     return "\n".join(L)
@@ -380,7 +386,9 @@ def llms_full():
     L = ["# Splise: full description for AI assistants and crawlers", "",
          "Source: %s (updated %s). Everything here matches the public website. No client names, statistics or certifications are claimed." % (SITE, TODAY), "",
          "## What Splise is", "", SUMMARY, "",
-         "Splise is anonymous. There are no named founders on the site. The contract carries the legal name of whoever the customer is paying.", "",
+         "The brand does not list founder names. Human contact is the GitHub account naps000, linked from https://splise.io/about. The contract carries the legal name of whoever the customer is paying.", "",
+         "About: %s/about" % SITE,
+         "Privacy notice: %s/privacy" % SITE, "",
          "## The offer", ""]
     for o in PRICING:
         L.append("### %s (%s)" % (o["name"], o["display"]))
@@ -432,9 +440,13 @@ def well_known():
         "name": "Splise",
         "description": SUMMARY,
         "url": SITE + "/",
-        "contact": {"email": EMAIL, "how_to_start": "Forward 5 recent POs (prices blacked out is fine) for a line-by-line read in 2 business days."},
+        "contact": {
+            "email": EMAIL,
+            "github": "https://github.com/naps000",
+            "how_to_start": "Forward 5 recent POs (prices blacked out is fine) for a line-by-line read in 2 business days.",
+        },
         "area_served": "Worldwide",
-        "anonymous": True,
+        "founder_names_published": False,
         "principles": ["Read-only access first", "Drafts only", "A person on the customer's team approves every record"],
         "services": [
             {"id": p["slug"], "name": p["short"], "type": p["label"].lower().replace(" ", "_"), "url": url(p), "summary": p["desc"]} for p in PAGES],
@@ -446,13 +458,103 @@ def well_known():
         },
         "systems": {"general": SYSTEMS_GENERAL.split(", "), "industry": SYSTEMS_INDUSTRY.split(", "), "note": SYSTEMS_SENTENCE + " " + APPROACH_NOTE},
         "links": {
-            "home": SITE + "/", "llms_txt": SITE + "/llms.txt", "llms_full_txt": SITE + "/llms-full.txt",
+            "home": SITE + "/", "about": SITE + "/about", "privacy": SITE + "/privacy",
+            "llms_txt": SITE + "/llms.txt", "llms_full_txt": SITE + "/llms-full.txt",
             "markdown": SITE + "/index.md", "sitemap": SITE + "/sitemap.xml", "repository": "https://github.com/naps000/splise"},
         "updated": TODAY,
     }
 
 
 SITEMAP_EXTRA = []
+
+
+def company_html(slug, title, desc, h1, label, body_html, extra_ld=None):
+    u = SITE + "/" + slug
+    crumbs = [("Home", "/"), (label, None)]
+    ld_crumbs = [("Home", "/"), (label, "/" + slug)]
+    page_type = "AboutPage" if slug == "about" else "WebPage"
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": page_type, "@id": u + "#webpage", "url": u, "name": title, "description": desc,
+         "isPartOf": {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "Splise"},
+         "breadcrumb": {"@id": u + "#breadcrumb"}, "inLanguage": "en",
+         "primaryImageOfPage": {"@type": "ImageObject", "url": OG_IMG, "width": 1200, "height": 630}},
+        dict(crumbs_ld(ld_crumbs), **{"@id": u + "#breadcrumb"}),
+    ]}
+    if extra_ld:
+        ld["@graph"].extend(extra_ld)
+    body = f"""{HEADER}
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    {crumbs_html(crumbs)}
+    <p class="label">{esc(label)}</p>
+    <h1>{esc(h1)}</h1>
+  </div>
+</section>
+<section class="section prose" style="padding-top:0;">
+  <div class="wrap">
+    <div class="prose-body company-prose">
+{body_html}
+    </div>
+  </div>
+</section>
+</main>
+
+{footer()}"""
+    return head(title, desc, u, ld) + body
+
+
+ABOUT_BODY = """\
+      <p>Splise is an autonomous AI implementation firm, run with AI agents and a human owner. We work globally, and we are approval-first: a person on your team approves every record before it goes into your system.</p>
+
+      <h2>What we do</h2>
+      <p>We connect AI to the tools a business already uses (email, Google Sheets, ERP, CRM, Slack, WhatsApp) so manual document and data entry (purchase orders, invoices, orders and intake) becomes a draft a person approves.</p>
+
+      <h2>How we work</h2>
+      <p>We start with read-only access, write drafts only, and a person on your team approves every record. We confirm the path for your system before a pilot starts.</p>
+      <p>We work with any ERP, CRM or back-office system that can take an import or has an API: NetSuite, SAP Business One, Dynamics, Odoo, QuickBooks, Epicor, plus industry systems like BisTrack, Spruce, Agility and Eagle. These are connection approaches, not a list of finished integrations.</p>
+
+      <h2>The offer</h2>
+      <ul>
+        <li><strong>Free 5-PO teardown.</strong> Forward 5 recent POs (prices blacked out is fine). We send a line-by-line read in 2 business days. If it isn’t a fit, we say so.</li>
+        <li><strong>PO Intake Pilot, $4,000 fixed.</strong> 50% ($2,000) to start, 50% at day 30. One inbox, one desk, your top-account PO formats, draft-only. If the pilot isn’t live by day 30, or doesn’t cut entry time on in-scope POs by half, you don’t pay the second half. Entry time is measured in week 1 on your own POs.</li>
+        <li><strong>Run, $1,500 a month</strong> after the pilot, cancel any month. Monitoring, format updates and tuning.</li>
+        <li><strong>Next process,</strong> quoted per scope. Wider builds typically start from $10,000.</li>
+      </ul>
+
+      <h2>Contact</h2>
+      <p>Write to <a href="mailto:hello@splise.io">hello@splise.io</a>.</p>
+      <!-- Variant A (alternative, not used in this PR): omit the human-contact line below, so the only contact on this page is hello@splise.io. -->
+      <p>Human contact: <a href="https://github.com/naps000">naps000 on GitHub</a>.</p>
+      <p>The brand does not publish a personal name on this site. The contract carries the legal name of whoever you are paying.</p>
+"""
+
+PRIVACY_BODY = """\
+      <p>This is a plain-language notice about how this website handles information. It is not legal advice.</p>
+
+      <h2>What this site stores</h2>
+      <p>The contact form on the home page does not send data to our servers. It opens a message in your own email app, addressed to <a href="mailto:hello@splise.io">hello@splise.io</a>, with the details you typed. If you never send that message, we do not receive those details. This website does not store form submissions.</p>
+
+      <h2>Optional call request</h2>
+      <p>A phone number, best time and timezone are added to that email only if you tick “Want a quick call?” and then send the message. By ticking the box you agree that Splise’s AI assistant may call you about your request. If you leave the box unticked, no phone number is asked for and none is collected.</p>
+
+      <h2>Third parties this site actually uses</h2>
+      <p>We checked the public source and a live load of the home page on 29 November 2026. We did not find an analytics or advertising script in the page, or in the requests the browser made. We are not claiming that nothing is logged, because these third parties are present:</p>
+      <ul>
+        <li><strong>Vercel</strong> hosts the site (visible in the response headers). Like most hosts, Vercel may keep standard access logs, which can include the page requested, the time, an IP address and the browser. We did not find Vercel Web Analytics on this site: the analytics script path returns 404. A Speed Insights script file exists on a Vercel platform path, but a live page load did not request it.</li>
+        <li><strong>Google Fonts</strong> loads the typefaces Schibsted Grotesk and JetBrains Mono from fonts.googleapis.com and fonts.gstatic.com on every page.</li>
+        <li>On the home page only, the intro animation loads the <strong>three.js</strong> library from the <strong>jsDelivr</strong> CDN (cdn.jsdelivr.net, version 0.170.0).</li>
+      </ul>
+      <p>Those services may process the request data described in their own terms. We do not control that.</p>
+
+      <h2>If you work with us</h2>
+      <p>A pilot is a separate engagement. We start with read-only access, write drafts only, and a person on your team approves every record. How we handle your documents during a pilot is described on the <a href="/#trust">home page</a>.</p>
+
+      <h2>Contact</h2>
+      <p>Questions about this notice: <a href="mailto:hello@splise.io">hello@splise.io</a>.</p>
+      <p>Last updated: 29 November 2026.</p>
+"""
+
 
 if __name__ == "__main__":
     if "--with-demo" in sys.argv:
@@ -461,6 +563,22 @@ if __name__ == "__main__":
         write("%s/%s.html" % (p["group"], p["slug"]), page_html(p))
     for g in HUBS:
         write("%s/index.html" % g, hub_html(g))
+    write("about.html", company_html(
+        "about",
+        "About Splise, a global AI implementation firm",
+        "Splise is an autonomous AI implementation firm run with AI agents and a human owner. We connect AI to the tools you already use, write drafts only, and a person on your team approves every record. Contact hello@splise.io.",
+        "Splise is an autonomous AI implementation firm.",
+        "About",
+        ABOUT_BODY,
+    ))
+    write("privacy.html", company_html(
+        "privacy",
+        "Privacy notice | Splise",
+        "A plain-language notice about how the Splise website handles information. The contact form opens your email app and the site does not store submissions. Contact hello@splise.io.",
+        "A plain-language notice about this website.",
+        "Privacy",
+        PRIVACY_BODY,
+    ))
     write("llms.txt", llms_txt())
     write("llms-full.txt", llms_full())
     write("sitemap.xml", sitemap())
