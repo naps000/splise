@@ -1,6 +1,6 @@
 /* Hero: two loose bundles of strands (emails, PDFs, sheets) are spliced into one ordered band.
    The upper bundle becomes the midnight half, the lower one the cobalt half: the mark, drawn in lines.
-   One draw-in on load, then still. Only the pointer moves the loose ends. */
+   One draw-in on load, then still. Prefers-reduced-motion skips the intro. */
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js";
 
 const host = document.getElementById("hero-visual");
@@ -57,7 +57,6 @@ function start() {
   }
 
   let width = 1, height = 1, aspect = 1;
-  let pointer = { x: 0, y: 0, active: false };
   let progress = reduce ? 1 : 0;
   let t0 = performance.now();
   let visible = true;
@@ -74,29 +73,23 @@ function start() {
     renderer.domElement.style.height = "100%";
     camera.left = -aspect; camera.right = aspect; camera.top = 1; camera.bottom = -1;
     camera.updateProjectionMatrix();
-    needsFrame = true;
+    kick();
   }
 
   function colors() {
     matTop.color = new THREE.Color(css("--fg", "#0B1A2E"));
     matBot.color = new THREE.Color(css("--accent-strong", "#3D6BFF"));
-    needsFrame = true;
+    kick();
   }
 
   function build() {
     const sx = aspect * 0.98;
-    const px = pointer.x * aspect, py = pointer.y;
     for (const s of strands) {
       for (let j = 0; j < P; j++) {
         const u = j / (P - 1);
         const xn = X0 + (X1 - X0) * u;           // -1 .. 1
         const join = smooth(-0.85, -0.08, xn);   // 0 loose -> 1 joined
-        let wobble = Math.sin(xn * s.freq * 3.0 + s.phase) * s.amp * (1 - join);
-        if (pointer.active && !reduce) {
-          const dx = xn * sx - px, dy = s.startY - py;
-          const near = Math.exp(-(dx * dx * 2.2 + dy * dy * 4.0));
-          wobble += Math.sin(xn * 9 + s.phase + px * 2) * 0.05 * near * (1 - join);
-        }
+        const wobble = Math.sin(xn * s.freq * 3.0 + s.phase) * s.amp * (1 - join);
         const y = (s.startY + wobble) * (1 - join) + s.target * join;
         s.pos[j * 3] = xn * sx;
         s.pos[j * 3 + 1] = y;
@@ -107,6 +100,7 @@ function start() {
     }
   }
 
+  let raf = 0;
   function frame(now) {
     if (!reduce && progress < 1) {
       progress = Math.min(1, (now - t0) / 1500);
@@ -118,21 +112,18 @@ function start() {
       renderer.render(scene, camera);
       needsFrame = false;
     }
-    requestAnimationFrame(frame);
+    if (progress < 1 || (needsFrame && visible)) raf = requestAnimationFrame(frame);
+    else raf = 0;
+  }
+  function kick() {
+    needsFrame = true;
+    if (!raf) raf = requestAnimationFrame(frame);
   }
 
-  host.addEventListener("pointermove", (e) => {
-    const r = host.getBoundingClientRect();
-    pointer.x = ((e.clientX - r.left) / r.width) * 2 - 1;
-    pointer.y = -(((e.clientY - r.top) / r.height) * 2 - 1);
-    pointer.active = true;
-    needsFrame = true;
-  });
-  host.addEventListener("pointerleave", () => { pointer.active = false; needsFrame = true; });
 
   new ResizeObserver(layout).observe(host);
   if ("IntersectionObserver" in window) {
-    new IntersectionObserver((entries) => { visible = entries[0].isIntersecting; if (visible) needsFrame = true; }).observe(host);
+    new IntersectionObserver((entries) => { visible = entries[0].isIntersecting; if (visible) kick(); }).observe(host);
   }
   const mq = window.matchMedia("(prefers-color-scheme: dark)");
   mq.addEventListener && mq.addEventListener("change", colors);
@@ -142,7 +133,7 @@ function start() {
   colors();
   host.classList.add("webgl-ready");
   host.style.pointerEvents = "auto";
-  requestAnimationFrame(frame);
+  kick();
 }
 
 function mulberry32(a) {
