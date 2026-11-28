@@ -33,7 +33,7 @@ If you get fewer than about 10 emailed POs a day, a pilot probably won't pay for
 - POs and extracted data are deleted at the end of the pilot on request.
 - Every order is logged: what was read, what each line matched, who approved it and when.
 - Splise is not SOC 2 audited yet.
-- The brand is anonymous; the contract carries the legal name of whoever you're paying.
+- The brand is anonymous and does not publish a personal name. You can reach the human behind Splise on X (https://x.com/naps000) or write to hello@splise.io. The contract carries the legal name of whoever you're paying.
 
 ## Contact
 
