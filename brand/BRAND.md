@@ -83,4 +83,4 @@ Concrete, calm, honest. Say what happens, then stop.
 
 ## History
 
-The first identity used a cream and copper palette with a serif wordmark and the “weld” mark. It was retired because it matched the most common AI-generated look of 2026 (see `../research/website-direction-2026.md`). It is kept in `archive/`.
+An earlier identity (cream and copper, serif wordmark, a “weld” mark) was retired on 2026-11-28 because it matched the most common AI-generated look of 2026. Its files have been removed from the repo. Everything in `brand/` now is the current identity; don’t reintroduce cream, copper or the old mark.

@@ -59,7 +59,49 @@
       issues: []
     },
     {
+      id: "lkb",
+      type: "email",
+      from: "Lakeside Bakery",
+      email: "marco@lakesidebakery.example",
+      contact: "Marco",
+      time: "9:05 AM",
+      subject: "order for friday",
+      file: "no attachment",
+      account: "C-1877",
+      header: {
+        customer: { v: "Lakeside Bakery", src: "h-cust" },
+        account: { v: "C-1877", src: "h-cust", note: "matched by sender email" },
+        po: { v: "5512", src: "h-po" },
+        orderDate: { v: "2026-11-26", src: "h-date" },
+        reqDate: { v: "2026-11-27", src: "h-req", note: "“Friday” read as Nov 27" },
+        shipTo: { v: "12 Shore Rd, Tahoe City, CA 96145", src: "h-ship", note: "from the account record" }
+      },
+      doc: {
+        fromName: "Marco Reyes", date: "Wed, Nov 26, 2026, 9:05 AM", subject: "order for friday",
+        body: 'Hi team,<br><br><span class="src" data-src="lw">same as last week</span> but <span class="src" data-src="l0">double the cups</span> please. Also add <span class="src" data-src="l3">2 cases of the black forks</span>.<br><br>Need it <span class="src" data-src="h-req">Friday</span> if you can. Our PO is <span class="src" data-src="h-po">5512</span>.<br><br>Thanks,<br><span class="src" data-src="h-cust">Marco</span>'
+      },
+      lines: [
+        { said: "“double the cups”", qty: 4, unit: "CS", sku: "CUP-12-HC", how: "last week had 2 cs on SO-10391, doubled", src: "l0" },
+        { said: "lids, from last week", qty: 2, unit: "CS", sku: "LID-90-BK", how: "copied from SO-10391", src: "lw", issue: "ratio" },
+        { said: "napkins, from last week", qty: 1, unit: "CS", sku: "NAP-DIN-WH", how: "copied from SO-10391", src: "lw" },
+        { said: "“2 cases of the black forks”", qty: 2, unit: "CS", sku: "FORK-PP-BK", how: "only black fork in your catalog", src: "l3" }
+      ],
+      issues: [
+        {
+          key: "ratio", line: 1, src: "lw",
+          text: "Cups went from 2 to 4 cases, but lids stayed at 2.",
+          why: "On their last 6 orders, Lakeside bought lids and cups one for one.",
+          options: [
+            { id: "double", label: "Make it 4 cs of lids", apply: { sku: "LID-90-BK", qty: 4 }, suggested: true },
+            { id: "keep", label: "Keep 2 cs of lids", apply: { sku: "LID-90-BK", qty: 2 } },
+            { id: "ask", label: "Ask Marco", ask: "You doubled the cups. Do you want the lids doubled too (4 cases instead of 2)?" }
+          ]
+        }
+      ]
+    },
+    {
       id: "ngf",
+      contact: "Dana",
       from: "Northgate Foodservice",
       email: "orders@northgatefs.example",
       time: "9:47 AM",
@@ -89,10 +131,10 @@
         {
           key: "date", field: "reqDate", src: "h-req",
           text: "No delivery date. The PO says “ASAP”.",
-          why: "Splise leaves dates blank rather than guess.",
+          why: "Splise won’t make up a date. Your next truck to Reno is Monday, Dec 1.",
           options: [
-            { id: "nextday", label: "Next delivery run: Dec 1", apply: { reqDate: "2026-12-01" } },
-            { id: "ask", label: "Ask the customer", ask: "What delivery date do you need for PO 7781? It says ASAP; our next run to Reno is Monday, Dec 1." }
+            { id: "nextday", label: "Next truck to Reno, Dec 1", apply: { reqDate: "2026-12-01" } },
+            { id: "ask", label: "Ask the customer", ask: "What date do you need PO 7781 by? It says ASAP, and our next truck to Reno is Monday, Dec 1. Does that work?" }
           ]
         },
         {
@@ -169,7 +211,7 @@
       return '<li><button class="mail" type="button" data-id="' + o.id + '" aria-current="' + (state.current && state.current.id === o.id) + '">' +
         '<span class="from"><span>' + esc(o.from) + '</span><time>' + o.time + "</time></span>" +
         '<span class="subj">' + esc(o.subject) + "</span>" +
-        '<span class="att">PDF · ' + esc(o.file) + "</span>" + st + "</button></li>";
+        (o.type === "email" ? '<span class="att">Email body, no attachment</span>' : '<span class="att">PDF · ' + esc(o.file) + "</span>") + st + "</button></li>";
     }).join("");
     var fresh = ORDERS.filter(function (o) { return !state.saved[o.id]; }).length;
     $("#inbox-count").textContent = fresh ? fresh + " new" : "all done";
@@ -179,6 +221,14 @@
   /* ---------------- source document ---------------- */
   function renderDoc(o) {
     var d = o.doc;
+    if (o.type === "email") {
+      docName.textContent = "Email body, no attachment";
+      docEl.innerHTML =
+        '<article class="paper mailbody" aria-label="Order email from ' + esc(o.from) + '">' +
+        '<div class="mailhead"><div><b>From</b> ' + esc(d.fromName) + " &lt;" + esc(o.email) + "&gt;</div><div><b>Subject</b> " + esc(d.subject) + "</div><div><b>Date</b> " + esc(d.date) + "</div></div>" +
+        '<div class="mailtext">' + d.body + "</div></article>";
+      return;
+    }
     var rows = o.lines.map(function (l, i) {
       return '<tr class="src" data-src="l' + i + '"><td>' + (i + 1) + "</td><td>" + esc(l.code || "") + "</td><td>" + esc(l.said.replace(l.code, "").trim() || l.said) + '</td><td class="num">' + l.qty + "</td><td>" + l.unit + "</td></tr>";
     }).join("");
@@ -198,8 +248,8 @@
 
   function showCatalog() {
     clearTimers();
-    docName.textContent = "Catalog export · 13 items";
-    docEl.innerHTML = '<div class="paper" style="font-family:var(--sans)"><p style="margin-bottom:10px;color:#5a6675">Your catalog is what decides whether a line is valid: item, unit of measure and pack size.</p><div class="catalog-wrap"><table class="catalog"><thead><tr><th>SKU</th><th>Description</th><th>Unit</th><th>Pack</th><th class="r">Price</th></tr></thead><tbody>' +
+    docName.textContent = "Item master export, 13 items";
+    docEl.innerHTML = '<div class="paper" style="font-family:var(--sans)"><p style="margin-bottom:10px;color:#5a6675">Splise checks each PO line against this list, meaning the item, the unit you sell it in and the pack size.</p><div class="catalog-wrap"><table class="catalog"><thead><tr><th>SKU</th><th>Description</th><th>Unit</th><th>Pack</th><th class="r">Price</th></tr></thead><tbody>' +
       CATALOG.map(function (c) { return '<tr><td class="mono">' + c.sku + "</td><td>" + esc(c.desc) + "</td><td>" + c.uom + "</td><td>" + c.pack + '</td><td class="r mono">' + money(c.price) + "</td></tr>"; }).join("") +
       "</tbody></table></div></div>";
     showPane("doc");
@@ -232,7 +282,7 @@
     if (opt && opt.apply) { sku = opt.apply.sku || sku; qty = opt.apply.qty || qty; }
     var item = sku ? bySku[sku] : null;
     var status;
-    if (issue && !pick) status = '<span class="chip flag">Needs you</span>';
+    if (issue && !pick) status = '<span class="chip flag">Needs a decision</span>';
     else if (opt && opt.ask) status = '<span class="chip ask">Asking customer</span>';
     else if (issue) status = '<span class="chip ok">Resolved</span>';
     else status = '<span class="chip ok">Matched</span>';
@@ -262,7 +312,7 @@
         var v = lineView(o, i);
         var checking = phase === "check" && !l._checked;
         var itemCell = v.item ? '<span class="sku mono">' + v.sku + '</span><span class="desc">' + esc(v.item.desc) + "</span>" : '<span class="desc">No single match</span>';
-        var row = '<li class="line" data-src="l' + i + '" tabindex="0">' +
+        var row = '<li class="line" data-src="' + (l.src || "l" + i) + '" tabindex="0">' +
           '<div class="said"><span>' + esc(l.said) + '</span><span class="how">' + esc(l.how) + "</span></div>" +
           '<div class="item">' + itemCell + "</div>" +
           '<div class="qty mono">' + v.qty + " " + (v.item ? v.item.uom : l.unit) + "</div>" +
@@ -281,11 +331,11 @@
     var log = "";
     if (phase !== "read-start") {
       var nFields = FIELD_LABELS.filter(function (f) { return h[f[0]].v; }).length;
-      log += '<div class="log" aria-live="polite"><span>Read ' + o.file + ": " + nFields + " of 6 header fields, " + o.lines.length + " lines.</span>";
+      log += '<div class="log" aria-live="polite"><span>Read ' + (o.type === "email" ? "the email" : o.file) + ": " + nFields + " of 6 header fields, " + o.lines.length + " lines.</span>";
       if (phase !== "read") {
         var matched = o.lines.filter(function (l) { return l.sku; }).length;
         log += "<span>Matched " + matched + " of " + o.lines.length + " lines to your catalog.</span>";
-        log += o.issues.length ? '<span class="flag">' + o.issues.length + " things need a person.</span>" : '<span class="ok">Nothing needs a decision. Ready to approve.</span>';
+        log += o.issues.length ? '<span class="flag">' + o.issues.length + (o.issues.length === 1 ? " item needs" : " items need") + " a decision.</span>" : '<span class="ok">Nothing to decide on this one, so it’s ready to approve.</span>';
       }
       log += "</div>";
     }
@@ -362,8 +412,8 @@
     if (q.length) {
       state.saved[o.id] = { held: true };
       draftStatus.textContent = "held";
-      draftEl.innerHTML = '<div class="result held" role="status"><h3>Held. A question for the customer is drafted.</h3><p>The order waits as a draft. When Northgate answers, the reply is matched to this PO and the open lines are filled in for you to approve.</p></div>' +
-        '<div class="outbox"><b>To:</b> ' + esc(o.email) + "\n<b>Subject:</b> Re: " + esc(o.subject) + "\n\nHi Dana,\n\nThanks for PO 7781. Before we ship, a quick check:\n\n" + q.map(function (s, i) { return (i + 1) + ". " + esc(s); }).join("\n") + "\n\nThanks,\nOrder desk</div>" +
+      draftEl.innerHTML = '<div class="result held" role="status"><h3>On hold, with a question for ' + esc(o.contact || o.from) + ' drafted below</h3><p>It stays a draft until they reply. Splise matches the reply to PO ' + esc(o.doc.po || o.header.po.v) + ', fills in the open lines, and you approve it then.</p></div>' +
+        '<div class="outbox"><b>To:</b> ' + esc(o.email) + "\n<b>Subject:</b> Re: " + esc(o.subject) + "\n\nHi " + esc(o.contact || "there") + ",\n\nThanks for PO " + esc(o.doc.po || o.header.po.v) + ". Before we ship, a quick check:\n\n" + q.map(function (s, i) { return (i + 1) + ". " + esc(s); }).join("\n") + "\n\nThanks,\nOrder desk</div>" +
         '<p class="hint" style="color:var(--muted);font-size:.85rem">In the demo nothing is sent. In a pilot, your team sends it from your own mailbox.</p>' +
         '<div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-ghost btn-small" type="button" id="back-review">Change my answers</button></div>';
       $("#back-review").addEventListener("click", function () { delete state.saved[o.id]; renderInbox(); review(o); });
@@ -384,7 +434,7 @@
     $("#resend").addEventListener("click", function () {
       var logEl = $("#dup-log");
       logEl.innerHTML = '<span>' + o.time.replace("AM", "AM") + " · New email from " + esc(o.email) + " with " + esc(o.file) + "</span>" +
-        '<span class="ok">PO ' + esc(o.header.po.v) + " is already saved as " + so + ". Skipped. No duplicate order created.</span>";
+        '<span class="ok">PO ' + esc(o.header.po.v) + " is already on " + so + ", so this copy was skipped.</span>";
     });
     $("#copy-csv").addEventListener("click", function (e) {
       var b = e.currentTarget;
@@ -427,8 +477,8 @@
       setStep("save", true);
       draftStatus.textContent = state.saved[id].held ? "held" : "saved";
       draftEl.innerHTML = state.saved[id].held
-        ? '<div class="result held"><h3>Held. Waiting for the customer’s answer.</h3><p>Reset the demo to try it again.</p></div>'
-        : '<div class="result"><h3>Already saved as ' + state.saved[id].so + '</h3><p>Reset the demo to review it again.</p></div>';
+        ? '<div class="result held"><h3>On hold until the customer answers</h3><p>Reset the demo if you want to go through it again.</p></div>'
+        : '<div class="result"><h3>Already saved as ' + state.saved[id].so + '</h3><p>Reset the demo if you want to go through it again.</p></div>';
       showPane("draft");
       return;
     }
@@ -467,7 +517,7 @@
       o.lines.forEach(function (l, i) {
         later(function () {
           l._checked = true;
-          $$('.src[data-src="l' + i + '"]', docEl).forEach(function (s) { s.classList.add("seen"); });
+          $$('.src[data-src="' + (l.src || "l" + i) + '"]', docEl).forEach(function (s) { s.classList.add("seen"); });
           var y = draftEl.scrollTop;
           renderDraft(o, "check");
           draftEl.scrollTop = y;
@@ -487,7 +537,7 @@
     $$("#pipeline span").forEach(function (s) { s.classList.remove("done", "active"); });
     docName.textContent = "Original document";
     docEl.innerHTML = '<p class="doc-empty">Pick an email to open its purchase order.</p>';
-    draftEl.innerHTML = '<p class="doc-empty">Splise’s draft will appear here, matched to your catalog.</p>';
+    draftEl.innerHTML = '<p class="doc-empty">Open an email and the draft sales order shows up here.</p>';
     draftStatus.textContent = "waiting";
     showPane("inbox");
   });
@@ -510,7 +560,7 @@
         (name.value.trim() ? email : name).focus();
         return;
       }
-      form.innerHTML = '<div class="form-done" role="status"><h3 style="font-size:1.3rem">Thanks, ' + esc(name.value.trim().split(" ")[0]) + ".</h3><p style=\"color:var(--band-muted)\">This is a prototype, so nothing was sent yet. On the live site this goes straight to the Splise inbox and we reply within one business day.</p></div>";
+      form.innerHTML = '<div class="form-done" role="status"><h3 style="font-size:1.3rem">Thanks, ' + esc(name.value.trim().split(" ")[0]) + ".</h3><p style=\"color:var(--band-muted)\">This form isn’t connected to our inbox yet, so your message didn’t reach us. We’re setting that up now; please check back in a day or two.</p></div>";
     });
   }
 })();

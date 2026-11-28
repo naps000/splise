@@ -119,7 +119,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 /* ---------- hero ---------- */
 .hero { padding-block: clamp(40px, 7vw, 96px) clamp(48px, 7vw, 88px); }
 .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
-.hero h1 { font-size: var(--step-4); line-height: 1.0; letter-spacing: -0.035em; max-width: 12ch; }
+.hero h1 { font-size: var(--step-3); line-height: 1.05; letter-spacing: -0.03em; max-width: 19ch; }
 .hero .lede { font-size: var(--step-1); color: var(--muted); max-width: 34rem; margin-top: 24px; line-height: 1.55; }
 .hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 .facts { list-style: none; padding: 0; margin: 36px 0 0; display: flex; flex-wrap: wrap; gap: 10px 28px; color: var(--muted); font-size: .95rem; }
@@ -162,6 +162,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .band .section-head p { color: var(--band-muted); }
 .band a { color: var(--band-accent); }
 .demo-note { display: flex; flex-wrap: wrap; gap: 8px 24px; color: var(--band-muted); font-size: .9rem; margin-top: 18px; }
+.demo-text { margin-top: 20px; max-width: 52rem; color: var(--band-muted); }
+.demo-text summary { cursor: pointer; color: var(--band-fg); font-weight: 600; padding: 8px 0; }
+.demo-text p { margin-top: 12px; }
+.demo-text b { color: var(--band-fg); }
 
 .app {
   background: var(--surface); color: var(--fg); border-radius: 16px; box-shadow: 0 30px 80px rgba(0, 0, 0, .35);
@@ -210,6 +214,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .paper td { border-bottom: 1px solid #e6e9ee; padding: 7px 4px; vertical-align: top; }
 .paper td.num { text-align: right; }
 .paper .doc-note { margin-top: 14px; font-size: 11.5px; color: #3b4654; }
+.mailbody { font-family: Arial, Helvetica, sans-serif; }
+.mailhead { display: grid; gap: 4px; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid #e6e9ee; color: #3b4654; font-size: 12.5px; }
+.mailhead b { display: inline-block; width: 64px; color: #5a6675; font-weight: 600; }
+.mailtext { font-size: 14px; line-height: 1.6; color: #1d2733; }
 .src { border-radius: 3px; transition: background-color .25s, box-shadow .25s; }
 .src.seen { background: rgba(61, 107, 255, 0.10); }
 .src.lit { background: rgba(61, 107, 255, 0.28); box-shadow: 0 0 0 2px rgba(61, 107, 255, 0.55); }
