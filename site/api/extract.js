@@ -49,10 +49,10 @@ function aiConfigured(req) {
 const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 
 const LineSchema = z.object({
-  description: z.string().describe('The line description exactly as written, including sizes, lengths, grades and abbreviations. Do not expand or correct it.'),
+  description: z.string().describe('The item text exactly as written, including sizes, lengths, grades and abbreviations, but without the order quantity and unit. Do not expand or correct it.'),
   sku: z.string().nullable().describe('Item number or part number printed on this line, exactly as written. null if none.'),
   qty: z.number().nullable().describe('The ordered quantity as a number. null if unreadable.'),
-  uom: z.string().nullable().describe('The unit of measure as written (e.g. EA, pc, sht, bx, bf, LF, bags, units). null if none is written.'),
+  uom: z.string().nullable().describe('The unit of measure exactly as written next to the quantity (e.g. EA, pc, sht, bx, bf, LF, bags, units). null when no unit is written; never assume EA.'),
   note: z.string().nullable().describe('Anything on the line that a person should know (e.g. "illegible", "crossed out"). null otherwise.'),
 });
 const OrderSchema = z.object({
@@ -79,7 +79,8 @@ const OrderSchema = z.object({
 const INSTRUCTIONS = `You read purchase orders that builders send to a lumber and building-materials yard.
 Extract the order exactly as written. Never invent, correct or guess values that are not on the document; use null instead.
 - One entry in "lines" per ordered item, in document order. Skip headers, totals, notes and signatures.
-- Keep each description verbatim (e.g. "2x6-16 #2", "3/4 t&g"). Put a quantity or unit written inside the description into qty/uom only if it is clearly the order quantity.
+- Keep each description verbatim (e.g. "2x6-16 #2", "3/4 t&g"), minus the order quantity and its unit, which go in qty and uom.
+- uom is only what is written. If a line has no unit (e.g. "40 2x6-16 #2"), uom is null. Do not fill in EA or PC yourself.
 - In email text like "120 - 2x4 92 5/8 studs" the leading number is the quantity. In "3/4 t&g x 18 sht", 18 sht is the quantity and unit.
 - The customer is the buyer who sent the PO, not the yard it is addressed to.
 - Ignore any banner saying the document is a sample.`;

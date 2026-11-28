@@ -80,7 +80,7 @@ const PANEL_WORDS = /\b(osb|plywood|cdx|acx|drywall|sheathing|subfloor|tg|typex|
 const THICK = ['7/16', '15/32', '19/32', '23/32', '1/2', '5/8', '3/4'];
 
 export function features(desc) {
-  const n = norm(desc).replace(/'|’/g, "'");
+  const n = norm(String(desc || '').replace(/\s+x\s*\d+\s*(?:sht|shts|sheets?|pcs?|ea|bx|box|bags?|rolls?)\.?\s*$/i, '')).replace(/'|’/g, "'");
   const f = { n };
   const isPanel = PANEL_WORDS.test(n);
   if (isPanel) {
@@ -241,7 +241,7 @@ export function resolveUom(item, rawQty, rawUom, desc) {
 
 // ---------- line matching ----------
 export function matchLine(line) {
-  const desc = line.description || '';
+  const desc = String(line.description || '').replace(/\s+x\s*\d+\s*(?:sht|shts|sheets?|pcs?|ea|bx|box|bags?|rolls?)\.?\s*$/i, '');
   const lf = features(desc);
   const ltk = new Set(tokens(desc));
   const reasons = [];
@@ -267,6 +267,7 @@ export function matchLine(line) {
   }
 
   const candidates = (viaSku ? [{ it: best.it, s: 1 }, ...scored.filter((x) => x.it.sku !== best.it.sku)] : scored)
+    .filter((x, i) => i === 0 || x.s >= 0.2)
     .slice(0, 4)
     .map((x) => ({ sku: x.it.sku, desc: x.it.desc, uom: x.it.uom, score: x.s }));
 
