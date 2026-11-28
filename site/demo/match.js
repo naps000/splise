@@ -19,7 +19,7 @@ const SYN = [
   [/\bsheathing\b|\bsheath\b|\bshtg\b/g, ' sheathing '],
   [/\bgypsum\b|\bgyp\b|\bsheetrock\b|\bwallboard\b|\bdry[\s-]*wall\b|\brock\b/g, ' drywall '],
   [/\bmoisture[\s-]*res(?:istant|ist)?\b|\bgreen\s*board\b|\bgreenboard\b|\bm\/r\b/g, ' mr '],
-  [/\btype[\s-]*x\b|\bfire[\s-]*(?:rated|code)\b|\bfirecode\b/g, ' typex '],
+  [/\btype[\s-]*x(?![a-z])|\bfire[\s-]*(?:rated|code)\b|\bfirecode\b/g, ' typex '],
   [/\bhot[\s-]*dip(?:ped)?\b|\bhdg\b|\bgalvanized\b|\bgalv\.?\b|\bgal\b(?!lon)/g, ' galv '],
   [/(\d+)\s*penny\b/g, ' $1d '],
   [/\bsinkers?\b/g, ' sinker '],
