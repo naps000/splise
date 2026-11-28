@@ -2,7 +2,7 @@
 
 > Splise is a global AI implementation firm. It connects AI to the tools a business already uses (email, Google Sheets, ERP, CRM, Slack, WhatsApp) so manual document and data entry, such as purchase orders, invoices, orders and intake, becomes a draft that a person approves. Access starts read-only, Splise writes drafts only, and a person on the customer's team approves every record.
 
-Splise is anonymous: the brand has no named founders, and the contract carries the legal name of whoever the customer pays. The flagship offer is a fixed-price 30-day PO intake pilot. Contact: hello@splise.io.
+The brand does not list founder names. A human contact is linked from the About page: the GitHub account naps000. The contract carries the legal name of whoever the customer pays. The flagship offer is a fixed-price 30-day PO intake pilot. Contact: hello@splise.io.
 
 ## Offer and pricing
 
@@ -36,6 +36,11 @@ How an agent should act: Splise has no public API for placing orders. To start, 
 - [3PLs](https://splise.io/industries/3pl): Third-party logistics providers get client orders and shipment notices by email and spreadsheet. Splise reads them and prepares drafts in your WMS or order system for a person to approve.
 - [Manufacturers](https://splise.io/industries/manufacturers): Manufacturers get customer POs with their own part numbers, revisions and change requests. Splise turns them into draft sales orders your team approves. $4,000 fixed pilot, free 5-PO teardown.
 - [Lumber and building materials](https://splise.io/industries/lumber-building-materials): Lumber and building-materials dealers get builder POs and terse emails with job names, mixed units and substitutions. Splise turns them into draft orders a person releases. $4,000 fixed pilot.
+
+## Company
+
+- [About](https://splise.io/about): who Splise is, how we work, the offer, and how to get in touch.
+- [Privacy](https://splise.io/privacy): a plain-language notice about what this website does and does not store.
 
 ## Optional
 

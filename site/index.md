@@ -44,3 +44,4 @@ Email hello@splise.io, or use the form at https://splise.io/#contact, which open
 - Use cases: [purchase order entry](https://splise.io/use-cases/po-entry), [invoice and AP entry](https://splise.io/use-cases/invoice-ap-entry), [order intake](https://splise.io/use-cases/order-intake)
 - Industries: [distributors](https://splise.io/industries/distributors), [3PLs](https://splise.io/industries/3pl), [manufacturers](https://splise.io/industries/manufacturers), [lumber and building materials](https://splise.io/industries/lumber-building-materials)
 - For agents and crawlers: [llms.txt](https://splise.io/llms.txt), [llms-full.txt](https://splise.io/llms-full.txt), [services JSON](https://splise.io/.well-known/splise.json), [sitemap](https://splise.io/sitemap.xml)
+- Company: [About](https://splise.io/about), [privacy notice](https://splise.io/privacy)

@@ -25,6 +25,7 @@ Guarantee: *"If the pilot isn't live by day 30, or doesn't cut entry time on in-
 
 - Use cases: [PO entry](https://splise.io/use-cases/po-entry) · [Invoice and AP entry](https://splise.io/use-cases/invoice-ap-entry) · [Order intake](https://splise.io/use-cases/order-intake)
 - Industries: [Distributors](https://splise.io/industries/distributors) · [3PLs](https://splise.io/industries/3pl) · [Manufacturers](https://splise.io/industries/manufacturers) · [Lumber and building materials](https://splise.io/industries/lumber-building-materials)
+- Company: [About](https://splise.io/about) · [Privacy](https://splise.io/privacy)
 - For AI assistants and crawlers: [llms.txt](https://splise.io/llms.txt) · [llms-full.txt](https://splise.io/llms-full.txt) · [services JSON](https://splise.io/.well-known/splise.json) · [sitemap](https://splise.io/sitemap.xml)
 
 ## About this repository
@@ -37,7 +38,6 @@ This repository holds the website source and the brand files. The site is plain 
 | `site/assets/` | Favicon, app icon, logo lockups, mark and social image. |
 | `scripts/` | `build_seo.py` and `pages_data.py` generate the use-case and industry pages, `llms*.txt`, the sitemap and the services JSON. Edit `pages_data.py`, run `python3 scripts/build_seo.py`, commit the output. |
 | `brand/` | Brand guidelines (`BRAND.md`), design tokens, logo files and the guidelines deck source. |
-| `research/` | Market, design and copywriting research notes behind the site. |
 
 Preview locally: `cd site && python3 -m http.server 4173`, then open http://127.0.0.1:4173/ (extensionless URLs like `/use-cases/po-entry` need the `.html` suffix locally; Vercel serves them clean).
 

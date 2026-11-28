@@ -5,10 +5,11 @@
   "url": "https://splise.io/",
   "contact": {
     "email": "hello@splise.io",
+    "github": "https://github.com/naps000",
     "how_to_start": "Forward 5 recent POs (prices blacked out is fine) for a line-by-line read in 2 business days."
   },
   "area_served": "Worldwide",
-  "anonymous": true,
+  "founder_names_published": false,
   "principles": [
     "Read-only access first",
     "Drafts only",
@@ -115,6 +116,8 @@
   },
   "links": {
     "home": "https://splise.io/",
+    "about": "https://splise.io/about",
+    "privacy": "https://splise.io/privacy",
     "llms_txt": "https://splise.io/llms.txt",
     "llms_full_txt": "https://splise.io/llms-full.txt",
     "markdown": "https://splise.io/index.md",
