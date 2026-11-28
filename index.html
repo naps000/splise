@@ -4,92 +4,50 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Splise</title>
-  <meta name="description" content="Splise splices AI into the tools a business already uses. One process, live in 30 days, with a person on the approval.">
-  <link rel="icon" href="brand/mark.svg">
+  <meta name="description" content="Splise joins AI to the tools a company already runs, so one manual process disappears. Live in 30 days, with a person on the step that matters.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="brand/logo/png/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,620&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --paper: #F3EFE6;
-      --ink: #1C1916;
-      --copper: #BF5E38;
-      --copper-ink: #8C4124;
-      --copper-lit: #E4B08A;
-      --taupe: #5C564E;
-      --mist: #E7E1D6;
-      --rule: #D9D1C4;
-      --espresso: #241F1C;
+      --midnight: #0B1A2E; --cobalt: #3D6BFF; --cobalt-deep: #2F5BEB; --cobalt-light: #8FA9FF;
+      --ice: #F3F5F8; --fog: #E3E8EF; --slate: #4A5568; --steel: #9AA6B8;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--paper); color: var(--ink); font-family: "IBM Plex Sans", sans-serif; line-height: 1.5; }
-    header, main, footer { max-width: 880px; margin: 0 auto; padding: 24px; }
+    body { margin: 0; background: var(--ice); color: var(--midnight); font: 400 18px/1.6 "Schibsted Grotesk", Arial, sans-serif; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 32px 20px; }
     header { display: flex; align-items: center; justify-content: space-between; }
-    a { color: var(--copper-ink); }
-    h1, h2 { font-family: Fraunces, Georgia, serif; font-weight: 520; letter-spacing: -0.02em; }
-    h1 { font-size: clamp(3rem, 8vw, 5.5rem); line-height: 0.95; margin: 0.2em 0; }
-    h2 { font-size: 2rem; margin: 0 0 0.4em; }
-    .kicker { color: var(--copper-ink); font-size: 0.9rem; font-weight: 500; }
-    .lede { font-family: Fraunces, Georgia, serif; font-size: 1.6rem; max-width: 18ch; }
-    p { color: var(--taupe); max-width: 62ch; }
-    section { padding: 12px 0 28px; border-top: 1px solid var(--rule); }
-    .grid { display: grid; gap: 12px; }
-    @media (min-width: 700px) { .grid.three { grid-template-columns: repeat(3, 1fr); } .grid.two { grid-template-columns: 1fr 1fr; } }
-    article, .swatch { border: 1px solid var(--rule); padding: 16px; }
-    article h3 { margin: 0; font-size: 1.4rem; font-family: Fraunces, Georgia, serif; color: var(--ink); }
-    article .price { color: var(--copper-ink); font-weight: 500; }
-    article p, .swatch p { margin: 8px 0 0; font-size: 0.95rem; }
-    .chip { height: 48px; margin: -16px -16px 12px; }
-    .dark { background: var(--espresso); color: #F3EFE6; }
-    .dark p { color: #E7E1D6; }
-    footer { color: var(--taupe); font-size: 0.9rem; }
+    header img { height: 32px; width: auto; }
+    a { color: var(--cobalt-deep); }
+    h1 { font-size: clamp(2.5rem, 7vw, 4.5rem); line-height: 1.02; letter-spacing: -0.03em; font-weight: 600; margin: 18vh 0 0; max-width: 14ch; }
+    .lede { color: var(--slate); max-width: 46ch; font-size: 1.15rem; margin: 24px 0 0; }
+    .dark { background: var(--midnight); color: var(--ice); margin-top: 18vh; }
+    .dark p { color: var(--steel); max-width: 52ch; }
+    .dark h2 { font-size: 2rem; letter-spacing: -0.02em; font-weight: 600; margin: 0; }
+    footer { color: var(--slate); font-size: 0.9rem; }
   </style>
 </head>
 <body>
-  <header>
-    <strong style="font-family: Fraunces, Georgia, serif; font-size: 1.4rem;">Splise</strong>
-    <a href="brand/Splise-Brand-Deck.pptx">Brand deck</a>
-  </header>
-  <main>
-    <p class="kicker">AI implementation</p>
-    <h1>Splise</h1>
-    <p class="lede">AI, spliced into the work you already do.</p>
-    <p>We join AI to the email, the sheet, the ERP, the CRM, Slack, or WhatsApp a company already runs. One manual process. Live in 30 days. A person still approves the step that matters.</p>
-
-    <section>
+  <div class="wrap">
+    <header>
+      <img src="brand/logo/lockup-horizontal.svg" alt="Splise">
+      <a href="brand/BRAND.md">Brand guidelines</a>
+    </header>
+    <main>
+      <h1>AI, spliced into the work you already do.</h1>
+      <p class="lede">Splise joins AI to your email, spreadsheets, ERP and WhatsApp, so one manual process disappears. Live in 30 days. A person still approves the step that matters.</p>
+    </main>
+  </div>
+  <section class="dark">
+    <div class="wrap">
       <h2>One process, then the next.</h2>
-      <p>Inquiry or order intake, invoices, purchase orders, delivery notes, RFQs. We measure the hours, run it, and improve it. Then we splice the next one. Not a freelance script. Not a transformation program. Not a new system of record.</p>
-    </section>
-
-    <section>
-      <h2>Pilot. Build. Run.</h2>
-      <div class="grid three">
-        <article><h3>Pilot</h3><p class="price">$3–5k</p><p>One process, live in 30 days. A baseline of hours. A clear stop or continue.</p></article>
-        <article><h3>Build</h3><p class="price">$8–25k</p><p>Production rules, exceptions, reporting, and a handover. Price follows systems and volume.</p></article>
-        <article><h3>Run</h3><p class="price">From $1.5k / month</p><p>Watch it, improve it, and keep a queue for the next process.</p></article>
-      </div>
-    </section>
-
-    <section>
-      <h2>Color, corrected to the mark.</h2>
-      <p>The weld study sits on paper #F3EFE6 with a copper seam #BF5E38. That copper is a large shape, about 3.8 to 1 on paper, so it is not used for sentences. Small type uses the same hue, darker, #8C4124, about 6.3 to 1. On a dark ground the seam lifts to #E4B08A, about 9 to 1. Ink is warmed to #1C1916 so it belongs to the paper. No second hue.</p>
-      <div class="grid three">
-        <div class="swatch"><div class="chip" style="background:#F3EFE6;border-bottom:1px solid #D9D1C4"></div><strong>Paper</strong><p>#F3EFE6 · ground</p></div>
-        <div class="swatch"><div class="chip" style="background:#1C1916"></div><strong>Ink</strong><p>#1C1916 · text and bars</p></div>
-        <div class="swatch"><div class="chip" style="background:#BF5E38"></div><strong>Copper</strong><p>#BF5E38 · seam, large only</p></div>
-        <div class="swatch"><div class="chip" style="background:#8C4124"></div><strong>Copper ink</strong><p>#8C4124 · small type</p></div>
-        <div class="swatch"><div class="chip" style="background:#E4B08A"></div><strong>Copper lit</strong><p>#E4B08A · seam on ink</p></div>
-        <div class="swatch"><div class="chip" style="background:#5C564E"></div><strong>Taupe</strong><p>#5C564E · secondary text</p></div>
-      </div>
-    </section>
-
-    <section class="dark" style="padding:24px">
-      <h2 style="color:#F3EFE6">A person on the seam.</h2>
-      <p>A customer-facing reply, and anything that posts money, waits for a person. Client work is not a training set. We do not claim a certification we do not hold.</p>
-    </section>
-  </main>
-  <footer>
-    <p>No founder name. No portrait. Introductions by referral. Full foundation and the eighteen-slide deck are in the repository under brand/.</p>
-  </footer>
+      <p>Order intake, invoices, purchase orders, delivery notes. We measure the hours, run it, and improve it every month.</p>
+    </div>
+  </section>
+  <div class="wrap">
+    <footer><p>Placeholder page. The full website is still to be built from the brand guidelines.</p></footer>
+  </div>
 </body>
 </html>

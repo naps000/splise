@@ -1,70 +1,86 @@
-# Splise — brand foundation
+# Splise brand guidelines (v1.0)
 
-Faceless B2B. AI implementation, not a model lab and not a crypto brand.
+Splise (pronounced “splice”) is an anonymous, global AI implementation agency. We join AI to the tools a company already runs, so one manual process disappears.
 
-**Tagline.** AI, spliced into the work you already do.
+The full guidelines are a slide deck: the source is in `guidelines-deck/project/`. The colour, type and logo values are also in `tokens.json`, so the website and other code can read them.
 
-**One line.** Splise joins AI to the tools a mid-size company already uses, so one process runs with a person on the step that matters.
+## The idea
 
-**30 seconds.** Most AI pilots never touch the ERP, the inbox, or the purchase order. Splise picks one of those processes, splices AI into the tools you already run, and has it live in 30 days. A person still approves what matters. We measure the hours, then we stay and improve it.
+Two pieces, joined so they hold. The mark is a solid square cut by an S-shaped seam into two identical pieces, one rotated 180° into the other. It is square enough for an app icon, and the S is for Splise.
 
-## What lasts in this category
+**Personality:** precise, calm, trustworthy, plain-spoken, quietly capable. Never a hype AI startup.
 
-Successful marks here are one idea, one color, and still legible at 16 pixels. They are wordmarks or a single redrawable object. They are not pictures of intelligence.
+## Logo
 
-Borrow: Stripe’s quiet, OpenAI’s monochrome restraint without the blossom, Linear’s line as a seam rather than a fold, Accenture’s “one shape you can redraw,” Anthropic’s paper and warmth.
+| File | Use |
+| --- | --- |
+| `logo/lockup-horizontal.svg` | Primary logo, on light |
+| `logo/lockup-horizontal-reverse.svg` | On Midnight |
+| `logo/lockup-horizontal-mono*.svg` | One colour: print, stamps, on Cobalt |
+| `logo/lockup-stacked*.svg` | Square-ish spaces |
+| `logo/mark*.svg` | The mark alone, at 32 px and above |
+| `logo/mark-small*.svg` | Below 32 px: the seam opens from 3 to 4.2 units |
+| `logo/app-icon.svg`, `logo/favicon.svg` | App icon and browser tab |
+| `logo/png/` | PNG exports, including `favicon-32.png`, `apple-touch-icon.png` (180) and `app-icon.png` (1024) |
 
-Avoid: purple gradients, Zapier orange, UiPath orange, robots, brains, sparkles, circuits, a second hue, and a cool black next to this warm paper.
+- **Construction:** a 40 × 40 square, with the seam 3 units wide. The S runs on three lines 10 units apart, through two 5-unit curves.
+- **Wordmark:** “splise” in lowercase Schibsted Grotesk SemiBold at −2% tracking, outlined. In the lockup, the mark is as tall as the l and sits on the baseline.
+- **Clear space:** a quarter of the mark’s width on every side.
+- **Minimum size:** the lockup at 120 px / 30 mm, the mark at 32 px / 8 mm. Below that, use the small mark.
+- **Never:**
+  - stretch, recolour, rotate or outline it;
+  - add shadows or effects;
+  - swap the two pieces’ colours;
+  - retype the wordmark;
+  - put it on a low-contrast background.
 
-## The mark
+## Colour
 
-**Weld.** Two staggered bars joined by a copper seam. Recommended because it reads as a favicon, still reads in one ink (the stagger is the join), and does not resemble the OpenAI blossom, the Stripe S, the Vercel triangle, or the Accenture chevron.
-
-Studies, not production files: Continuum, Offset, Ligature, Cable. See `study-*.jpg`. Production files are `mark.svg` (on paper) and `mark-ink.svg` (on ink, seam lifted).
-
-## Color, corrected
-
-Sampled from the weld study.
-
-| Role | Hex | Where it is allowed |
+| Name | Hex | Role |
 | --- | --- | --- |
-| Paper | `#F3EFE6` | Ground |
-| Ink | `#1C1916` | Text and bars. Warmed so it sits with the paper. |
-| Copper | `#BF5E38` | The seam, large shapes only. About 3.8:1 on paper. |
-| Copper ink | `#8C4124` | Small type and labels. Same hue, darker. About 6.3:1. |
-| Copper lit | `#E4B08A` | The seam on ink. Same hue, lifted. About 9:1. |
-| Taupe | `#5C564E` | Secondary text. About 6.3:1. |
-| Mist | `#E7E1D6` | Quiet panels |
-| Espresso | `#241F1C` | Dark ground |
+| Midnight | `#0B1A2E` | Primary: text, dark grounds, the upper piece |
+| Cobalt | `#3D6BFF` | Accent: the lower piece, highlights, large shapes |
+| Cobalt Deep | `#2F5BEB` | Links, buttons, small cobalt text |
+| Cobalt Light | `#8FA9FF` | Cobalt text on Midnight |
+| Ice | `#F3F5F8` | Main light ground |
+| Fog | `#E3E8EF` | Panels and quiet sections |
+| Slate | `#4A5568` | Secondary text on light |
+| Steel | `#9AA6B8` | Secondary text on Midnight |
 
-Using `#BF5E38` for body text fails. Using it unchanged on black looks dirty and fails. No olive. Type: Fraunces for the name, IBM Plex Sans for everything operational.
+- **Proportion:** about 60% Ice, 25% Midnight, 10% Fog and 5% Cobalt, with one accent per view.
+- **Cobalt on Ice is 4.1:1.** Use it for large text (32 px and up), shapes and the mark only.
+- **Approve `#178A55` and Flag `#9A6412`** are product status colours. Always pair them with a word.
 
-## Strategy
+## Type
 
-**Mission.** Put AI inside a process the company already runs, and leave a person on the step that matters.
+- **Schibsted Grotesk:** for headlines and text, at 400, 500 and 600.
+- **JetBrains Mono:** for data only, such as PO numbers, quantities and field values.
+- **Rules:**
+  - Sentence case everywhere.
+  - Tighten tracking on display sizes only.
+  - No italic accent words in headlines and no all-caps labels.
 
-**Vision.** A mid-size operator can join their tools without a transformation program.
+## Visual language
 
-**Who.** Ops manager, finance lead, CEO of a firm of about 50 to 500 people. Starting in distribution, logistics, wholesale, and construction, in the Gulf, the US, the UK, Australia, and the Philippines. Not limited to those.
+- **Imagery:** show the real work, rebuilt: orders, emails, delivery notes, WhatsApp threads. Use documentary photos of yards and sites. No stock handshakes, AI people, robots, brains, sparkles or glowing networks.
+- **Icons:** as few as possible, simple 2 px line icons. Name the client’s real tools instead.
+- **The seam:** one cobalt S-curve or line where two things join, used once per layout.
+- **Motion:** one moment, then stillness. The two pieces slide together on load; after that, nothing moves unless the user acts.
 
-**Voice.** Precise, calm, slightly dry. Do: “A customer inquiry becomes a draft, a task, and a follow-up. A person approves the reply.” Don’t: “Unleash agentic synergy across your stack.”
+## Voice
 
-## Offer
+Concrete, calm, honest. Say what happens, then stop.
 
-- **Pilot, $3–5k.** One process, live in 30 days, hours baseline, stop or continue.
-- **Build, $8–25k.** Production rules, exceptions, reporting, handover. Price follows systems and volume.
-- **Run, from $1.5k / month.** Watch it, improve it, queue the next process.
+- **We say:** “A person approves anything that moves money.”
+- **We don’t say:** “Unleash the power of AI.”
+- Examples are labelled as examples, and results are measured before they are claimed.
 
-How: ingest, extract, validate, sync, flag, report. The person sits on flag, before a customer reply or money moves.
+**Recommended tagline:** *AI, spliced into the work you already do.* Short form: *Your tools, joined.*
 
-## An example, not a result
+## Regenerating the logo
 
-80 inquiries a day at 6 minutes is 8 hours. If 70% are approved in 90 seconds, about 4.2 hours a day come back. At an example $25 an hour and 22 days, about $2,300 a month. Not a client. Not a promise.
+`tools/mark_c.py` holds the mark geometry. `tools/make_brand_c.py <SchibstedGrotesk-600.woff2> logo/` rebuilds every logo SVG with the wordmark outlined. It needs `fonttools`, `uharfbuzz` and `shapely`. `tools/make_figs.py` builds the construction, clear-space and misuse figures.
 
-## A cited number, read correctly
+## History
 
-MIT Project NANDA, *The GenAI Divide* (July 2025), said 95% of organisations were getting no measurable P&L return from generative AI. That is organisations, not “95% of pilots.” The same funnel: about 20% piloted a custom tool, about 5% of all organisations reached production impact. Reported by Forbes, 21 Aug 2025. The report is not peer-reviewed.
-
-## Roadmap
-
-Agency now. Repeatable splices next. A Splise platform when the same seams keep showing up. No founder name, no portrait.
+The first identity used a cream and copper palette with a serif wordmark and the “weld” mark. It was retired because it matched the most common AI-generated look of 2026 (see `../research/website-direction-2026.md`). It is kept in `archive/`.
