@@ -1,6 +1,6 @@
 # Splise
 
-Splise turns the purchase orders customers email to distributors into draft sales orders. Someone on the distributor's order desk approves each one before it goes into the ERP.
+Splise is a global AI implementation firm. We connect AI to the tools a business already uses so manual document entry (POs, invoices, orders, intake) becomes a draft a person approves. The flagship offer is a PO intake pilot: emailed purchase orders become draft sales orders for the order desk to release.
 
 Live site: https://splise.io (Vercel project `splise` on team `meowdotfun`, root directory `site/`, production deploys from `main`). Contact: hello@splise.io.
 
