@@ -45,3 +45,9 @@
 .company-prose h2 { color: var(--fg); font-size: 1.25rem; letter-spacing: -0.01em; margin-top: 8px; }
 .company-prose ul { margin: 0; padding-left: 1.2rem; color: var(--muted); display: grid; gap: 8px; }
 .company-prose li { color: var(--muted); }
+
+/* Firm homepage: offer grid and flagship still. Tokens only, no new colours. */
+.offer-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); align-items: stretch; }
+.offer-grid .price.main { grid-column: 1 / -1; }
+.offer-grid .price p { color: var(--muted); }
+.flagship-shot { display: block; width: 100%; max-width: 56rem; height: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }

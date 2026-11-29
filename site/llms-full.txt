@@ -4,7 +4,7 @@ Source: https://splise.io (updated 2026-11-29). Everything here matches the publ
 
 ## What Splise is
 
-Splise is a global AI implementation firm. It connects AI to the tools a business already uses (email, Google Sheets, ERP, CRM, Slack, WhatsApp) so manual document and data entry, such as purchase orders, invoices, orders and intake, becomes a draft that a person approves. Access starts read-only, Splise writes drafts only, and a person on the customer's team approves every record.
+Splise is an autonomous AI implementation firm. It connects AI to the tools a business already uses (email, Google Sheets, ERP, CRM, Slack, WhatsApp) so a manual process becomes a draft that a person approves. The flagship offer is a 30-day PO intake pilot; other one-process pilots include invoices, logistics paperwork, quoting, customer email drafts, reports and internal tools. Access starts read-only, Splise writes drafts only, and a person on the customer's team approves every record.
 
 The brand does not list founder names. You can reach the human behind Splise on X (https://x.com/naps000) or write to hello@splise.io. The contract carries the legal name of whoever the customer is paying.
 
@@ -123,7 +123,7 @@ How it works:
 4. Draft: The result is a draft bill or voucher in your accounting or ERP system, by import file or API, left unposted and shown next to the original invoice.
 5. A person approves: Someone in accounts payable approves the draft, corrects it, or sends it back with a question. Splise does not release payments.
 
-Pricing: quoted per scope. Wider builds typically start from $10,000. The PO Intake Pilot ($4,000 fixed) applies to purchase orders only.
+Pricing: one-process pilot $4,000 fixed; Run $1,500/month after the pilot; time-saving target agreed in week 1. Wider builds typically start from $10,000. The official PO intake guarantee wording applies to purchase orders (https://splise.io/po-intake).
 
 FAQ:
 
@@ -134,7 +134,7 @@ Q: Can it match invoices to purchase orders?
 A: Where your system exposes purchase orders and receipts through an import or an API, matching can be part of the scope. We confirm what's possible for your system before work starts.
 
 Q: What does invoice and AP automation cost?
-A: Invoice and AP flows are quoted per scope. Wider builds typically start from $10,000. The $4,000 PO Intake Pilot applies to purchase orders, not to invoices.
+A: A one-process invoice and AP pilot is $4,000 fixed: 50% ($2,000) to start and 50% at day 30, draft-only. After the pilot, Run is $1,500 a month, cancel any month. The time-saving target is agreed in week 1 on your own invoices. Wider or multi-process builds are quoted, typically from $10,000. The official PO intake guarantee wording applies to purchase orders; those terms are on the PO intake page.
 
 Q: Which invoice formats can it read?
 A: PDFs and invoices pasted in email text are the usual starting point. Tell us what your suppliers actually send, including scans, and we'll say how it would be handled when we scope the work.
@@ -143,7 +143,7 @@ Q: Is our data used to train AI models?
 A: No. We only use AI providers whose business terms say they can't train on your data, and when the pilot ends we delete the documents and everything we pulled out of them if you ask.
 
 Q: How do I start?
-A: Write to hello@splise.io with what you receive, how many a month, and which system you use. If a few sample invoices with amounts blacked out are easy to share, send them. We'll say whether it's a fit and what a scope would look like.
+A: Forward 5 recent invoices or statements (amounts blacked out is fine) to hello@splise.io. We send a line-by-line read in 2 business days. If it isn't a fit, we say so.
 
 ---
 
@@ -166,7 +166,7 @@ How it works:
 4. Draft: The result is a draft order in your ERP, CRM or sheet, by import file or API, shown next to the original message.
 5. A person approves: Someone on your team approves the draft, corrects it, or replies to the customer with the question. Only approved orders are released.
 
-Pricing: quoted per scope. Wider builds typically start from $10,000. The PO Intake Pilot ($4,000 fixed) applies to purchase orders only.
+Pricing: one-process pilot $4,000 fixed; Run $1,500/month after the pilot; time-saving target agreed in week 1. Wider builds typically start from $10,000. The official PO intake guarantee wording applies to purchase orders (https://splise.io/po-intake).
 
 FAQ:
 
@@ -177,13 +177,13 @@ Q: What if an order message is vague?
 A: Splise marks what it couldn't determine and leaves it for a person. It does not fill in missing quantities, items or addresses by guessing.
 
 Q: What does order intake cost?
-A: Order intake is quoted per scope. Wider builds typically start from $10,000. If your orders arrive as purchase orders, the $4,000 PO Intake Pilot applies.
+A: A one-process order intake pilot is $4,000 fixed: 50% ($2,000) to start and 50% at day 30, draft-only. After the pilot, Run is $1,500 a month, cancel any month. The time-saving target is agreed in week 1. If your orders arrive as purchase orders, the PO Intake Pilot at https://splise.io/po-intake applies, including its guarantee. Wider builds are quoted, typically from $10,000.
 
 Q: Does Splise create orders without approval?
 A: No. It writes drafts only, and a person on your team approves every record.
 
 Q: How do I start?
-A: Write to hello@splise.io with the channels your orders come through, roughly how many a day, and the system they end up in. We'll say whether it's a fit and what a scope would look like.
+A: Write to hello@splise.io with the channels your orders come through, roughly how many a day, and the system they end up in. If they arrive as purchase orders, forward 5 recent POs (prices blacked out is fine) or start at https://splise.io/po-intake.
 
 ---
 

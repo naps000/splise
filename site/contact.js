@@ -72,13 +72,18 @@
         return;
       }
     }
+    var topicEl = document.getElementById("c-topic");
+    var topic = topicEl ? topicEl.value.trim() : "";
     var lines = [
       "Name: " + name.value.trim(),
       "Work email: " + email.value.trim(),
-      "Company: " + (company.value.trim() || "(not given)"),
-      "Emailed POs per day: " + (volume.value || "(not given)"),
-      "ERP / notes: " + (message.value.trim() || "(none)")
+      "Company: " + (company.value.trim() || "(not given)")
     ];
+    if (topic) lines.push("About: " + topic);
+    lines.push(
+      (topic && topic !== "PO intake" ? "Volume: " : "Emailed POs per day: ") + (volume && volume.value ? volume.value : "(not given)"),
+      "ERP / notes: " + (message.value.trim() || "(none)")
+    );
     if (wantsCall) {
       lines.push(
         "",
@@ -89,10 +94,15 @@
         "Consent: I agreed that Splise's AI assistant may call me about my request."
       );
     }
-    lines.push("", "I'll attach up to 5 recent POs in this email (prices can be blacked out).");
-    var subject = "5-PO teardown request" + (company.value.trim() ? " from " + company.value.trim() : "") + (wantsCall ? " (call requested)" : "");
+    if (topic && topic !== "PO intake") {
+      lines.push("", "I'll attach up to 5 recent examples in this email if I have them (sensitive detail can be removed).");
+    } else {
+      lines.push("", "I'll attach up to 5 recent POs in this email (prices can be blacked out).");
+    }
+    var subjectBase = (topic && topic !== "PO intake") ? (topic + " enquiry") : "5-PO teardown request";
+    var subject = subjectBase + (company.value.trim() ? " from " + company.value.trim() : "") + (wantsCall ? " (call requested)" : "");
     var href = "mailto:hello@splise.io?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
-    note.textContent = "Your email app should open a message to hello@splise.io. Attach the POs there before you send; this page can't attach files for you.";
+    note.textContent = "Your email app should open a message to hello@splise.io. Attach examples there before you send; this page can't attach files for you.";
     window.location.href = href;
   }, true);
 })();

@@ -1,6 +1,6 @@
-# Splise brand guidelines (v1.0)
+# Splise brand guidelines (v1.1)
 
-Splise (pronounced “splice”) is an anonymous, global AI implementation agency. We join AI to the tools a company already runs, so one manual process disappears.
+Splise (pronounced “splice”) is an anonymous, global AI implementation firm. We join AI to the tools a company already runs, one manual process at a time, and keep a person on the step that matters.
 
 The full guidelines are a slide deck: the source is in `guidelines-deck/project/`. The colour, type and logo values are also in `tokens.json`, so the website and other code can read them.
 

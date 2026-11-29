@@ -1,12 +1,12 @@
 {
   "schema_version": "1",
   "name": "Splise",
-  "description": "Splise is a global AI implementation firm. It connects AI to the tools a business already uses (email, Google Sheets, ERP, CRM, Slack, WhatsApp) so manual document and data entry, such as purchase orders, invoices, orders and intake, becomes a draft that a person approves. Access starts read-only, Splise writes drafts only, and a person on the customer's team approves every record.",
+  "description": "Splise is an autonomous AI implementation firm. It connects AI to the tools a business already uses (email, Google Sheets, ERP, CRM, Slack, WhatsApp) so a manual process becomes a draft that a person approves. The flagship offer is a 30-day PO intake pilot; other one-process pilots include invoices, logistics paperwork, quoting, customer email drafts, reports and internal tools. Access starts read-only, Splise writes drafts only, and a person on the customer's team approves every record.",
   "url": "https://splise.io/",
   "contact": {
     "email": "hello@splise.io",
     "github": "https://github.com/naps000",
-    "how_to_start": "Forward 5 recent POs (prices blacked out is fine) for a line-by-line read in 2 business days."
+    "how_to_start": "Write to hello@splise.io. For PO intake, forward 5 recent POs (prices blacked out is fine) for a line-by-line read in 2 business days. See https://splise.io/po-intake."
   },
   "area_served": "Worldwide",
   "founder_names_published": false,
@@ -28,14 +28,14 @@
       "name": "Invoice and AP entry",
       "type": "use_case",
       "url": "https://splise.io/use-cases/invoice-ap-entry",
-      "summary": "Splise reads supplier invoices that arrive by email and prepares draft bills for a person in accounts payable to check and approve. Read-only access first, drafts only. Quoted per scope."
+      "summary": "Splise reads supplier invoices that arrive by email and prepares draft bills for a person in accounts payable to check and approve. Read-only access first, drafts only. $4,000 fixed 30-day one-process pilot."
     },
     {
       "id": "order-intake",
       "name": "Order intake",
       "type": "use_case",
       "url": "https://splise.io/use-cases/order-intake",
-      "summary": "Splise reads customer orders that arrive by email, spreadsheet, shared inbox, Slack or WhatsApp and prepares draft orders in your ERP, CRM or Sheets for a person to approve. Quoted per scope."
+      "summary": "Splise reads customer orders that arrive by email, spreadsheet, shared inbox, Slack or WhatsApp and prepares draft orders in your ERP, CRM or Sheets for a person to approve. $4,000 fixed 30-day one-process pilot."
     },
     {
       "id": "distributors",
@@ -116,11 +116,13 @@
   },
   "links": {
     "home": "https://splise.io/",
+    "po_intake": "https://splise.io/po-intake",
     "about": "https://splise.io/about",
     "privacy": "https://splise.io/privacy",
     "llms_txt": "https://splise.io/llms.txt",
     "llms_full_txt": "https://splise.io/llms-full.txt",
     "markdown": "https://splise.io/index.md",
+    "po_intake_markdown": "https://splise.io/po-intake.md",
     "sitemap": "https://splise.io/sitemap.xml",
     "repository": "https://github.com/naps000/splise",
     "demo": "https://splise.io/demo"
