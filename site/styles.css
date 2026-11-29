@@ -226,7 +226,11 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .hero-visual .poster { display: flex; align-items: center; justify-content: center; }
 .hero-visual .poster img { width: 46%; height: auto; }
 .hero-visual.webgl-ready .poster { display: none; }
-.hero-caption { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; font: 500 .8rem/1.4 var(--mono); color: var(--muted); pointer-events: none; }
+.hero-caption { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; font: 500 .8rem/1.4 var(--mono); color: var(--muted); pointer-events: none; }
+.hero-caption span { flex: 0 1 auto; min-width: 0; }
+.hero-caption span:last-child { text-align: right; }
+/* On phones the picture is short, so the labels sit under it instead of on top of the lines. */
+@media (max-width: 900px) { .hero-visual { margin-bottom: 3.2em; } .hero-caption { top: 100%; bottom: auto; padding-top: 8px; align-items: flex-start; } }
 @media (max-width: 900px) {
   .hero .wrap { grid-template-columns: 1fr; }
   .hero-visual { aspect-ratio: 1 / 0.62; order: -1; }
