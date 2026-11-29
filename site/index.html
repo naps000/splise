@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Splise | AI implementation firm</title>
-<meta name="description" content="Splise is an autonomous AI implementation firm. We connect AI to the tools a business already uses so a manual process becomes a draft a person approves. The flagship offer is a $4,000 30-day PO intake pilot.">
+<meta name="description" content="Splise is an autonomous AI implementation firm. We connect AI to the tools a business already uses so a manual process becomes a draft a person approves.">
 <link rel="canonical" href="https://splise.io/">
 <link rel="alternate" type="text/markdown" href="https://splise.io/index.md">
 <link rel="alternate" type="text/plain" href="https://splise.io/llms.txt" title="llms.txt">
@@ -38,7 +38,7 @@
 <link rel="stylesheet" href="/pages.css">
 <script>
 (function () {
-  var old = { demo: 1, how: 1, pilot: 1, trust: 1, questions: 1, today: 1 };
+  var old = { demo: 1, how: 1, pilot: 1, trust: 1, questions: 1, today: 1, flagship: 1 };
   var h = (location.hash || "").replace(/^#/, "");
   if (old[h]) location.replace("/po-intake" + location.hash);
 })();
@@ -109,15 +109,15 @@
       "areaServed": "Worldwide",
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
-        "name": "Splise offers",
+        "name": "Splise engagements",
         "itemListElement": [
           {
             "@type": "Offer",
-            "name": "PO Intake Pilot",
-            "url": "https://splise.io/po-intake",
+            "name": "One-process pilot",
+            "url": "https://splise.io/#pricing",
             "price": "4000",
             "priceCurrency": "USD",
-            "description": "30-day fixed-price pilot: emailed purchase orders become draft sales orders. A person on the order desk releases every one."
+            "description": "A 30-day engagement on one process. We join AI to a tool you already use and leave a draft a person on your team approves."
           },
           {
             "@type": "Offer",
@@ -128,12 +128,59 @@
           }
         ]
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://splise.io/#faq-page",
+      "url": "https://splise.io/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does Splise do?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Splise is an autonomous AI implementation firm. We connect AI to the tools a business already uses so a manual process becomes a draft a person approves."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What work do you take on?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Invoices, logistics paperwork, quoting, customer email drafts, reports and other internal tools, one process at a time. PO intake is one of those offers, and the one you can try in the browser today."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does a pilot cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most one-process pilots are $4,000 for 30 days, then $1,500 a month if you keep it running. Wider or multi-process work is quoted. We look at real examples first, and we say so if it isn't a fit. PO intake terms, including the guarantee, are on the PO intake page."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does anything post without a person?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Someone on your team sees each draft next to the original and approves it, fixes it or asks a question before anything goes into your system or out to a customer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you handle our data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We only use AI providers whose business terms say they can't train on your data. When the work ends, ask and we delete the documents and everything we pulled out of them. The brand is anonymous; the contract carries the legal name of whoever you're paying."
+          }
+        }
+      ]
     }
   ]
 }
 </script>
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header">
@@ -148,9 +195,7 @@
     <nav class="nav" id="site-nav" aria-label="Main">
       <div class="nav-panel">
         <a class="nav-link" href="#work">Offers</a>
-        <a class="nav-link" href="/po-intake">PO intake</a>
         <a class="nav-link" href="#method">How we work</a>
-        <a class="nav-link" href="#pricing">Pricing</a>
         <a class="nav-link" href="#faq">Questions</a>
       </div>
       <a class="btn btn-primary btn-small" href="#contact">Write to us</a>
@@ -164,15 +209,10 @@
   <div class="wrap">
     <div>
       <h1>AI, spliced into the work you already do.</h1>
-      <p class="lede">Splise is an autonomous AI implementation firm. We join AI to the email, spreadsheets, ERP, CRM and tools your team already runs, so a manual process becomes a draft a person approves. Start with one workflow. Add the next when it pays.</p>
+      <p class="lede">An AI implementation firm. We join AI to the tools you already use, so a manual process becomes a draft a person approves.</p>
       <div class="ctas">
-        <a class="btn btn-primary" href="#work">See the offers</a>
-        <a class="btn btn-ghost" href="/po-intake">See the PO intake pilot</a>
+        <a class="btn btn-primary" href="#contact">Write to us</a>
       </div>
-      <ul class="facts" aria-label="At a glance">
-        <li>One process at a time, live in 30 days</li>
-        <li>A person approves the step that matters</li>
-      </ul>
     </div>
     <div class="hero-visual" id="hero-visual" aria-hidden="true">
       <div class="poster"><img src="/assets/mark.svg" alt=""></div>
@@ -186,41 +226,16 @@
     <div class="section-head">
       <p class="label">What we take on</p>
       <h2 id="work-h">One process at a time, in the tools you already use.</h2>
-      <p>Each offer ends as a draft. A person on your team approves the step that matters. We only take a pilot when the work is concrete enough to measure in 30 days. If it isn’t a fit, we say so.</p>
+      <p>Each one ends as a draft a person on your team approves.</p>
     </div>
-    <div class="prices offer-grid">
-      <div class="price main">
-        <div class="top"><h3>PO and order intake</h3><p class="amt">$4,000 <small>flagship pilot</small></p></div>
-        <p>Emailed purchase orders and orders become draft sales orders, matched to your item master, units and customer part numbers. A person on the order desk releases every one.</p>
-        <ul>
-          <li>Free 5-PO teardown to start</li>
-          <li>Then $1,500 a month to keep it running</li>
-        </ul>
-        <p><a href="/po-intake">See the PO intake pilot</a></p>
-      </div>
-      <div class="price">
-        <div class="top"><h3>Invoice and AP entry</h3><p class="amt">From $4,000</p></div>
-        <p>Supplier invoices become unposted draft bills. Totals, vendor and duplicates are checked. Payment stays with your AP team.</p>
-        <p><a href="/use-cases/invoice-ap-entry">Invoice and AP entry</a></p>
-      </div>
-      <div class="price">
-        <div class="top"><h3>Logistics paperwork</h3><p class="amt">From $4,000</p></div>
-        <p>BOLs, PODs and delivery notes become draft records for someone on the dock or desk to review and release.</p>
-        <p><a href="/industries/3pl">For 3PLs and dock desks</a></p>
-      </div>
-      <div class="price">
-        <div class="top"><h3>Quoting and RFQs</h3><p class="amt">From $4,000</p></div>
-        <p>Emailed material lists and bid packs become draft quotes. Unclear lines are flagged. A person releases what goes back to the buyer.</p>
-      </div>
-      <div class="price">
-        <div class="top"><h3>Customer email drafts</h3><p class="amt">From $4,000</p></div>
-        <p>Draft replies to inbound customer email. No message goes out until a person on your team approves it and sends it from your mailbox.</p>
-      </div>
-      <div class="price">
-        <div class="top"><h3>Reports and other internal tools</h3><p class="amt"><small>from $4,000, or quoted</small></p></div>
-        <p>A weekly report, or another process you already run. A narrow job can be a 30-day pilot. Wider or multi-process builds are quoted, typically from $10,000.</p>
-      </div>
-    </div>
+    <ul class="offer-cards">
+      <li><a href="/po-intake"><b>PO and order intake</b><span>Emailed purchase orders become draft sales orders in your ERP.</span></a></li>
+      <li><a href="/use-cases/invoice-ap-entry"><b>Invoice and AP entry</b><span>Supplier invoices become unposted draft bills for your AP team.</span></a></li>
+      <li><a href="/industries/3pl"><b>Logistics paperwork</b><span>BOLs, PODs and delivery notes become draft records for the dock or desk.</span></a></li>
+      <li><a href="#contact"><b>Quoting and RFQs</b><span>Emailed lists and bid packs become draft quotes a person releases.</span></a></li>
+      <li><a href="#contact"><b>Customer email drafts</b><span>Draft replies; nothing sends until someone on your team approves it.</span></a></li>
+      <li><a href="#contact"><b>Reports and other tools</b><span>A weekly report, or another process you already run.</span></a></li>
+    </ul>
   </div>
 </section>
 
@@ -229,105 +244,37 @@
     <div class="section-head">
       <p class="label">How we work</p>
       <h2 id="method-h">The AI part is the reading and the draft. Whether it goes in is up to your team.</h2>
-      <p>Whether something is right comes from your data. We start with read-only access, write drafts only, and confirm the path for your system before a pilot starts.</p>
+      <p>We start with read-only access, write drafts only, and confirm the path for your system before a pilot starts. Any ERP, CRM or back-office tool that takes an import or has an API.</p>
     </div>
-    <ol class="flow">
-      <li><span class="n">1</span><h3>Receive</h3><p>We watch the inbox or channel where the work arrives, and we keep the original with the draft.</p></li>
-      <li><span class="n">2</span><h3>Read</h3><p>We pull only the fields that are there. If something is missing, the field is left empty.</p></li>
-      <li><span class="n">3</span><h3>Check</h3><p>Each line is checked against your records. If it doesn’t fit, it says why, instead of guessing.</p></li>
-      <li class="person"><span class="n">4</span><span class="tag">Your team</span><h3>Review</h3><p>Someone on your team sees the draft next to the original, then approves it, fixes it, or asks a question.</p></li>
-      <li><span class="n">5</span><h3>Save</h3><p>Only approved records go into your system, by import file or API.</p></li>
+    <ol class="flow flow-3">
+      <li><span class="n">1</span><h3>Connect</h3><p>We join a tool you already use, read-only at first, and watch the inbox or channel where the work arrives.</p></li>
+      <li><span class="n">2</span><h3>Draft</h3><p>We read what’s there, check it against your records, and leave a draft. If something doesn’t fit, it says why, instead of guessing.</p></li>
+      <li class="person"><span class="n">3</span><span class="tag">Your team</span><h3>Review</h3><p>Someone on your team approves it, fixes it, or asks a question. Only then does it go into your system, or out.</p></li>
     </ol>
-    <div class="rules">
-      <div><h3>How we connect</h3><p>We work with ERPs, CRMs and back-office systems that take an import or have an API, including NetSuite, SAP Business One, Dynamics, Odoo, QuickBooks, Epicor, and industry systems such as BisTrack, Spruce, Agility and Eagle. These are connection approaches, not a list of finished integrations.</p></div>
-      <div><h3>We time it before and after</h3><p>Week 1 of a pilot is for measuring the work on your own examples, so the before and after numbers are yours, not a generic average.</p></div>
-      <div><h3>A person stays on the seam</h3><p>Nothing that moves money, stock or a promise to a customer posts without a person. Drafts are fine. Auto-releasing because a read “looked confident” is not.</p></div>
+
+    <div class="engagement" id="pricing">
+      <p class="label">How engagements work</p>
+      <p>Most work starts as a 30-day, one-process engagement at $4,000, after a look at real examples. Run is $1,500 a month after, cancel any month. Wider or multi-process work is quoted. If it isn’t a fit, we say so. <a href="/po-intake#pilot">PO intake terms</a> live on their own page.</p>
+    </div>
+
+    <div class="trust-row" id="data">
+      <div>
+        <h3>Approval</h3>
+        <p>No record goes into your system, and no email goes to a customer, until someone on your team approves it.</p>
+      </div>
+      <div>
+        <h3>A trail you can follow</h3>
+        <p>For every record we log what was read, what it was matched to, and who approved it and when.</p>
+      </div>
+      <div>
+        <h3>Your data</h3>
+        <p>When the work ends, ask and we delete the documents and everything we pulled out of them.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="band section" id="flagship" aria-labelledby="flagship-h">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="label">Featured offer</p>
-      <h2 id="flagship-h">PO intake: emailed purchase orders become draft sales orders.</h2>
-      <p>Purchase orders your customers email in — PDF, spreadsheet or a plain message — are read, matched to your item master, and left as drafts in the ERP you already run. Anything unclear is flagged. A person on your order desk releases every one.</p>
-    </div>
-    <p>
-      <a href="/po-intake#demo">
-        <img class="flagship-shot" src="/assets/demo-screenshot.png" width="900" height="540" alt="The Splise PO intake sample walkthrough: a fictional purchase order next to a draft sales order, labelled sample, not a client job.">
-      </a>
-    </p>
-    <p class="lede-s">You can walk through three sample orders on the PO intake page, or try a live sandbox against a made-up catalog. Both are samples, not a client job.</p>
-    <div class="ctas">
-      <a class="btn btn-primary" href="/po-intake#demo">Walk through a sample PO</a>
-      <a class="btn btn-ghost" href="/demo">Try the live sandbox</a>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="pricing" aria-labelledby="pricing-h">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="label">Pricing</p>
-      <h2 id="pricing-h">A 30-day pilot on one process, or a free look at five examples first.</h2>
-      <p>Most one-process pilots are $4,000 fixed: 50% ($2,000) to start, 50% at day 30. After that, Run is $1,500 a month, cancel any month. Wider or multi-process work is quoted, and typically starts from $10,000.</p>
-    </div>
-    <div class="prices">
-      <div class="price">
-        <div class="top"><h3>Free look</h3><p class="amt">Free</p></div>
-        <ul>
-          <li>Forward 5 recent examples (prices or sensitive detail removed is fine)</li>
-          <li>A line-by-line read in 2 business days</li>
-          <li>If it isn’t a fit, we say so</li>
-        </ul>
-      </div>
-      <div class="price main">
-        <div class="top"><h3>One-process pilot</h3><p class="amt">$4,000 <small>fixed</small></p></div>
-        <ul>
-          <li>50% ($2,000) to start, 50% at day 30</li>
-          <li>One inbox or channel, draft-only</li>
-          <li>A person on your team releases every record</li>
-        </ul>
-      </div>
-      <div class="price">
-        <div class="top"><h3>Run</h3><p class="amt">$1,500 <small>per month</small></p></div>
-        <ul>
-          <li>After the pilot, cancel any month</li>
-          <li>Monitoring, format updates and tuning</li>
-        </ul>
-      </div>
-      <div class="price">
-        <div class="top"><h3>Wider builds</h3><p class="amt"><small>quoted per scope</small></p></div>
-        <ul>
-          <li>Multi-process or custom internal tools</li>
-          <li>Typically start from $10,000</li>
-        </ul>
-      </div>
-    </div>
-    <div class="guarantee"><b>For PO intake: if the pilot isn’t live by day 30, or doesn’t cut entry time on in-scope POs by half, you don’t pay the second half.</b><p>Entry time is measured in week 1 on your own POs. Other pilots use the same 30-day, draft-only shape; the time-saving target is agreed in week 1. <a href="/po-intake#pilot">PO intake terms in full</a>.</p></div>
-  </div>
-</section>
-
-<section class="section" id="data" aria-labelledby="data-h" style="background: var(--sunken);">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="label">Data and approval</p>
-      <h2 id="data-h">We start with read-only access, write drafts only, and that’s all we ask for at first.</h2>
-    </div>
-    <div class="rules">
-      <div><h3>Approval</h3><p>No record goes into your system, and no email goes to a customer, until someone on your team approves it.</p></div>
-      <div><h3>Model training</h3><p>We only use AI providers whose business terms say they can’t train on your data.</p></div>
-      <div><h3>Deleting your data</h3><p>When the pilot ends, ask and we delete the documents and everything we pulled out of them.</p></div>
-      <div><h3>A trail you can follow</h3><p>For every record we log what was read, what it was matched to, and who approved it and when.</p></div>
-      <div><h3>Audits</h3><p>We’re not SOC 2 audited yet. If your IT team has a security questionnaire, send it over and we’ll fill it in.</p></div>
-      <div><h3>Who you’re paying</h3><p>The brand is anonymous, but the contract carries the legal name of whoever you’re paying, and you see it before you sign.</p></div>
-    </div>
-    <p class="lede-s" style="margin-top: 32px;">The PO intake page has the same rules in the context of one inbox and draft sales orders. <a href="/po-intake#trust">How we handle POs</a>.</p>
-  </div>
-</section>
-
-<section class="section" id="faq" aria-labelledby="faq-h" style="padding-top: 0;">
+<section class="section" id="faq" aria-labelledby="faq-h">
   <div class="wrap">
     <div class="section-head">
       <p class="label">Questions</p>
@@ -335,13 +282,10 @@
     </div>
     <div class="faq">
       <details><summary>What does Splise do?</summary><p>Splise is an autonomous AI implementation firm. We connect AI to the tools a business already uses so a manual process becomes a draft a person approves.</p></details>
-      <details><summary>Do you only do purchase orders?</summary><p>No. PO intake is the flagship offer, and the one you can try in the browser today. We also take on invoices, logistics paperwork, quoting, customer email drafts, reports and other internal tools, one process at a time. <a href="/po-intake">See the PO intake pilot</a>.</p></details>
-      <details><summary>What does a pilot cost?</summary><p>Most one-process pilots are $4,000 fixed, then $1,500 a month if you keep it running. For PO intake, if the pilot isn’t live by day 30, or doesn’t cut entry time on in-scope POs by half, you don’t pay the second half. Entry time is measured in week 1 on your own POs. Wider builds are quoted, typically from $10,000. <a href="/po-intake#pilot">PO intake terms in full</a>.</p></details>
+      <details><summary>What work do you take on?</summary><p>Invoices, logistics paperwork, quoting, customer email drafts, reports and other internal tools, one process at a time. PO intake is one of those offers, and the one you can try in the browser today. <a href="/po-intake">See the PO intake page</a>.</p></details>
+      <details><summary>What does a pilot cost?</summary><p>Most one-process pilots are $4,000 for 30 days, then $1,500 a month if you keep it running. Wider or multi-process work is quoted. We look at real examples first, and we say so if it isn’t a fit. <a href="/po-intake#pilot">PO intake terms, including the guarantee</a>, are on their own page.</p></details>
       <details><summary>Does anything post without a person?</summary><p>No. Someone on your team sees each draft next to the original and approves it, fixes it or asks a question before anything goes into your system or out to a customer.</p></details>
-      <details><summary>Is our data used to train AI models?</summary><p>No. We only use AI providers whose business terms say they can’t train on your data, and when the pilot ends we delete the documents and everything we pulled out of them if you ask.</p></details>
-      <details><summary>Which systems do you work with?</summary><p>Any ERP, CRM or back-office system that can take an import or has an API: NetSuite, SAP Business One, Dynamics, Odoo, QuickBooks, Epicor, plus industry systems like BisTrack, Spruce, Agility and Eagle. We start with read-only access, write drafts only, and a person on your team approves every record. We confirm the path for your system before a pilot starts.</p></details>
-      <details><summary>Why is Splise anonymous?</summary><p>We’d rather you judge us on your pilot numbers than on a personal profile. You can reach the human behind Splise on <a href="https://x.com/naps000">X</a> or write to <a href="mailto:hello@splise.io">hello@splise.io</a>. The contract carries a real legal name, so you know who you’re dealing with and who’s on the hook.</p></details>
-      <details><summary>Questions about PO intake?</summary><p>The walkthrough, the $4,000 terms, the guarantee and the 5-PO teardown are on the <a href="/po-intake#questions">PO intake page</a>.</p></details>
+      <details><summary>How do you handle our data?</summary><p>We only use AI providers whose business terms say they can’t train on your data. When the work ends, ask and we delete the documents and everything we pulled out of them. The brand is anonymous; the contract carries the legal name of whoever you’re paying. You can reach us on <a href="https://x.com/naps000">X</a> or at <a href="mailto:hello@splise.io">hello@splise.io</a>.</p></details>
     </div>
   </div>
 </section>
@@ -349,8 +293,8 @@
 <section class="band section" id="contact" aria-labelledby="contact-h">
   <div class="wrap contact">
     <div>
-      <h2 id="contact-h">Tell us the process that’s eating time, or forward five recent examples.</h2>
-      <p class="lede">If the work is purchase orders, <a href="/po-intake#contact">forward 5 recent POs</a> (prices blacked out is fine) and we’ll send a line-by-line read in 2 business days. For invoices, quotes or other documents, five recent examples work the same way. If it isn’t a fit, we say so. Write to <a href="mailto:hello@splise.io">hello@splise.io</a>, or use the form, which opens a message in your email app. Attach examples there before you send; this page can’t attach files for you.</p>
+      <h2 id="contact-h">Tell us the process that’s eating time.</h2>
+      <p class="lede">Write to <a href="mailto:hello@splise.io">hello@splise.io</a>, or use the form, which opens a message in your email app. A few recent examples (prices blacked out is fine) are enough to start. If it isn’t a fit, we say so. Attach files in your mail app; this page can’t attach them for you.</p>
     </div>
     <form class="form" id="contact-form" action="mailto:hello@splise.io" method="post" enctype="text/plain">
       <div class="row2">
@@ -363,20 +307,11 @@
           <option value="">Choose one</option>
           <option>PO intake</option>
           <option>Invoices and AP</option>
+          <option>Logistics paperwork</option>
           <option>Quoting and RFQs</option>
           <option>Customer emails</option>
           <option>Reports or another process</option>
           <option>Something else</option>
-        </select>
-      </label>
-      <label for="c-volume">Rough volume, if you know it <span class="small">Optional</span>
-        <select id="c-volume" name="volume">
-          <option value="">Choose one</option>
-          <option>Under 10 a day</option>
-          <option>10 to 30 a day</option>
-          <option>30 to 100 a day</option>
-          <option>More than 100 a day</option>
-          <option>Not sure</option>
         </select>
       </label>
       <label for="c-msg">Which tools do you use, and anything we should know? <span class="small">Optional</span><textarea id="c-msg" name="message"></textarea></label>

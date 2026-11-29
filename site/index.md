@@ -4,61 +4,53 @@ Splise is an autonomous AI implementation firm. We connect AI to the tools a bus
 
 The official tagline is: AI, spliced into the work you already do.
 
-The flagship offer is a 30-day PO intake pilot: purchase orders your customers email in (PDF, spreadsheet or a plain email) become draft sales orders. That offer, including the sample walkthrough, the $4,000 terms and the free 5-PO teardown, lives at https://splise.io/po-intake. Other one-process pilots use the same method: invoices, logistics paperwork, quoting, customer email drafts, reports and other internal tools.
-
 Website: https://splise.io
 Contact: hello@splise.io
 Human contact: https://x.com/naps000
 
+PO intake — emailed purchase orders become draft sales orders — has its own page at https://splise.io/po-intake, including the sample walkthrough, the $4,000 terms and the free 5-PO teardown.
+
 ## What we take on
 
-- **PO and order intake** (flagship). Emailed purchase orders and orders become draft sales orders. Free 5-PO teardown. Pilot $4,000 fixed. Run $1,500 a month. Full page: https://splise.io/po-intake
-- **Invoice and AP entry.** Supplier invoices become unposted draft bills. Splise does not release payments. From $4,000. https://splise.io/use-cases/invoice-ap-entry
-- **Logistics paperwork.** BOLs, PODs and delivery notes become draft records. From $4,000.
-- **Quoting and RFQs.** Emailed lists and bid packs become draft quotes. From $4,000.
-- **Customer email drafts.** Draft replies a person sends from their own mailbox. From $4,000.
-- **Reports and other internal tools.** A narrow job can be a 30-day pilot from $4,000. Wider builds are quoted, typically from $10,000.
+Each offer ends as a draft a person on your team approves.
 
-We only take a pilot when the work is concrete enough to measure in 30 days. If it isn’t a fit, we say so.
+- **PO and order intake.** Emailed purchase orders become draft sales orders in your ERP. https://splise.io/po-intake
+- **Invoice and AP entry.** Supplier invoices become unposted draft bills for your AP team. https://splise.io/use-cases/invoice-ap-entry
+- **Logistics paperwork.** BOLs, PODs and delivery notes become draft records for the dock or desk. https://splise.io/industries/3pl
+- **Quoting and RFQs.** Emailed lists and bid packs become draft quotes a person releases.
+- **Customer email drafts.** Draft replies; nothing sends until someone on your team approves it.
+- **Reports and other tools.** A weekly report, or another process you already run.
 
 ## How we work
 
-1. **Receive.** We watch the inbox or channel where the work arrives and keep the original with the draft.
-2. **Read.** We pull only the fields that are there. If something is missing, the field is left empty.
-3. **Check.** Each line is checked against your records. If it doesn’t fit, it says why, instead of guessing.
-4. **Review (your team).** Someone sees the draft next to the original, then approves it, fixes it, or asks a question.
-5. **Save.** Only approved records go into your system, by import file or API.
+The AI part is the reading and the draft. Whether it goes in is up to your team. We start with read-only access, write drafts only, and confirm the path for your system before a pilot starts. Any ERP, CRM or back-office tool that takes an import or has an API.
 
-We start with read-only access, write drafts only, and a person on your team approves every record. We confirm the path for your system before a pilot starts.
+1. **Connect.** We join a tool you already use, read-only at first, and watch the inbox or channel where the work arrives.
+2. **Draft.** We read what's there, check it against your records, and leave a draft. If something doesn't fit, it says why, instead of guessing.
+3. **Review.** Someone on your team approves it, fixes it, or asks a question. Only then does it go into your system, or out.
 
-We work with any ERP, CRM or back-office system that can take an import or has an API: NetSuite, SAP Business One, Dynamics, Odoo, QuickBooks, Epicor, plus industry systems like BisTrack, Spruce, Agility and Eagle. These are connection approaches, not a list of finished integrations.
+## How engagements work
 
-## Pricing
+Most work starts as a 30-day, one-process engagement at $4,000, after a look at real examples. Run is $1,500 a month after, cancel any month. Wider or multi-process work is quoted. If it isn't a fit, we say so. PO intake terms: https://splise.io/po-intake#pilot
 
-- **Free look.** Forward 5 recent examples (prices or sensitive detail removed is fine). A line-by-line read in 2 business days. If it isn’t a fit, we say so.
-- **One-process pilot, $4,000 fixed.** 50% ($2,000) to start, 50% at day 30. One inbox or channel, draft-only.
-- **Run, $1,500 a month** after the pilot, cancel any month. Monitoring, format updates and tuning.
-- **Wider builds**, quoted per scope, typically from $10,000.
+## Data and approval
 
-For PO intake: if the pilot isn’t live by day 30, or doesn’t cut entry time on in-scope POs by half, you don’t pay the second half. Entry time is measured in week 1 on your own POs. Other pilots use the same 30-day, draft-only shape; the time-saving target is agreed in week 1. PO intake terms in full: https://splise.io/po-intake#pilot
+- **Approval.** No record goes into your system, and no email goes to a customer, until someone on your team approves it.
+- **A trail you can follow.** For every record we log what was read, what it was matched to, and who approved it and when.
+- **Your data.** When the work ends, ask and we delete the documents and everything we pulled out of them.
 
-## Data
+## Questions firms usually ask
 
-- Read-only access first, write drafts only. A person approves anything that moves money or a promise to a customer.
-- AI providers used are ones whose business terms say they can’t train on your data.
-- Documents and extracted data are deleted at the end of the pilot on request.
-- Every record is logged: what was read, what it matched, who approved it and when.
-- Splise is not SOC 2 audited yet.
-- The brand is anonymous; the contract carries the legal name of whoever you’re paying.
+**What does Splise do?** Splise is an autonomous AI implementation firm. We connect AI to the tools a business already uses so a manual process becomes a draft a person approves.
 
-## Contact
+**What work do you take on?** Invoices, logistics paperwork, quoting, customer email drafts, reports and other internal tools, one process at a time. PO intake is one of those offers, and the one you can try in the browser today. https://splise.io/po-intake
 
-Email hello@splise.io, or use the form at https://splise.io/#contact, which opens a message in your email app. For a 5-PO teardown, use https://splise.io/po-intake#contact and attach the POs in the email before you send.
+**What does a pilot cost?** Most one-process pilots are $4,000 for 30 days, then $1,500 a month if you keep it running. Wider or multi-process work is quoted. We look at real examples first, and we say so if it isn't a fit. PO intake terms, including the guarantee: https://splise.io/po-intake#pilot
 
-## Pages
+**Does anything post without a person?** No. Someone on your team sees each draft next to the original and approves it, fixes it or asks a question before anything goes into your system or out to a customer.
 
-- Flagship: [PO intake](https://splise.io/po-intake), [PO intake as markdown](https://splise.io/po-intake.md), [live PO intake demo](https://splise.io/demo)
-- Use cases: [purchase order entry](https://splise.io/use-cases/po-entry), [invoice and AP entry](https://splise.io/use-cases/invoice-ap-entry), [order intake](https://splise.io/use-cases/order-intake)
-- Industries: [distributors](https://splise.io/industries/distributors), [3PLs](https://splise.io/industries/3pl), [manufacturers](https://splise.io/industries/manufacturers), [lumber and building materials](https://splise.io/industries/lumber-building-materials)
-- Company: [about](https://splise.io/about), [privacy](https://splise.io/privacy)
-- For agents and crawlers: [llms.txt](https://splise.io/llms.txt), [llms-full.txt](https://splise.io/llms-full.txt), [services JSON](https://splise.io/.well-known/splise.json), [sitemap](https://splise.io/sitemap.xml)
+**How do you handle our data?** We only use AI providers whose business terms say they can't train on your data. When the work ends, ask and we delete the documents and everything we pulled out of them. The brand is anonymous; the contract carries the legal name of whoever you're paying. X: https://x.com/naps000
+
+## Write to us
+
+Tell us the process that's eating time. Write to hello@splise.io. A few recent examples (prices blacked out is fine) are enough to start. If it isn't a fit, we say so.
