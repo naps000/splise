@@ -22,6 +22,16 @@ Try it at **[splise.io/demo](https://splise.io/demo)**. Pick a sample purchase o
 
 The screenshot above is from a real run of the public demo (Hollow Oak Builders, PO 24-1187), not a mockup.
 
+There are five more working demos, each set in the kind of company that does that work. They follow the same pattern: one real AI read, then plain-code checks against made-up records, then a person decides every flag before releasing.
+
+| Demo | Set in | What happens |
+| --- | --- | --- |
+| [Invoices and AP](https://splise.io/demo/invoices) | A metal fabrication shop | A supplier invoice becomes an unposted draft bill. Code checks the vendor, duplicates, the PO and receipt, the arithmetic and extra charges. |
+| [Logistics paperwork](https://splise.io/demo/logistics) | A 3PL warehouse | A bill of lading, delivery note or packing slip becomes a draft receipt against the expected load. Shortages, extras, damage notes and missing signatures are flagged. |
+| [Quotes and RFQs](https://splise.io/demo/quotes) | A lumber yard | A material list or bid request becomes a priced draft quote. Lines the yard can't place go to the estimator. |
+| [Customer email](https://splise.io/demo/email) | A packaging distributor | Code looks up the order records, the model drafts a reply from them, and code checks every figure and flags any promise. |
+| [Weekly report](https://splise.io/demo/reports) | A packaging distributor | Code counts a week of delivery-log rows, the model sorts the drivers' notes and writes the summary, and code checks every number in it. |
+
 ## What Splise does
 
 We join AI to the email, spreadsheets, ERP, CRM and back-office systems a company already runs, one process at a time. The flagship offer is a 30-day PO intake pilot: purchase orders customers email in (PDF, spreadsheet or plain text) become draft sales orders. That offer, including the sample walkthrough, lives at [splise.io/po-intake](https://splise.io/po-intake). Other one-process pilots (invoices, logistics paperwork, quoting, customer email drafts, reports and internal tools) use the same draft-and-approve method.
@@ -61,7 +71,7 @@ The website source and brand files. The site is plain HTML, CSS and JS with no b
 
 | Path | What it is |
 | --- | --- |
-| `site/` | The website: firm home page, flagship PO intake page at `/po-intake`, `/about`, `/privacy`, use-case and industry pages, the PO intake demo at `/demo`, `llms.txt`, `sitemap.xml`, `.well-known/splise.json`, `site.webmanifest`, `vercel.json`. |
+| `site/` | The website: firm home page, flagship PO intake page at `/po-intake`, `/about`, `/privacy`, use-case and industry pages, the PO intake demo at `/demo` and five more demos under `/demo/` (see `site/demo/README.md`), the demo API routes in `site/api/`, `llms.txt`, `sitemap.xml`, `.well-known/splise.json`, `site.webmanifest`, `vercel.json`. |
 | `site/assets/` | Favicon, app icon, logo files, social image and the demo screenshot. |
 | `scripts/` | `build_seo.py` and `pages_data.py` generate the use-case and industry pages, `llms*.txt`, the sitemap and the services JSON. Edit `pages_data.py`, run `python3 scripts/build_seo.py`, commit the output. |
 | `brand/` | Brand guidelines (`BRAND.md`), design tokens, logo files, the guidelines deck source, and `social-preview.png` (1280×640, for the GitHub repo social image). |

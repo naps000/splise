@@ -50,14 +50,16 @@ export function build(x) {
   else checks.push(flag('acct', 'Account', `${x.customer?.name ? `"${x.customer.name}" isn't in the customer list.` : 'No customer name could be read.'} There is no price level to quote on.`, [{ id: 'list', label: 'Quote at list price as a new customer' }, { id: 'hold', label: 'Hold until sales sets up the account' }]));
 
   const rows = m.lines.map((l) => {
-    const it = l.sku ? findItem(l.sku) : null;
-    const ext = it && l.qty != null ? it.price * l.qty : null;
     const bad = l.status !== 'ok';
+    // A weak guess is worse than no guess on a quote: leave the line unplaced and offer the near items as choices.
+    const weak = bad && l.sku && (l.score < 0.5 || l.qty == null);
+    const it = l.sku && !weak ? findItem(l.sku) : null;
+    const ext = it && l.qty != null ? it.price * l.qty : null;
     const options = [];
     if (bad) {
       if (it && l.qty > 0) options.push({ id: 'keep', label: `Keep ${it.sku}` });
       for (const k of l.candidates || []) {
-        if (!k.sku || k.sku === l.sku) continue;
+        if (!k.sku || (it && k.sku === it.sku)) continue;
         const ci = findItem(k.sku);
         const u = resolveUom(ci, l.src.qty, l.src.uom, l.src.description);
         if (u.qty == null) continue;
@@ -66,14 +68,14 @@ export function build(x) {
       options.push({ id: 'special', label: 'Special order, estimator to price', patch: { item: 'SPECIAL', uom: l.src.uom || '', qty: qty(l.src.qty), price: null, ext: null, ...(it ? {} : { desc: l.src.description }) } });
       options.push({ id: 'off', label: 'Leave it off the quote', remove: true });
     }
-    const reasons = l.reasons.map(say);
+    const reasons = weak ? ['Nothing in the item master is a confident match for this line. It may be something the yard doesn’t carry.'] : l.reasons.map(say);
     if (l.src.note) reasons.push(`Note on the line: ${l.src.note}`);
     return {
       n: l.n,
       status: bad ? 'flag' : 'ok',
       reasons,
       options,
-      cells: { item: it ? it.sku : '', desc: it ? it.desc : l.src.description, qty: qty(l.qty), uom: it ? it.uom : l.src.uom || '', price: it ? it.price : null, ext },
+      cells: { item: it ? it.sku : '', desc: it ? it.desc : l.src.description, qty: qty(it ? l.qty : l.src.qty), uom: it ? it.uom : l.src.uom || '', price: it ? it.price : null, ext },
       src: `Asked for: ${l.src.qty ?? '?'} ${l.src.uom || ''} · ${l.src.description}${l.src.sku ? ' · #' + l.src.sku : ''}`,
     };
   });

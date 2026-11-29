@@ -275,3 +275,19 @@ DEMO = {
         "nothing is sent to any system. Every sample is labelled “Sample, not a client job.”"
     ),
 }
+
+
+# The other working demos, built on site/demo/shared/kit.js and /api/read. Same pattern as the PO intake demo:
+# one real model call, then plain-code checks against fictional records, then a person decides every flag.
+MORE_DEMOS = [
+    {"short": "Invoice and AP entry demo", "url": SITE + "/demo/invoices",
+     "desc": "A sandbox demo set in a made-up metal fabrication shop: a small AI model reads a supplier invoice, then code checks the vendor, duplicates, the purchase order and receipt, the arithmetic and extra charges. A person approves the unposted draft bill. Nothing is posted or paid."},
+    {"short": "Logistics paperwork demo", "url": SITE + "/demo/logistics",
+     "desc": "A sandbox demo set in a made-up 3PL warehouse: a small AI model reads a bill of lading, delivery note or packing slip, including handwriting, then code matches it to the expected load and flags shortages, extras, damage notes and missing signatures. A person posts the draft receipt. No stock moves."},
+    {"short": "Quotes and RFQs demo", "url": SITE + "/demo/quotes",
+     "desc": "A sandbox demo set in a made-up lumber yard: a small AI model reads an emailed material list, bid request or takeoff sheet, then code prices each line from a fictional item master and marks the lines it can't place for the estimator. A person approves the draft quote. Nothing is sent to a customer."},
+    {"short": "Customer email demo", "url": SITE + "/demo/email",
+     "desc": "A sandbox demo set in a made-up packaging distributor: code looks up the sender's account and orders, a small AI model drafts a reply from those records only, and code checks that every figure in the draft comes from the records and flags any promise of a credit, price or change. A person approves the reply. No email is sent."},
+    {"short": "Weekly report demo", "url": SITE + "/demo/reports",
+     "desc": "A sandbox demo set in a made-up packaging distributor: code counts a week of delivery-log rows, a small AI model sorts the drivers' notes by cause and writes the summary, and code checks every number in it against what it counted. A person approves the draft report. Nothing is emailed."},
+]

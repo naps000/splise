@@ -132,5 +132,37 @@
     "name": "PO intake demo",
     "summary": "A sandbox demo: pick a fictional sample purchase order or upload one. A small AI model actually reads the document, code matches each line to a made-up lumber-yard item master, and you release the draft in your browser. Nothing is sent to any system."
   },
+  "demos": [
+    {
+      "url": "https://splise.io/demo",
+      "name": "PO intake demo",
+      "summary": "A sandbox demo: pick a fictional sample purchase order or upload one. A small AI model actually reads the document, code matches each line to a made-up lumber-yard item master, and you release the draft in your browser. Nothing is sent to any system."
+    },
+    {
+      "url": "https://splise.io/demo/invoices",
+      "name": "Invoice and AP entry demo",
+      "summary": "A sandbox demo set in a made-up metal fabrication shop: a small AI model reads a supplier invoice, then code checks the vendor, duplicates, the purchase order and receipt, the arithmetic and extra charges. A person approves the unposted draft bill. Nothing is posted or paid."
+    },
+    {
+      "url": "https://splise.io/demo/logistics",
+      "name": "Logistics paperwork demo",
+      "summary": "A sandbox demo set in a made-up 3PL warehouse: a small AI model reads a bill of lading, delivery note or packing slip, including handwriting, then code matches it to the expected load and flags shortages, extras, damage notes and missing signatures. A person posts the draft receipt. No stock moves."
+    },
+    {
+      "url": "https://splise.io/demo/quotes",
+      "name": "Quotes and RFQs demo",
+      "summary": "A sandbox demo set in a made-up lumber yard: a small AI model reads an emailed material list, bid request or takeoff sheet, then code prices each line from a fictional item master and marks the lines it can't place for the estimator. A person approves the draft quote. Nothing is sent to a customer."
+    },
+    {
+      "url": "https://splise.io/demo/email",
+      "name": "Customer email demo",
+      "summary": "A sandbox demo set in a made-up packaging distributor: code looks up the sender's account and orders, a small AI model drafts a reply from those records only, and code checks that every figure in the draft comes from the records and flags any promise of a credit, price or change. A person approves the reply. No email is sent."
+    },
+    {
+      "url": "https://splise.io/demo/reports",
+      "name": "Weekly report demo",
+      "summary": "A sandbox demo set in a made-up packaging distributor: code counts a week of delivery-log rows, a small AI model sorts the drivers' notes by cause and writes the summary, and code checks every number in it against what it counted. A person approves the draft report. Nothing is emailed."
+    }
+  ],
   "updated": "2026-11-29"
 }

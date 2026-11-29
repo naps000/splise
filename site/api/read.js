@@ -17,7 +17,7 @@ const MODEL = process.env.DEMO_MODEL || 'google/gemini-2.5-flash';
 const MAX_BYTES = 3 * 1024 * 1024; // 3 MB per file (base64 body stays under Vercel's 4.5 MB limit)
 const MAX_PDF_PAGES = 3;
 const MAX_TEXT = 12000;
-const PER_IP = { limit: 8, windowMs: 10 * 60 * 1000 };
+const PER_IP = { limit: 12, windowMs: 10 * 60 * 1000 };
 const DAILY_CAP = Number(process.env.DEMO_DAILY_CAP || 300);
 
 // In-memory limits. They hold per running function instance, which is enough for a demo;

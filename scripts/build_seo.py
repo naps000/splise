@@ -355,6 +355,7 @@ def hub_html(group):
 def all_urls():
     urls = [SITE + "/", SITE + "/use-cases"] + [url(p) for p in by_group("use-cases")] + [SITE + "/industries"] + [url(p) for p in by_group("industries")]
     urls += [SITE + "/po-intake", SITE + "/about", SITE + "/privacy", SITE + "/demo"]
+    urls += [d["url"] for d in MORE_DEMOS]
     return urls
 
 
@@ -396,8 +397,10 @@ def llms_txt():
     L += ["", "## Company", "",
           "- [About](%s/about): who Splise is, how we work, the offer, and how to get in touch." % SITE,
           "- [Privacy](%s/privacy): a plain-language notice about what this website does and does not store." % SITE,
-          "", "## Demo", "",
-          "- [%s](%s): %s" % (DEMO["short"], DEMO["url"], DEMO["desc"]),
+          "", "## Demos", "",
+          "- [%s](%s): %s" % (DEMO["short"], DEMO["url"], DEMO["desc"])]
+    L += ["- [%s](%s): %s" % (d["short"], d["url"], d["desc"]) for d in MORE_DEMOS]
+    L += [
           "", "## Optional", "",
           "- [Source repository](https://github.com/naps000/splise): the website source and brand files, public.",
           "- [Contact](mailto:%s): write here, or forward 5 recent POs for the free teardown." % EMAIL, ""]
@@ -414,7 +417,10 @@ def llms_full():
          "## PO intake demo", "",
          "URL: " + DEMO["url"], "",
          DEMO["blurb"], "",
-         "## The offer", ""]
+         "## Other demos", ""]
+    for d in MORE_DEMOS:
+        L += ["- %s (%s): %s" % (d["short"], d["url"], d["desc"])]
+    L += ["", "## The offer", ""]
     for o in PRICING:
         L.append("### %s (%s)" % (o["name"], o["display"]))
         L.append(o["text"])
@@ -490,6 +496,7 @@ def well_known():
             "markdown": SITE + "/index.md", "po_intake_markdown": SITE + "/po-intake.md", "sitemap": SITE + "/sitemap.xml", "repository": "https://github.com/naps000/splise",
             "demo": SITE + "/demo"},
         "demo": {"url": DEMO["url"], "name": DEMO["short"], "summary": DEMO["desc"]},
+        "demos": [{"url": DEMO["url"], "name": DEMO["short"], "summary": DEMO["desc"]}] + [{"url": d["url"], "name": d["short"], "summary": d["desc"]} for d in MORE_DEMOS],
         "updated": TODAY,
     }
 

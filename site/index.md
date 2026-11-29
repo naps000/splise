@@ -58,6 +58,7 @@ Email hello@splise.io, or use the form at https://splise.io/#contact, which open
 ## Pages
 
 - Flagship: [PO intake](https://splise.io/po-intake), [PO intake as markdown](https://splise.io/po-intake.md), [live PO intake demo](https://splise.io/demo)
+- More live demos (sandbox only, fictional companies): [invoices and AP](https://splise.io/demo/invoices), [logistics paperwork](https://splise.io/demo/logistics), [quotes and RFQs](https://splise.io/demo/quotes), [customer email](https://splise.io/demo/email), [weekly report](https://splise.io/demo/reports)
 - Use cases: [purchase order entry](https://splise.io/use-cases/po-entry), [invoice and AP entry](https://splise.io/use-cases/invoice-ap-entry), [order intake](https://splise.io/use-cases/order-intake)
 - Industries: [distributors](https://splise.io/industries/distributors), [3PLs](https://splise.io/industries/3pl), [manufacturers](https://splise.io/industries/manufacturers), [lumber and building materials](https://splise.io/industries/lumber-building-materials)
 - Company: [about](https://splise.io/about), [privacy](https://splise.io/privacy)
