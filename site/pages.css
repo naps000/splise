@@ -46,8 +46,43 @@
 .company-prose ul { margin: 0; padding-left: 1.2rem; color: var(--muted); display: grid; gap: 8px; }
 .company-prose li { color: var(--muted); }
 
-/* Firm homepage: offer grid and flagship still. Tokens only, no new colours. */
-.offer-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); align-items: stretch; }
-.offer-grid .price.main { grid-column: 1 / -1; }
-.offer-grid .price p { color: var(--muted); }
-.flagship-shot { display: block; width: 100%; max-width: 56rem; height: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+/* Firm homepage. Tokens only, no new colours. */
+.hero-kicker { color: var(--accent); font-weight: 600; margin-bottom: 14px; }
+
+/* proof band: PO intake demo */
+.proof-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 48px; align-items: end; margin-bottom: clamp(28px, 4vw, 48px); }
+.proof-head .section-head { margin-bottom: 0; }
+.proof-head .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+.band .btn-ghost { color: var(--band-fg); border-color: var(--band-line); }
+.band .btn-ghost:hover { border-color: var(--band-fg); }
+.shot-link { display: block; border-radius: 16px; }
+.flagship-shot { display: block; width: 100%; height: auto; border: 1px solid var(--band-line); border-radius: 16px; background: #F3F5F8; box-shadow: 0 30px 80px rgba(0, 0, 0, .35); }
+.shot-note { margin-top: 14px; color: var(--band-muted); font-size: .9rem; }
+@media (max-width: 900px) { .proof-head { grid-template-columns: 1fr; align-items: start; } }
+
+/* what we take on: rows, one per process */
+.work-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.work-list li { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) minmax(0, 13rem); gap: 8px 32px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.work-list h3 { font-size: 1.25rem; letter-spacing: -0.01em; }
+.work-list p { color: var(--muted); max-width: 40rem; }
+.work-links { display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: flex-end; font-weight: 500; }
+.work-foot { margin-top: 24px; color: var(--muted); max-width: 44rem; }
+@media (max-width: 900px) {
+  .work-list li { grid-template-columns: 1fr; padding: 18px 0; }
+  .work-links { justify-content: flex-start; }
+  .work-links:empty { display: none; }
+}
+
+/* pricing: four cards across */
+.price-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
+.price-row .price { align-content: start; }
+.price-row .price .top { flex-direction: column; align-items: flex-start; gap: 6px; }
+.price-row + .guarantee { margin-top: 12px; }
+@media (max-width: 1000px) { .price-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .price-row { grid-template-columns: 1fr; } }
+
+/* contact and footer */
+.contact-note { margin-top: 16px; color: var(--band-muted); font-size: .95rem; max-width: 34rem; }
+.footer-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; width: 100%; }
+.footer-cols nav { flex-direction: column; gap: 8px; align-items: flex-start; }
+.footer-cols { gap: 24px 64px; }

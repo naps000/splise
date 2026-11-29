@@ -435,7 +435,7 @@ section[id] { scroll-margin-top: 84px; }
 .price.main { border-color: var(--fg); box-shadow: var(--shadow); }
 .price .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 .price h3 { font-size: 1.2rem; }
-.price .amt { font-size: 1.6rem; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.price .amt { font-size: 1.6rem; font-weight: 600; letter-spacing: -0.02em; }
 .price .amt small { font-size: .95rem; font-weight: 400; color: var(--muted); }
 .price ul { margin: 0; padding-left: 1.1rem; color: var(--muted); display: grid; gap: 4px; }
 .guarantee { display: grid; gap: 6px; padding: 18px 20px; border-radius: var(--radius); background: var(--hl); }
