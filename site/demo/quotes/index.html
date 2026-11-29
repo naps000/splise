@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quotes and RFQs demo · Splise</title>
+<meta name="description" content="Pick a sample material list or bid request, or upload one. A small AI model reads it, code prices each line from a made-up lumber yard’s item master, and you approve the draft quote. Sandbox only.">
+<link rel="canonical" href="https://splise.io/demo/quotes">
+<meta property="og:title" content="Splise quotes and RFQs demo">
+<meta property="og:description" content="Pick a sample material list or bid request, or upload one. A small AI model reads it, code prices each line from a made-up lumber yard’s item master, and you approve the draft quote. Sandbox only.">
+<meta property="og:image" content="https://splise.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://splise.io/demo/quotes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Splise quotes and RFQs demo">
+<meta name="twitter:description" content="Pick a sample material list or bid request, or upload one. A small AI model reads it, code prices each line from a made-up lumber yard’s item master, and you approve the draft quote. Sandbox only.">
+<meta name="twitter:image" content="https://splise.io/assets/og.png">
+<meta name="theme-color" content="#F3F5F8">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/assets/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="/assets/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/demo/demo.css">
+<link rel="stylesheet" href="/demo/shared/kit.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/" aria-label="Splise home"><img src="/assets/lockup-horizontal.svg" alt="Splise" width="120" height="32"></a>
+    <nav class="top-nav" aria-label="Demo">
+      <a href="/">splise.io</a>
+      <a class="btn btn-small" href="/#contact">Send us 5 requests</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap intro">
+    <p class="eyebrow">Working demo · sandbox only</p>
+    <h1>Read a material list into a draft quote.</h1>
+    <p class="lede">Pick a sample or upload your own. A small AI model reads the request: an emailed material list, a bid request, a takeoff sheet. Plain code then matches each line to the item master of a made-up lumber yard and prices it, converting squares to bundles and linear feet to pieces as it goes. Lines it can’t place, or isn’t sure about, are marked for your estimator. When each one is decided, you approve the quote. Nothing is sent to the customer.</p>
+    <div id="config-banner" class="banner banner-flag" hidden></div>
+  </section>
+
+  <div id="demo-root"></div>
+  <noscript><p class="wrap muted">This demo needs JavaScript to run. The pages at splise.io describe the same process in plain text.</p></noscript>
+
+  <section class="wrap honest" aria-labelledby="real-h">
+    <h2 id="real-h">What's real here and what isn't</h2>
+    <div class="cols">
+      <div><h3>Real</h3><ul><li>The read. Each run sends the document to a small AI model and shows what it returned. Nothing is pre-filled for the samples.</li><li>The matching and pricing. Code compares each line to the item master (sizes, lengths, thickness, grade words, part numbers) and does the unit conversions. It’s the same matcher as the PO intake demo.</li><li>The timing. “Done in” is measured on your run, start to finish.</li></ul></div>
+      <div><h3>Made up</h3><ul><li>The yard, its item master, its prices and its customer list. The prices are fictional and are not quotes.</li><li>The quote screen. It’s a mock in your browser, not a real system or any vendor’s product.</li><li>Approval. It marks the quote approved on this page. Nothing goes to a customer.</li><li>The sample requests. Every company, person and address is fictional. Sample, not a client job.</li></ul></div>
+    </div>
+    <p class="muted small">In a real pilot we connect read-only first, quotes stay drafts, and your estimator approves every one before it goes out.</p>
+  </section>
+
+  <section class="wrap more" aria-labelledby="more-h">
+  <h2 id="more-h">All six demos</h2>
+  <div class="more-grid"><a href="/demo"><b>PO intake</b><span>Emailed purchase orders into draft sales orders. A lumber yard.</span></a><a href="/demo/invoices"><b>Invoices and AP</b><span>Supplier invoices into unposted draft bills. A fabrication shop.</span></a><a href="/demo/logistics"><b>Logistics paperwork</b><span>BOLs and delivery notes into draft receipts. A 3PL warehouse.</span></a><a href="/demo/quotes" aria-current="page"><b>Quotes and RFQs</b><span>Material lists into priced draft quotes. A lumber yard.</span></a><a href="/demo/email"><b>Customer email</b><span>Inbound email into a drafted reply. A packaging distributor.</span></a><a href="/demo/reports"><b>Weekly report</b><span>A delivery log into a draft weekly report. A packaging distributor.</span></a></div>
+</section>
+</main>
+
+<footer class="foot wrap">
+  <span>Splise · <a href="/">splise.io</a></span>
+  <span class="muted small" id="foot-model"></span>
+</footer>
+
+<script type="module">
+import { start } from '/demo/shared/kit.js';
+start({
+ "demo": "quote",
+ "pickTitle": "Pick a request",
+ "runTitle": "Read it",
+ "runButton": "Read this request",
+ "checkTitle": "Check the draft quote and approve it",
+ "checkNote": "The request is on the left. The draft quote is on the right, in a mock quote screen. Green lines are priced. Amber lines are for the estimator: pick an item, mark it special order, or leave it off, then approve.",
+ "own": {
+  "file": true,
+  "paste": true,
+  "pasteTitle": "Paste an emailed list",
+  "pastePlaceholder": "Paste the body of a request email…",
+  "pasteName": "Pasted request text"
+ },
+ "samples": [
+  {
+   "id": "deck",
+   "file": "/demo/quotes/samples/kestrel-deck-list-email.txt",
+   "kind": "text",
+   "label": "Email text",
+   "title": "Kestrel Lane Homes · deck package",
+   "blurb": "A deck list typed into an email. Treated lumber, hangers and concrete the yard stocks, plus decking and screws it doesn’t."
+  },
+  {
+   "id": "garage",
+   "file": "/demo/quotes/samples/juniper-ridge-rfq-0612.pdf",
+   "kind": "pdf",
+   "mediaType": "application/pdf",
+   "label": "Typed PDF",
+   "title": "Juniper Ridge Construction · RFQ JR-0612",
+   "blurb": "A bid request for a detached garage from a builder who isn’t a customer yet. Shingles in squares, drip edge in feet, and a garage door."
+  },
+  {
+   "id": "trim",
+   "file": "/demo/quotes/samples/larkspur-trim-takeoff-scan.jpg",
+   "kind": "image",
+   "mediaType": "image/jpeg",
+   "label": "Scanned image",
+   "title": "Larkspur Custom Homes · trim takeoff",
+   "blurb": "A scanned takeoff sheet for interior trim: base and crown in linear feet, and a handwritten note about the crown count."
+  }
+ ]
+});
+</script>
+</body>
+</html>

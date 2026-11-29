@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice and AP entry demo · Splise</title>
+<meta name="description" content="Pick a sample supplier invoice or upload one. A small AI model reads it, then code checks the vendor, the PO, the arithmetic and duplicates, and you approve the draft bill. Sandbox only: nothing is posted or paid.">
+<link rel="canonical" href="https://splise.io/demo/invoices">
+<meta property="og:title" content="Splise invoice and AP entry demo">
+<meta property="og:description" content="Pick a sample supplier invoice or upload one. A small AI model reads it, then code checks the vendor, the PO, the arithmetic and duplicates, and you approve the draft bill. Sandbox only: nothing is posted or paid.">
+<meta property="og:image" content="https://splise.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://splise.io/demo/invoices">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Splise invoice and AP entry demo">
+<meta name="twitter:description" content="Pick a sample supplier invoice or upload one. A small AI model reads it, then code checks the vendor, the PO, the arithmetic and duplicates, and you approve the draft bill. Sandbox only: nothing is posted or paid.">
+<meta name="twitter:image" content="https://splise.io/assets/og.png">
+<meta name="theme-color" content="#F3F5F8">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/assets/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="/assets/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/demo/demo.css">
+<link rel="stylesheet" href="/demo/shared/kit.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/" aria-label="Splise home"><img src="/assets/lockup-horizontal.svg" alt="Splise" width="120" height="32"></a>
+    <nav class="top-nav" aria-label="Demo">
+      <a href="/">splise.io</a>
+      <a class="btn btn-small" href="/#contact">Send us 5 invoices</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap intro">
+    <p class="eyebrow">Working demo · sandbox only</p>
+    <h1>Read a supplier invoice into a draft bill.</h1>
+    <p class="lede">Pick a sample or upload your own. A small AI model reads the invoice. Plain code then checks it against the records of a made-up metal fabrication shop: is the vendor on file, is it a duplicate, does it match the purchase order and what was received, and does the arithmetic hold. Anything off is marked for you. When you’ve decided each one, you approve the draft. Nothing is posted and nothing is paid.</p>
+    <div id="config-banner" class="banner banner-flag" hidden></div>
+  </section>
+
+  <div id="demo-root"></div>
+  <noscript><p class="wrap muted">This demo needs JavaScript to run. The pages at splise.io describe the same process in plain text.</p></noscript>
+
+  <section class="wrap honest" aria-labelledby="real-h">
+    <h2 id="real-h">What's real here and what isn't</h2>
+    <div class="cols">
+      <div><h3>Real</h3><ul><li>The read. Each run sends the document to a small AI model and shows what it returned. Nothing is pre-filled for the samples.</li><li>The checks. Code compares the read with the vendor list, the purchase order, what receiving booked in, and bills already entered, and redoes the arithmetic.</li><li>The timing. “Done in” is measured on your run, start to finish.</li></ul></div>
+      <div><h3>Made up</h3><ul><li>The fabrication shop, its vendors, purchase orders, receipts and prices.</li><li>The bill entry screen. It’s a mock in your browser, not a real accounting system or any vendor’s product.</li><li>Approval. It marks the draft approved on this page. Nothing posts to a ledger and no payment is created.</li><li>The sample invoices. Every company, person and bank detail is fictional. Sample, not a client job.</li></ul></div>
+    </div>
+    <p class="muted small">In a real pilot we connect read-only first, bills stay unposted drafts, and paying them stays with your AP team.</p>
+  </section>
+
+  <section class="wrap more" aria-labelledby="more-h">
+  <h2 id="more-h">All six demos</h2>
+  <div class="more-grid"><a href="/demo"><b>PO intake</b><span>Emailed purchase orders into draft sales orders. A lumber yard.</span></a><a href="/demo/invoices" aria-current="page"><b>Invoices and AP</b><span>Supplier invoices into unposted draft bills. A fabrication shop.</span></a><a href="/demo/logistics"><b>Logistics paperwork</b><span>BOLs and delivery notes into draft receipts. A 3PL warehouse.</span></a><a href="/demo/quotes"><b>Quotes and RFQs</b><span>Material lists into priced draft quotes. A lumber yard.</span></a><a href="/demo/email"><b>Customer email</b><span>Inbound email into a drafted reply. A packaging distributor.</span></a><a href="/demo/reports"><b>Weekly report</b><span>A delivery log into a draft weekly report. A packaging distributor.</span></a></div>
+</section>
+</main>
+
+<footer class="foot wrap">
+  <span>Splise · <a href="/">splise.io</a></span>
+  <span class="muted small" id="foot-model"></span>
+</footer>
+
+<script type="module">
+import { start } from '/demo/shared/kit.js';
+start({
+ "demo": "invoice",
+ "pickTitle": "Pick an invoice",
+ "runTitle": "Read it",
+ "runButton": "Read this invoice",
+ "checkTitle": "Check the draft bill and approve it",
+ "checkNote": "The invoice is on the left. The draft bill is on the right, in a mock bill entry screen. Green means it matched the shop’s records. Amber needs a person: pick what to do with each one, then approve.",
+ "own": {
+  "file": true,
+  "paste": true,
+  "pasteTitle": "Paste an emailed invoice",
+  "pastePlaceholder": "Paste the body of an invoice email…",
+  "pasteName": "Pasted invoice text"
+ },
+ "samples": [
+  {
+   "id": "cascade",
+   "file": "/demo/invoices/samples/cascade-ridge-cr-60418.pdf",
+   "kind": "pdf",
+   "mediaType": "application/pdf",
+   "label": "Typed PDF",
+   "title": "Cascade Ridge Steel · CR-60418",
+   "blurb": "Steel plate, tube and angle against PO DF-4407. Quantities, prices and totals all agree."
+  },
+  {
+   "id": "northfork",
+   "file": "/demo/invoices/samples/northfork-nf-27731.pdf",
+   "kind": "pdf",
+   "mediaType": "application/pdf",
+   "label": "PDF with exceptions",
+   "title": "Northfork Fasteners · NF-27731",
+   "blurb": "A price that crept up since the PO, 50 boxes billed when 46 were received, and a fuel surcharge nobody ordered."
+  },
+  {
+   "id": "pinecrest",
+   "file": "/demo/invoices/samples/pinecrest-pb-88213-scan.jpg",
+   "kind": "image",
+   "mediaType": "image/jpeg",
+   "label": "Scanned image",
+   "title": "Pinecrest Powder Coating · PB-88213",
+   "blurb": "A crooked scan stamped “second notice”. This invoice number was already entered two weeks ago."
+  },
+  {
+   "id": "bluejay",
+   "file": "/demo/invoices/samples/bluejay-hauling-email.txt",
+   "kind": "text",
+   "label": "Email text",
+   "title": "Bluejay Hauling · invoice 1147",
+   "blurb": "An invoice typed into an email: no PO, a vendor that isn’t on file, and new bank details."
+  }
+ ]
+});
+</script>
+</body>
+</html>

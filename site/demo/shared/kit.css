@@ -1,0 +1,30 @@
+/* Extra styles for the demos built on demo/shared/kit.js. Loaded after /demo/demo.css; tokens come from there. */
+.own-one { grid-template-columns: 1fr; }
+.fld.full { grid-column: 1 / -1; }
+.fld .val.wrapv { white-space: normal; overflow: visible; font-family: var(--sans); font-size: 13px; }
+.tbl-title { font: 600 12px/18px var(--sans); color: var(--slate); padding: 8px 10px 6px; background: #f9fafb; border-top: 1px solid #b9c3d1; border-bottom: 1px solid #cdd5e0; }
+.erp-grid td.sansv { font-family: var(--sans); font-size: 13px; }
+.erp-grid td.desc { min-width: 200px; }
+
+.draft { padding: 10px; border-bottom: 1px solid #b9c3d1; background: #f9fafb; display: grid; gap: 6px; }
+.draft label { font: 600 12px/18px var(--sans); color: var(--midnight); }
+.draft label .muted { font-weight: 400; }
+.draft textarea { font: 400 14px/22px var(--sans); background: var(--white); border-color: #8e9bb0; border-radius: 3px; padding: 10px 12px; }
+.erp.released .draft textarea { background: #f4f5f7; }
+
+.checks { background: var(--white); }
+.check { padding: 9px 10px 10px; border-bottom: 1px solid #e3e8ef; display: grid; gap: 4px; }
+.check.flag { background: #fffdf8; }
+.check-head { display: flex; align-items: center; gap: 8px; font: 400 13px/18px var(--sans); }
+.check p { font: 400 13px/19px var(--sans); color: var(--midnight); }
+.check .chose { color: var(--cobalt-deep); }
+.check .fix { margin-top: 4px; }
+
+.more { padding-top: 8px; padding-bottom: 40px; }
+.more h2 { font-size: 22px; line-height: 30px; margin-bottom: 14px; }
+.more-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+.more-grid a { display: grid; gap: 4px; padding: 14px 16px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); color: var(--midnight); text-decoration: none; }
+.more-grid a:hover { border-color: var(--midnight); }
+.more-grid a[aria-current="page"] { border-color: var(--cobalt-deep); box-shadow: 0 0 0 1px var(--cobalt-deep) inset; }
+.more-grid b { font-weight: 600; }
+.more-grid span { color: var(--slate); font-size: 14px; line-height: 20px; }

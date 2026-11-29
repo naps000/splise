@@ -1,0 +1,15 @@
+From: Priya Nair <priya@tallpinecatering.example>
+To: service@demosupply.example
+Date: Mon, 30 Nov 2026 09:31
+Subject: INV-55102 billed for damaged cases
+
+[SAMPLE - fictional company, not a client job (Splise demo)]
+
+Hello,
+
+Invoice INV-55102 bills us for 30 cases of the 9x9 hinged containers. Two of those cases were crushed when they arrived and your driver took them back on the truck, so we only kept 28.
+
+Please credit the two cases and send a corrected invoice. I'd like this sorted before we pay.
+
+Priya Nair
+Tall Pine Catering

@@ -1,0 +1,16 @@
+From: Dana Cho <orders@northgatefs.example>
+To: service@demosupply.example
+Date: Mon, 30 Nov 2026 13:20
+Subject: add to tomorrow's delivery NGF-7781
+
+[SAMPLE - fictional company, not a client job (Splise demo)]
+
+Hi, two things on tomorrow's delivery for PO NGF-7781:
+
+1. Can you add 10 cases of large nitrile gloves to the truck
+2. Deliver to Unit 6 instead of Unit 4, we moved receiving this week
+
+Let me know it's done.
+
+Dana
+Northgate Foodservice

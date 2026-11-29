@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logistics paperwork demo · Splise</title>
+<meta name="description" content="Pick a sample bill of lading, delivery note or packing slip, or upload one. A small AI model reads it, code matches it to the load a 3PL warehouse is expecting, and you post the draft receipt. Sandbox only.">
+<link rel="canonical" href="https://splise.io/demo/logistics">
+<meta property="og:title" content="Splise logistics paperwork demo">
+<meta property="og:description" content="Pick a sample bill of lading, delivery note or packing slip, or upload one. A small AI model reads it, code matches it to the load a 3PL warehouse is expecting, and you post the draft receipt. Sandbox only.">
+<meta property="og:image" content="https://splise.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://splise.io/demo/logistics">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Splise logistics paperwork demo">
+<meta name="twitter:description" content="Pick a sample bill of lading, delivery note or packing slip, or upload one. A small AI model reads it, code matches it to the load a 3PL warehouse is expecting, and you post the draft receipt. Sandbox only.">
+<meta name="twitter:image" content="https://splise.io/assets/og.png">
+<meta name="theme-color" content="#F3F5F8">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/assets/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="/assets/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/demo/demo.css">
+<link rel="stylesheet" href="/demo/shared/kit.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/" aria-label="Splise home"><img src="/assets/lockup-horizontal.svg" alt="Splise" width="120" height="32"></a>
+    <nav class="top-nav" aria-label="Demo">
+      <a href="/">splise.io</a>
+      <a class="btn btn-small" href="/#contact">Send us 5 documents</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap intro">
+    <p class="eyebrow">Working demo · sandbox only</p>
+    <h1>Read delivery paperwork into a draft receipt.</h1>
+    <p class="lede">Pick a sample or upload your own. A small AI model reads the bill of lading, delivery note or packing slip, including handwriting. Plain code then matches it to the load a made-up 3PL warehouse is expecting for its client: the right supplier, the right items, the right counts. Shortages, extras, damage notes and missing signatures are marked for you. When you’ve decided each one, you post the receipt. Nothing is received into any system.</p>
+    <div id="config-banner" class="banner banner-flag" hidden></div>
+  </section>
+
+  <div id="demo-root"></div>
+  <noscript><p class="wrap muted">This demo needs JavaScript to run. The pages at splise.io describe the same process in plain text.</p></noscript>
+
+  <section class="wrap honest" aria-labelledby="real-h">
+    <h2 id="real-h">What's real here and what isn't</h2>
+    <div class="cols">
+      <div><h3>Real</h3><ul><li>The read. Each run sends the document to a small AI model and shows what it returned, handwriting included. Nothing is pre-filled for the samples.</li><li>The matching. Code finds the expected load by its reference number (or by supplier and items when the number is wrong) and compares every line and the pallet count.</li><li>The timing. “Done in” is measured on your run, start to finish.</li></ul></div>
+      <div><h3>Made up</h3><ul><li>The warehouse, its clients, their suppliers and the expected loads.</li><li>The receiving screen. It’s a mock in your browser, not a real WMS or any vendor’s product.</li><li>Posting. It marks the receipt posted on this page. No stock moves and nobody is notified.</li><li>The sample documents. Every company, person and number is fictional. Sample, not a client job.</li></ul></div>
+    </div>
+    <p class="muted small">In a real pilot we connect read-only first, receipts stay drafts, and someone on your dock posts every one.</p>
+  </section>
+
+  <section class="wrap more" aria-labelledby="more-h">
+  <h2 id="more-h">All six demos</h2>
+  <div class="more-grid"><a href="/demo"><b>PO intake</b><span>Emailed purchase orders into draft sales orders. A lumber yard.</span></a><a href="/demo/invoices"><b>Invoices and AP</b><span>Supplier invoices into unposted draft bills. A fabrication shop.</span></a><a href="/demo/logistics" aria-current="page"><b>Logistics paperwork</b><span>BOLs and delivery notes into draft receipts. A 3PL warehouse.</span></a><a href="/demo/quotes"><b>Quotes and RFQs</b><span>Material lists into priced draft quotes. A lumber yard.</span></a><a href="/demo/email"><b>Customer email</b><span>Inbound email into a drafted reply. A packaging distributor.</span></a><a href="/demo/reports"><b>Weekly report</b><span>A delivery log into a draft weekly report. A packaging distributor.</span></a></div>
+</section>
+</main>
+
+<footer class="foot wrap">
+  <span>Splise · <a href="/">splise.io</a></span>
+  <span class="muted small" id="foot-model"></span>
+</footer>
+
+<script type="module">
+import { start } from '/demo/shared/kit.js';
+start({
+ "demo": "logistics",
+ "pickTitle": "Pick a document",
+ "runTitle": "Read it",
+ "runButton": "Read this document",
+ "checkTitle": "Check the draft receipt and post it",
+ "checkNote": "The document is on the left. The draft receipt is on the right, in a mock receiving screen. Green lines match the expected load. Amber needs a person: pick what to do with each one, then post.",
+ "own": {
+  "file": true,
+  "paste": false
+ },
+ "samples": [
+  {
+   "id": "bol",
+   "file": "/demo/logistics/samples/granite-pass-bol-5518842.pdf",
+   "kind": "pdf",
+   "mediaType": "application/pdf",
+   "label": "Typed PDF",
+   "title": "Granite Pass Freight · BOL GP-5518842",
+   "blurb": "Cups, lids and sleeves for Harbor Street Coffee. Twelve pallets, signed for, and every count matches the expected load."
+  },
+  {
+   "id": "note",
+   "file": "/demo/logistics/samples/pinecrest-delivery-note-scan.jpg",
+   "kind": "image",
+   "mediaType": "image/jpeg",
+   "label": "Scan with handwriting",
+   "title": "Pinecrest Textile Mills · DN-7741",
+   "blurb": "A scanned delivery note for Juniper Home Goods. Hand towels came 24 cases short, and the driver wrote that two cases arrived crushed and wet."
+  },
+  {
+   "id": "slip",
+   "file": "/demo/logistics/samples/ironwood-packing-slip-33910.pdf",
+   "kind": "pdf",
+   "mediaType": "application/pdf",
+   "label": "PDF with exceptions",
+   "title": "Ironwood Pet Foods · PS-33910",
+   "blurb": "A reference number with two digits swapped, puppy food nobody ordered in place of the treats, and nobody has signed."
+  }
+ ]
+});
+</script>
+</body>
+</html>

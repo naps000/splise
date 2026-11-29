@@ -1,0 +1,42 @@
+# SAMPLE - fictional company, not a client job (Splise demo)
+date,ticket,customer,route,promised_by,delivered_at,status,exception,note
+2026-11-16,T-61361,Northgate Foodservice,Truck 1,09:00,08:44,delivered,none,
+2026-11-16,T-61362,Copper Kettle Diner,Truck 2,10:00,09:16,delivered,none,
+2026-11-16,T-61363,Bayview Deli,Truck 3,11:00,10:48,delivered,none,
+2026-11-16,T-61364,Lakeside Bakery,Truck 1,12:00,12:25,delivered,none,"I-5 closed at exit 127 for a wreck, sat 40 min"
+2026-11-16,T-61365,Fennel Kitchen,Truck 2,14:00,13:45,delivered,none,
+2026-11-16,T-61366,Sorrel & Rye,Truck 3,15:00,14:21,delivered,none,
+2026-11-16,T-61367,Tall Pine Catering,Truck 1,16:00,15:24,delivered,none,
+2026-11-16,T-61368,Harbor Street Café Group,Truck 2,16:30,15:52,delivered,none,
+2026-11-17,T-61369,Kestrel Lane Hotel,Truck 1,09:00,08:11,delivered,none,
+2026-11-17,T-61370,Northgate Foodservice,Truck 2,10:00,09:28,delivered,none,
+2026-11-17,T-61371,Copper Kettle Diner,Truck 3,11:00,10:39,delivered,none,
+2026-11-17,T-61372,Bayview Deli,Truck 1,12:00,11:46,delivered,none,
+2026-11-17,T-61373,Lakeside Bakery,Truck 2,14:00,13:21,delivered,none,
+2026-11-17,T-61374,Fennel Kitchen,Truck 3,15:00,15:20,delivered,short,"short 2 cs 12oz cups, picker says bin was empty"
+2026-11-17,T-61375,Sorrel & Rye,Truck 1,16:00,15:28,delivered,none,
+2026-11-17,T-61376,Tall Pine Catering,Truck 2,16:30,15:55,delivered,none,
+2026-11-18,T-61377,Marlow Street Market,Truck 1,09:00,08:14,delivered,none,
+2026-11-18,T-61378,Kestrel Lane Hotel,Truck 2,10:00,10:35,delivered,none,"waited on forklift at our dock, only one running"
+2026-11-18,T-61379,Northgate Foodservice,Truck 3,11:00,10:08,delivered,none,
+2026-11-18,T-61380,Copper Kettle Diner,Truck 1,12:00,11:24,delivered,none,
+2026-11-18,T-61381,Bayview Deli,Truck 2,14:00,13:35,delivered,none,
+2026-11-18,T-61382,Lakeside Bakery,Truck 3,15:00,14:06,delivered,none,
+2026-11-18,T-61383,Fennel Kitchen,Truck 1,16:00,15:38,delivered,none,
+2026-11-18,T-61384,Sorrel & Rye,Truck 2,16:30,15:45,delivered,none,
+2026-11-19,T-61385,Harbor Street Café Group,Truck 1,09:00,08:46,delivered,none,
+2026-11-19,T-61386,Marlow Street Market,Truck 2,10:00,09:32,delivered,none,
+2026-11-19,T-61387,Kestrel Lane Hotel,Truck 3,11:00,10:51,delivered,none,
+2026-11-19,T-61388,Northgate Foodservice,Truck 1,12:00,11:51,delivered,none,
+2026-11-19,T-61389,Copper Kettle Diner,Truck 2,14:00,13:51,delivered,none,
+2026-11-19,T-61390,Bayview Deli,Truck 3,15:00,14:11,delivered,none,
+2026-11-19,T-61391,Lakeside Bakery,Truck 1,16:00,16:50,delivered,none,"customer dock full, waited behind two trucks"
+2026-11-19,T-61392,Fennel Kitchen,Truck 2,16:30,16:22,delivered,none,
+2026-11-20,T-61393,Tall Pine Catering,Truck 1,09:00,08:28,delivered,none,
+2026-11-20,T-61394,Harbor Street Café Group,Truck 2,10:00,09:09,delivered,none,
+2026-11-20,T-61395,Marlow Street Market,Truck 3,11:00,,not delivered,none,"customer closed for inventory, nobody told us. rescheduled Mon"
+2026-11-20,T-61396,Kestrel Lane Hotel,Truck 1,12:00,11:25,delivered,none,
+2026-11-20,T-61397,Northgate Foodservice,Truck 2,14:00,13:06,delivered,none,
+2026-11-20,T-61398,Copper Kettle Diner,Truck 3,15:00,14:51,delivered,none,
+2026-11-20,T-61399,Bayview Deli,Truck 1,16:00,15:19,delivered,none,
+2026-11-20,T-61400,Lakeside Bakery,Truck 2,16:30,17:05,delivered,damaged,"1 cs trash liners split open, customer kept it"

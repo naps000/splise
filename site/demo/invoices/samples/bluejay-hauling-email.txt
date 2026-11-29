@@ -1,0 +1,24 @@
+From: Bluejay Hauling <dispatch@bluejayhauling.example>
+To: ap@demofabrication.example
+Date: Mon, 23 Nov 2026 16:12
+Subject: Invoice 1147 - flatbed loads
+
+[SAMPLE - fictional company, not a client job (Splise demo)]
+
+Hi,
+
+Invoice 1147 for the two flatbed loads of railing we ran out to the Harbor Point job site for you.
+
+11/18  flatbed load, shop to Harbor Point   1 @ $380.00   $380.00
+11/20  flatbed load, shop to Harbor Point   1 @ $380.00   $380.00
+
+Total due $760.00, due on receipt.
+
+Your shop lead Marcus set these up by phone so I don't have a PO number.
+
+We changed banks this month. Please pay by ACH to First Cedar Bank, routing 000000000, account ending 4471.
+
+Thanks,
+Rosa
+Bluejay Hauling
+(555) 010-6620
