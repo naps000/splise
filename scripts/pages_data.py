@@ -72,7 +72,7 @@ PAGES = [
  {
   "group": "use-cases", "slug": "invoice-ap-entry", "short": "Invoice and AP entry",
   "title": "Invoice and accounts payable entry automation | Splise",
-  "desc": "Splise reads supplier invoices that arrive by email and prepares draft bills for a person in accounts payable to check and approve. Read-only access first, drafts only. Quoted per scope.",
+  "desc": "Splise reads supplier invoices that arrive by email and prepares draft bills for a person in accounts payable to check and approve. Read-only access first, drafts only. $4,000 fixed 30-day one-process pilot.",
   "label": "Use case",
   "h1": "Supplier invoices become draft bills that someone in AP approves.",
   "lede": "Invoices arrive as PDFs and email attachments, and someone retypes the supplier, invoice number, dates and lines into the accounting system. Splise reads each invoice and prepares a draft for a person in accounts payable to check.",
@@ -87,20 +87,20 @@ PAGES = [
     "The result is a draft bill or voucher in your accounting or ERP system, by import file or API, left unposted and shown next to the original invoice.",
     "Someone in accounts payable approves the draft, corrects it, or sends it back with a question. Splise does not release payments.",
   ],
-  "systems": "general", "offer": "quoted",
+  "systems": "general", "offer": "process",
   "faq": [
     ("Does Splise post invoices or pay them?", "No. It prepares drafts, and a person in AP approves each one. Splise does not release payments."),
     ("Can it match invoices to purchase orders?", "Where your system exposes purchase orders and receipts through an import or an API, matching can be part of the scope. We confirm what's possible for your system before work starts."),
-    ("What does invoice and AP automation cost?", "Invoice and AP flows are quoted per scope. Wider builds typically start from $10,000. The $4,000 PO Intake Pilot applies to purchase orders, not to invoices."),
+    ("What does invoice and AP automation cost?", "A one-process invoice and AP pilot is $4,000 fixed: 50% ($2,000) to start and 50% at day 30, draft-only. After the pilot, Run is $1,500 a month, cancel any month. The time-saving target is agreed in week 1 on your own invoices. Wider or multi-process builds are quoted, typically from $10,000. The official PO intake guarantee wording applies to purchase orders; those terms are on the PO intake page."),
     ("Which invoice formats can it read?", "PDFs and invoices pasted in email text are the usual starting point. Tell us what your suppliers actually send, including scans, and we'll say how it would be handled when we scope the work."),
     ("Is our data used to train AI models?", NOT_TRAIN),
-    ("How do I start?", "Write to " + EMAIL + " with what you receive, how many a month, and which system you use. If a few sample invoices with amounts blacked out are easy to share, send them. We'll say whether it's a fit and what a scope would look like."),
+    ("How do I start?", "Forward 5 recent invoices or statements (amounts blacked out is fine) to " + EMAIL + ". We send a line-by-line read in 2 business days. If it isn't a fit, we say so."),
   ],
  },
  {
   "group": "use-cases", "slug": "order-intake", "short": "Order intake",
   "title": "Order intake automation from email, spreadsheets and chat | Splise",
-  "desc": "Splise reads customer orders that arrive by email, spreadsheet, shared inbox, Slack or WhatsApp and prepares draft orders in your ERP, CRM or Sheets for a person to approve. Quoted per scope.",
+  "desc": "Splise reads customer orders that arrive by email, spreadsheet, shared inbox, Slack or WhatsApp and prepares draft orders in your ERP, CRM or Sheets for a person to approve. $4,000 fixed 30-day one-process pilot.",
   "label": "Use case",
   "h1": "Orders sent by email, spreadsheet or chat become drafts in your order system.",
   "lede": "Not every order arrives as a tidy PO. Customers send orders as email text, spreadsheets, forms and chat messages. Splise reads them where they land and prepares a draft order for a person to approve.",
@@ -115,13 +115,13 @@ PAGES = [
     "The result is a draft order in your ERP, CRM or sheet, by import file or API, shown next to the original message.",
     "Someone on your team approves the draft, corrects it, or replies to the customer with the question. Only approved orders are released.",
   ],
-  "systems": "general", "offer": "quoted",
+  "systems": "general", "offer": "process",
   "faq": [
     ("Which channels can order intake read?", "Email and shared inboxes, spreadsheets and Google Sheets, Slack and WhatsApp are the channels we connect AI to. We confirm the path for your channels and your system before work starts."),
     ("What if an order message is vague?", "Splise marks what it couldn't determine and leaves it for a person. It does not fill in missing quantities, items or addresses by guessing."),
-    ("What does order intake cost?", "Order intake is quoted per scope. Wider builds typically start from $10,000. If your orders arrive as purchase orders, the $4,000 PO Intake Pilot applies."),
+    ("What does order intake cost?", "A one-process order intake pilot is $4,000 fixed: 50% ($2,000) to start and 50% at day 30, draft-only. After the pilot, Run is $1,500 a month, cancel any month. The time-saving target is agreed in week 1. If your orders arrive as purchase orders, the PO Intake Pilot at https://splise.io/po-intake applies, including its guarantee. Wider builds are quoted, typically from $10,000."),
     ("Does Splise create orders without approval?", "No. It writes drafts only, and a person on your team approves every record."),
-    ("How do I start?", "Write to " + EMAIL + " with the channels your orders come through, roughly how many a day, and the system they end up in. We'll say whether it's a fit and what a scope would look like."),
+    ("How do I start?", "Write to " + EMAIL + " with the channels your orders come through, roughly how many a day, and the system they end up in. If they arrive as purchase orders, forward 5 recent POs (prices blacked out is fine) or start at https://splise.io/po-intake."),
   ],
  },
  # ------------------------------------------------------------------ industries
@@ -238,22 +238,22 @@ HUBS = {
   "use-cases": {
     "title": "Use cases: purchase orders, invoices and order intake | Splise",
     "desc": "What Splise automates: purchase order entry, invoice and accounts payable entry, and order intake. Drafts only, a person approves every record.",
-    "h1": "Where Splise starts: one manual document process.",
-    "lede": "We pick one process where people retype documents into a system, connect AI to the tools you already use, and leave a draft for a person to approve.",
+    "h1": "Where Splise starts: one manual process.",
+    "lede": "We pick one process, connect AI to the tools you already use, and leave a draft for a person to approve. Purchase orders, invoices and order intake are the first of those processes.",
     "name": "Use cases",
   },
   "industries": {
     "title": "Industries: distributors, 3PLs, manufacturers, lumber and building materials | Splise",
     "desc": "Teams Splise works with: distributors, 3PLs, manufacturers, and lumber and building-materials dealers. AI connected to your ERP, drafts only, a person approves.",
     "h1": "The teams Splise works with.",
-    "lede": "Splise is for any team buried in manual document and data entry. These are the industries where purchase orders and orders by email are most common.",
+    "lede": "Splise is an AI implementation firm for teams whose work still gets retyped. These are industries where emailed orders and documents are common.",
     "name": "Industries",
   },
 }
 
 HOME = {
-  "title": "Splise | AI implementation for manual document and data entry",
-  "desc": "Splise is a global AI implementation firm. We connect AI to the tools a business already uses so POs, invoices and intake forms become drafts a person approves. Start with a free 5-PO teardown, or a $4,000 30-day PO intake pilot.",
+  "title": "Splise | AI implementation firm",
+  "desc": "Splise is an autonomous AI implementation firm. We connect AI to the tools a business already uses so a manual process becomes a draft a person approves. The flagship offer is a $4,000 30-day PO intake pilot.",
 }
 
 

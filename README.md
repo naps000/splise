@@ -6,7 +6,7 @@
   </a>
 </p>
 
-**A global AI implementation firm. We connect AI to the tools a business already uses, so manual document entry becomes a draft a person approves.**
+**An autonomous AI implementation firm. We connect AI to the tools a business already uses, so a manual process becomes a draft a person approves.**
 
 Website: [splise.io](https://splise.io) · Contact: [hello@splise.io](mailto:hello@splise.io)
 
@@ -24,12 +24,11 @@ The screenshot above is from a real run of the public demo (Hollow Oak Builders,
 
 ## What Splise does
 
-We join AI to the email, spreadsheets, ERP, CRM and back-office systems a company already runs, starting with one manual process: purchase orders, invoices, orders or intake. The flagship offer is a 30-day PO intake pilot: purchase orders customers email in (PDF, spreadsheet or plain text) become draft sales orders. Splise finds the customer account and ship-to, matches each line to your item master and units, flags anything it is unsure about, and leaves the draft next to the original PO for your order desk to release.
-
-Other document flows (invoices, order intake) are quoted per scope.
+We join AI to the email, spreadsheets, ERP, CRM and back-office systems a company already runs, one process at a time. The flagship offer is a 30-day PO intake pilot: purchase orders customers email in (PDF, spreadsheet or plain text) become draft sales orders. That offer, including the sample walkthrough, lives at [splise.io/po-intake](https://splise.io/po-intake). Other one-process pilots (invoices, logistics paperwork, quoting, customer email drafts, reports and internal tools) use the same draft-and-approve method.
 
 ## Use cases and industries
 
+- Flagship: [PO intake](https://splise.io/po-intake) · [PO intake demo](https://splise.io/demo)
 - Use cases: [PO entry](https://splise.io/use-cases/po-entry) · [Invoice and AP entry](https://splise.io/use-cases/invoice-ap-entry) · [Order intake](https://splise.io/use-cases/order-intake)
 - Industries: [Distributors](https://splise.io/industries/distributors) · [3PLs](https://splise.io/industries/3pl) · [Manufacturers](https://splise.io/industries/manufacturers) · [Lumber and building materials](https://splise.io/industries/lumber-building-materials)
 - Company: [About](https://splise.io/about) · [Privacy](https://splise.io/privacy)
@@ -47,13 +46,14 @@ We work with any ERP, CRM or back-office system that can take an import or has a
 | **Free 5-PO teardown** | Forward 5 recent POs (prices blacked out is fine). A line-by-line read in 2 business days. If it isn't a fit, we say so. |
 | **PO Intake Pilot, $4,000 fixed** | 50% to start, 50% at day 30. One inbox, one desk, your top-account PO formats, draft-only. |
 | **Run, $1,500 / month** | After the pilot, cancel any month. Monitoring, format updates and tuning. |
-| **Next process** | Quoted per scope. Wider builds typically start from $10,000. |
+| **Other one-process pilots** | Same $4,000 / $1,500 shape; the time-saving target is agreed in week 1. |
+| **Wider builds** | Quoted per scope. Typically start from $10,000. |
 
 Guarantee: *"If the pilot isn't live by day 30, or doesn't cut entry time on in-scope POs by half, you don't pay the second half."* Entry time is measured in week 1 on your own POs.
 
 ## Contact
 
-Write to [hello@splise.io](mailto:hello@splise.io), or use the form at [splise.io](https://splise.io/#contact). The brand does not publish a personal name on the site. The contract carries the legal name of whoever you are paying.
+Write to [hello@splise.io](mailto:hello@splise.io), or use the form at [splise.io](https://splise.io/#contact). For a 5-PO teardown, use [splise.io/po-intake](https://splise.io/po-intake#contact). Human contact is [x.com/naps000](https://x.com/naps000). The brand does not publish a personal name on the site. The contract carries the legal name of whoever you are paying.
 
 ## What's in this repository
 
@@ -61,11 +61,11 @@ The website source and brand files. The site is plain HTML, CSS and JS with no b
 
 | Path | What it is |
 | --- | --- |
-| `site/` | The website: home page, `/about`, `/privacy`, use-case and industry pages, the PO intake demo at `/demo`, `llms.txt`, `sitemap.xml`, `.well-known/splise.json`, `site.webmanifest`, `vercel.json`. |
+| `site/` | The website: firm home page, flagship PO intake page at `/po-intake`, `/about`, `/privacy`, use-case and industry pages, the PO intake demo at `/demo`, `llms.txt`, `sitemap.xml`, `.well-known/splise.json`, `site.webmanifest`, `vercel.json`. |
 | `site/assets/` | Favicon, app icon, logo files, social image and the demo screenshot. |
 | `scripts/` | `build_seo.py` and `pages_data.py` generate the use-case and industry pages, `llms*.txt`, the sitemap and the services JSON. Edit `pages_data.py`, run `python3 scripts/build_seo.py`, commit the output. |
 | `brand/` | Brand guidelines (`BRAND.md`), design tokens, logo files, the guidelines deck source, and `social-preview.png` (1280×640, for the GitHub repo social image). |
 
 Preview locally: `cd site && python3 -m http.server 4173`, then open http://127.0.0.1:4173/ (extensionless URLs like `/use-cases/po-entry` need the `.html` suffix locally; Vercel serves them clean). The `/demo` read needs the demo API, which is configured on the live site.
 
-Pricing, the guarantee and the system list appear in several places (the homepage, FAQ, JSON-LD, `scripts/pages_data.py`, this README). Change them together. Don't invent clients, logos, statistics or certifications. Label sample documents "Sample, not a client job."
+Pricing, the guarantee and the system list appear in several places (the homepage, `/po-intake`, FAQ, JSON-LD, `scripts/pages_data.py`, this README). Change them together. Don't invent clients, logos, statistics or certifications. Label sample documents "Sample, not a client job."
