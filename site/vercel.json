@@ -58,6 +58,19 @@
           "value": "public, max-age=3600"
         }
       ]
+    },
+    {
+      "source": "/deck.pdf",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300, must-revalidate"
+        }
+      ]
     }
   ]
 }
